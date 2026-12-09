@@ -1,8 +1,10 @@
 ---
 name: ui-component-architecture
-description: Architect reusable, accessible UI components with compound composition, a complete 9-state matrix (default, hover, focus, active, disabled, loading, empty, error, success), high-craft form UX, and intentional visual polish free of generic AI template cliches. Use when building React/Vue/Svelte/Web components or refactoring brittle monolithic UIs.
+description: Compose accessible cards, controls, fields, and overlays. Use when editing content hierarchy, deriving nested corner radii, splitting a component API, choosing loading placeholders, or writing actionable errors and toasts.
 license: MIT
 metadata:
+  display-name: Component architecture
+  summary: Compose cards, fields and actions with clear boundaries and useful feedback.
   author: Kaivian
   version: "1.0.0"
   category: components
@@ -18,17 +20,25 @@ metadata:
 
 Build components that feel intentionally crafted by a senior design engineer—resilient across every data edge case and cleanly composable across frameworks.
 
+## Compose the Surface and Its Children
+
+- Identify the item, the information needed to decide, and the available actions. Place those in reading order. Let the parent own placement, shared insets and gaps. Let each child own its content, hit area and interaction states.
+- Edit the page and its cards together. Name the task in the page heading. Give each card an identifying title, the facts that change the next decision, and a descriptive action where one is needed. Move supporting history into details. Remove introductions, badges and subtitles that repeat the same fact. Keep costs, deadlines and consequences visible at the point of decision.
+- Match a child's corner to the parent where two adjacent edges share an inset. A 20px card radius and a 4px total inset produce a 16px child radius at that corner. Use the control's usual radius on free-standing corners. For a worked HTML/CSS example and decisions for fields, rows, overlays and grouped controls, read [Composing components](./references/composing-components.md).
+- Keep a single accessible owner for each interaction. A card with multiple actions can have a linked heading and sibling buttons. Use real SVG icons throughout authored UI, including buttons, toasts and empty states. Never use emoji. Give icon-only actions an accessible name.
+
 ## Architectural Rules
 
 1. **Complete State Matrix Before "Done"**
    - Never design or code only the happy path (`populated`). Every interactive view and component must explicitly define its applicable states from the **9-State Matrix** in [component-states.md](./references/component-states.md):
      `default`, `hover`, `focus-visible`, `active/pressed`, `disabled`, `loading`, `empty`, `error`, and `success`.
    - Keep button widths stable during `loading` states (overlay spinner or reserve icon space) so adjacent controls never jump.
+   - Read [Feedback and recovery](./references/feedback-and-recovery.md) to choose between field errors, persistent messages and toasts, or between a layout-matched skeleton and progress feedback.
 
 2. **Compound Composition Over Prop Explosion**
    - Avoid mega-components with 25 boolean flags (`hasLeftIcon`, `showSubtitleBadge`, `footerVariant`).
-   - Prefer clean composable primitives (`<Card><CardHeader /><CardBody /><CardFooter /></Card>`) backed by shared semantic context or CSS data-attributes (`data-variant`, `data-size`, `data-state`).
-   - Always forward standard HTML attributes, `className`, `ref`, and ARIA props to the underlying interactive DOM element.
+   - Use named slots when the caller supplies markup. Use a finite variant when the same structure changes emphasis or density. Keep feature copy, permissions and mutations with the feature that owns them.
+   - Forward native attributes, accessible names, events and focus references to the actual control. Work through the [component boundaries example](./references/component-boundaries.md) when factoring repeated UI or deciding which layer owns state and styling.
 
 3. **High-Craft Form UX**
    - Top-aligned labels (`12px–14px` medium weight) maximize scan speed on both desktop and mobile.

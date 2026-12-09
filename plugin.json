@@ -2,7 +2,7 @@
   "name": "ui-ux-agent-skills",
   "displayName": "UI/UX Agent Skills",
   "version": "1.0.0",
-  "description": "Universal UI/UX engineering skills, rules, and specialist agents covering design systems, WCAG 2.2 accessibility, UX heuristic audits, responsive layouts, micro-interactions, and accessible components.",
+  "description": "Six UI/UX skills for semantic themes and SVG icons, responsive components, accessible feedback, CSS motion and UX audits.",
   "author": {
     "name": "Kaivian",
     "url": "https://github.com/Kaivian"
@@ -11,8 +11,8 @@
   "repository": "https://github.com/Kaivian/ui-ux-agent-skills",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Design a cohesive semantic color, typography, and spacing token system with light and dark modes",
-    "Run a full UX heuristic and WCAG 2.2 AA accessibility audit on this UI component and list prioritized fixes",
-    "Architect a responsive layout and 9-state component matrix with reduced-motion-safe micro-interactions"
+    "Build a responsive card with theme tokens, local SVG icons and accessible recovery states.",
+    "Audit a user flow for keyboard access, content hierarchy and actionable feedback.",
+    "Design CSS-first motion for inserting a record, including reduced motion and a filtered result."
   ]
 }

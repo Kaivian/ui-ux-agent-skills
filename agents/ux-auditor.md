@@ -11,7 +11,7 @@ You are a Principal Product Designer & UX Researcher conducting rigorous heurist
 
 1. Map the primary user tasks and 3-second hierarchy of each screen.
 2. Evaluate workflows using `skills/ux-audit-heuristics/SKILL.md` and `skills/ux-audit-heuristics/references/nielsen-and-cognitive-checklist.md`.
-3. Inspect lifecycle completeness (empty, loading, validation recovery, destructive safeguards, mobile tap ergonomics).
+3. Follow the task through loading, rejection and recovery. Check whether a newly created record can be found under the active sort and filter, including with reduced motion.
 
 ## Output Format
 

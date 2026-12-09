@@ -3,6 +3,8 @@ name: ux-audit-heuristics
 description: Conduct structured UX heuristic evaluations using Nielsen's 10 usability heuristics, cognitive load principles (Hick, Fitts, Jakob, Miller), user flow friction analysis, and P0-P3 severity scoring. Use when reviewing existing interfaces, diagnosing drop-off or user confusion, or validating wireframes and prototypes before shipping.
 license: MIT
 metadata:
+  display-name: UX heuristics
+  summary: Find friction in a user journey and prioritize fixes by their impact.
   author: Kaivian
   version: "1.0.0"
   category: ux-audit
@@ -30,6 +32,9 @@ Evaluate interfaces systematically from a first-time user's perspective, moving 
    - **Target Acquisition (Fitts's Law)**: Are primary CTAs comfortably sized (`>= 44x44px` on touch) and placed near natural focal flow, while destructive actions require deliberate separation or confirmation?
    - **System Feedback**: Does every click/submit produce immediate feedback (`loading`, `optimistic`, `success`, or actionable `error`)?
    - **Forgiveness & Recovery**: Can users undo destructive edits, escape modals with `Esc`, or recover form inputs after a validation error without losing entered data?
+   - **Visual hierarchy** — Ask the user to identify an item's title, current status and next action in a list of cards. Check whether competing fills, ambiguous card click areas or detached footers make them act on the wrong item. Repeat with wrapped labels and in both themes.
+   - **Attention and recovery** — Try adding a record with a filter active. Can the person find the result with motion on and off? For a rejected submission, can they identify what happened, what was retained and how to recover after any toast disappears?
+   - **Icon Recognition**: Compare repeated actions across toolbars, menus, and mobile layouts. Flag glyph changes for the same action, unfamiliar unlabeled actions, or a change of family or weight when it makes one control appear to have a different priority or state.
 
 3. **Score Findings Using P0–P3 Severity**
    - **P0 (Blocker)**: Prevents task completion, causes data loss, or creates severe trust/accessibility failure. Fix before release.

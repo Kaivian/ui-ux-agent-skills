@@ -8,7 +8,7 @@
     {
       "name": "ui-ux-agent-skills",
       "source": "./",
-      "description": "Universal UI/UX engineering skills, WCAG 2.2 accessibility rules, UX audit workflows, and specialist subagents for Cursor."
+      "description": "Six UI/UX skills for semantic themes and SVG icons, responsive components, accessible feedback, CSS motion and UX audits."
     }
   ]
 }

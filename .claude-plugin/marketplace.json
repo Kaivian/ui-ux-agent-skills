@@ -2,18 +2,18 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "ui-ux-agent-skills",
   "version": "1.0.0",
-  "description": "Universal UI/UX Design Skills & Agent Plugin Marketplace for Claude Code, Cursor, Codex, Antigravity, and Gemini CLI.",
+  "description": "Six UI/UX skills for semantic themes and SVG icons, responsive components, accessible feedback, CSS motion and UX audits.",
   "owner": {
     "name": "Kaivian",
     "url": "https://github.com/Kaivian"
   },
   "metadata": {
-    "description": "Production-ready UI/UX engineering skills, design system tokens, WCAG 2.2 accessibility auditing, UX heuristics, responsive layouts, and motion choreography."
+    "description": "Six UI/UX skills for semantic themes and SVG icons, responsive components, accessible feedback, CSS motion and UX audits."
   },
   "plugins": [
     {
       "name": "ui-ux-agent-skills",
-      "description": "Universal UI/UX engineering bundle: design systems, WCAG 2.2 accessibility, UX heuristic audits, responsive grids, micro-interactions, and 9-state component architecture.",
+      "description": "Six UI/UX skills for semantic themes and SVG icons, responsive components, accessible feedback, CSS motion and UX audits.",
       "version": "1.0.0",
       "author": {
         "name": "Kaivian",

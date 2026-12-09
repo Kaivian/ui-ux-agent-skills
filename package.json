@@ -2,7 +2,7 @@
   "name": "ui-ux-agent-skills",
   "version": "1.0.0",
   "type": "module",
-  "description": "Universal UI/UX Design Skills & Agent Plugin for Claude Code, Cursor, OpenAI Codex, Antigravity & Gemini CLI — Design Systems, Accessibility (WCAG), UX Audit, Responsive Layout & Motion.",
+  "description": "Six UI/UX skills for semantic themes and SVG icons, responsive components, accessible feedback, CSS motion and UX audits.",
   "bin": {
     "ui-ux-agent-skills": "./bin/cli.mjs"
   },
@@ -37,6 +37,7 @@
     "check:index": "node scripts/generate-index.mjs --check",
     "validate": "node scripts/validate.mjs",
     "build:site": "node scripts/build-site.mjs",
+    "dev": "node scripts/dev-site.mjs",
     "package": "node scripts/package-release.mjs",
     "test": "node --test tests/package.test.mjs"
   },

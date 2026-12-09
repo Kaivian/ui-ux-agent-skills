@@ -3,7 +3,7 @@
   "name": "ui-ux-agent-skills",
   "displayName": "UI/UX Agent Skills",
   "version": "1.0.0",
-  "description": "Universal UI/UX Design Skills & Agent Plugin for Claude Code, Cursor, OpenAI Codex, Antigravity & Gemini CLI — Design Systems, Accessibility (WCAG), UX Audit, Responsive Layout & Motion.",
+  "description": "Six UI/UX skills for semantic themes and SVG icons, responsive components, accessible feedback, CSS motion and UX audits.",
   "homepage": "https://kaivian.github.io/ui-ux-agent-skills/",
   "repository": "https://github.com/Kaivian/ui-ux-agent-skills.git",
   "license": "MIT",
@@ -57,6 +57,8 @@
     {
       "id": "a11y-wcag-audit",
       "name": "a11y-wcag-audit",
+      "displayName": "Accessibility audits",
+      "summary": "Check focus, contrast, keyboard paths and accessible names against WCAG 2.2.",
       "description": "Audit and remediate web interfaces for WCAG 2.2 Level AA/AAA accessibility compliance, semantic HTML landmarks, ARIA authoring patterns, keyboard navigation, focus management, color contrast, touch target sizing, and screen-reader ergonomics. Use when reviewing UI components, building interactive widgets, fixing accessibility issues, or verifying inclusive UX.",
       "license": "MIT",
       "category": "accessibility",
@@ -78,7 +80,9 @@
     {
       "id": "micro-interactions-motion",
       "name": "micro-interactions-motion",
-      "description": "Craft purposeful, accessible UI micro-interactions and animations using GPU-composited properties, duration/easing tokens, optimistic UI updates, shimmer skeletons, View Transitions API, and strict prefers-reduced-motion compliance. Use when polishing interaction feel, adding state transitions, reducing perceived latency, or fixing janky animations.",
+      "displayName": "Interaction & motion",
+      "summary": "Guide attention through navigation, new content and interrupted transitions.",
+      "description": "Design CSS-first motion for navigation, component handoffs and newly created records. Use when directing attention, tuning reveal order and duration, or handling pending, interrupted and reduced-motion states.",
       "license": "MIT",
       "category": "motion",
       "tags": [
@@ -93,12 +97,16 @@
       "path": "skills/micro-interactions-motion/SKILL.md",
       "trigger": "/micro-interactions-motion",
       "references": [
-        "skills/micro-interactions-motion/references/motion-curves.md"
+        "skills/micro-interactions-motion/references/collection-insertion.md",
+        "skills/micro-interactions-motion/references/motion-curves.md",
+        "skills/micro-interactions-motion/references/transition-lifecycles.md"
       ]
     },
     {
       "id": "responsive-layout-craft",
       "name": "responsive-layout-craft",
+      "displayName": "Responsive layout",
+      "summary": "Fit real content into grids, narrow panels and layouts that adapt to their container.",
       "description": "Engineer responsive, fluid web layouts using mobile-first CSS Grid/Subgrid, Container Queries (@container), clamp() fluid spacing and typography, safe-area insets, CSS logical properties for RTL support, and zero Cumulative Layout Shift (CLS) guards. Use when designing page shells, dashboards, bento grids, responsive navigation, or fixing mobile overflow issues.",
       "license": "MIT",
       "category": "layout",
@@ -120,7 +128,9 @@
     {
       "id": "ui-component-architecture",
       "name": "ui-component-architecture",
-      "description": "Architect reusable, accessible UI components with compound composition, a complete 9-state matrix (default, hover, focus, active, disabled, loading, empty, error, success), high-craft form UX, and intentional visual polish free of generic AI template cliches. Use when building React/Vue/Svelte/Web components or refactoring brittle monolithic UIs.",
+      "displayName": "Component architecture",
+      "summary": "Compose cards, fields and actions with clear boundaries and useful feedback.",
+      "description": "Compose accessible cards, controls, fields, and overlays. Use when editing content hierarchy, deriving nested corner radii, splitting a component API, choosing loading placeholders, or writing actionable errors and toasts.",
       "license": "MIT",
       "category": "components",
       "tags": [
@@ -135,20 +145,25 @@
       "path": "skills/ui-component-architecture/SKILL.md",
       "trigger": "/ui-component-architecture",
       "references": [
-        "skills/ui-component-architecture/references/component-states.md"
+        "skills/ui-component-architecture/references/component-boundaries.md",
+        "skills/ui-component-architecture/references/component-states.md",
+        "skills/ui-component-architecture/references/composing-components.md",
+        "skills/ui-component-architecture/references/feedback-and-recovery.md"
       ]
     },
     {
       "id": "ui-design-system",
       "name": "ui-design-system",
-      "description": "Design and implement cohesive design systems with semantic OKLCH/HSL color tokens, light/dark surface hierarchies, fluid typography scales, spacing rhythm, elevation, and Tailwind CSS v4 @theme or CSS custom properties. Use when building a UI from scratch, establishing design tokens, theming dark/light mode, or unifying inconsistent styles.",
+      "displayName": "Design systems",
+      "summary": "Build semantic themes, type scales and a consistent SVG icon vocabulary.",
+      "description": "Design and manage themes using semantic color pairs, surface hierarchy, typography, spacing, shape and icons. Use when establishing tokens, implementing system/light/dark preferences, or adapting a shared theme to nested components and overlays.",
       "license": "MIT",
       "category": "design-system",
       "tags": [
         "design-tokens",
         "color-palette",
         "typography",
-        "tailwind-v4",
+        "theme-management",
         "dark-mode"
       ],
       "version": "1.0.0",
@@ -156,12 +171,16 @@
       "path": "skills/ui-design-system/SKILL.md",
       "trigger": "/ui-design-system",
       "references": [
+        "skills/ui-design-system/references/iconography.md",
+        "skills/ui-design-system/references/theme-management.md",
         "skills/ui-design-system/references/tokens-and-scales.md"
       ]
     },
     {
       "id": "ux-audit-heuristics",
       "name": "ux-audit-heuristics",
+      "displayName": "UX heuristics",
+      "summary": "Find friction in a user journey and prioritize fixes by their impact.",
       "description": "Conduct structured UX heuristic evaluations using Nielsen's 10 usability heuristics, cognitive load principles (Hick, Fitts, Jakob, Miller), user flow friction analysis, and P0-P3 severity scoring. Use when reviewing existing interfaces, diagnosing drop-off or user confusion, or validating wireframes and prototypes before shipping.",
       "license": "MIT",
       "category": "ux-audit",
@@ -205,25 +224,43 @@
     {
       "id": "a11y-check",
       "command": "/a11y-check",
-      "description": "Perform a focused WCAG 2.2 AA accessibility and keyboard-navigation audit with concrete semantic HTML and ARIA fixes.",
+      "description": "Audit keyboard access, SVG control names, focus and status announcements against WCAG 2.2 AA.",
       "path": "commands/a11y-check.md"
+    },
+    {
+      "id": "compose-component",
+      "command": "/compose-component",
+      "description": "Compose a component from semantic slots, responsive geometry and actionable interaction states.",
+      "path": "commands/compose-component.md"
     },
     {
       "id": "design-system",
       "command": "/design-system",
-      "description": "Scaffold or refactor a semantic design system (OKLCH/HSL colors, light/dark tokens, typography scale, 4/8px spacing, Tailwind v4 @theme).",
+      "description": "Define semantic themes, spacing, typography and a consistent SVG icon vocabulary.",
       "path": "commands/design-system.md"
+    },
+    {
+      "id": "motion-design",
+      "command": "/motion-design",
+      "description": "Design CSS transitions for navigation, component handoffs and newly inserted content.",
+      "path": "commands/motion-design.md"
+    },
+    {
+      "id": "responsive-layout",
+      "command": "/responsive-layout",
+      "description": "Adapt a layout to its content, container, reading order and available space.",
+      "path": "commands/responsive-layout.md"
     },
     {
       "id": "ui-audit",
       "command": "/ui-audit",
-      "description": "Run a comprehensive UI/UX, design-token, responsive, and WCAG 2.2 accessibility audit on the target screen or component.",
+      "description": "Audit a screen across themes, component composition, responsive layout, motion, accessibility and UX.",
       "path": "commands/ui-audit.md"
     },
     {
       "id": "ux-review",
       "command": "/ux-review",
-      "description": "Review a user flow or interface with Nielsen's 10 usability heuristics and cognitive UX laws, outputting prioritized P0-P3 fixes.",
+      "description": "Review task clarity, feedback and recovery, then prioritize usability fixes by user impact.",
       "path": "commands/ux-review.md"
     }
   ],

@@ -109,17 +109,17 @@ Every skill uses **progressive disclosure**: agents load only `name` and `descri
 
 | Skill | Category | What It Teaches the Agent | Deep Reference |
 | :--- | :--- | :--- | :--- |
-| [`ui-design-system`](./skills/ui-design-system/SKILL.md) | `design-system` | Semantic OKLCH/HSL tokens, light/dark surfaces, fluid typography, 4/8px spacing, Tailwind v4 `@theme` | [`tokens-and-scales.md`](./skills/ui-design-system/references/tokens-and-scales.md) |
+| [`ui-design-system`](./skills/ui-design-system/SKILL.md) | `design-system` | Semantic color pairs, theme preference and scope, typography and spacing | [Tokens and scales](./skills/ui-design-system/references/tokens-and-scales.md), [Theme management](./skills/ui-design-system/references/theme-management.md) |
 | [`ux-audit-heuristics`](./skills/ux-audit-heuristics/SKILL.md) | `ux-audit` | Nielsen's 10 heuristics, Hick/Fitts/Jakob laws, flow friction checks, `P0`–`P3` audit rubric | [`nielsen-and-cognitive-checklist.md`](./skills/ux-audit-heuristics/references/nielsen-and-cognitive-checklist.md) |
 | [`a11y-wcag-audit`](./skills/a11y-wcag-audit/SKILL.md) | `accessibility` | WCAG 2.2 AA/AAA, landmarks, WAI-ARIA widgets, focus trapping, `4.5:1` contrast, `24px`/`44px` targets | [`wcag-2-2-checklist.md`](./skills/a11y-wcag-audit/references/wcag-2-2-checklist.md) |
 | [`responsive-layout-craft`](./skills/responsive-layout-craft/SKILL.md) | `layout` | Mobile-first CSS Grid/Subgrid, `@container` queries, `100dvh`, safe-area insets, RTL logical CSS, CLS guards | [`layout-patterns.md`](./skills/responsive-layout-craft/references/layout-patterns.md) |
-| [`micro-interactions-motion`](./skills/micro-interactions-motion/SKILL.md) | `motion` | Duration/easing tokens, GPU-composited animations, skeletons, View Transitions, `prefers-reduced-motion` | [`motion-curves.md`](./skills/micro-interactions-motion/references/motion-curves.md) |
-| [`ui-component-architecture`](./skills/ui-component-architecture/SKILL.md) | `components` | Compound components, 9-state matrix, reward-early/punish-late form UX, anti-slop UI polish | [`component-states.md`](./skills/ui-component-architecture/references/component-states.md) |
+| [`micro-interactions-motion`](./skills/micro-interactions-motion/SKILL.md) | `motion` | CSS-first page and component transitions, async feedback, interruption and reduced motion | [Transition lifecycles](./skills/micro-interactions-motion/references/transition-lifecycles.md), [CSS recipes](./skills/micro-interactions-motion/references/motion-curves.md) |
+| [`ui-component-architecture`](./skills/ui-component-architecture/SKILL.md) | `components` | Card layout, concentric corners, component APIs, interaction states and form UX | [Composition](./skills/ui-component-architecture/references/composing-components.md), [Code boundaries](./skills/ui-component-architecture/references/component-boundaries.md), [States](./skills/ui-component-architecture/references/component-states.md) |
 
 ### Bundled Specialist Subagents & Slash Commands
 
 - **Subagents (`agents/`)**: [`ui-architect`](./agents/ui-architect.md), [`ux-auditor`](./agents/ux-auditor.md), [`a11y-specialist`](./agents/a11y-specialist.md)
-- **Commands (`commands/`)**: `/ui-audit`, `/design-system`, `/a11y-check`, `/ux-review`
+- **Commands (`commands/`)**: `/ui-audit`, `/design-system`, `/compose-component`, `/responsive-layout`, `/motion-design`, `/a11y-check`, `/ux-review`
 
 ---
 
@@ -165,6 +165,7 @@ This repository is structured for automated distribution across every major agen
 Requires **Node.js >= 20** (zero `npm install` needed):
 
 ```bash
+npm run dev           # Build and preview the site locally (default: http://localhost:7100)
 npm run validate      # Validate all 9 manifests, SKILL.md frontmatters, relative links & rules
 npm run check:index   # Verify skills-index.json matches repository contents
 npm test              # Run unit + cross-agent CLI installation tests

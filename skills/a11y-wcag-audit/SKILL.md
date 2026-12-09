@@ -3,6 +3,8 @@ name: a11y-wcag-audit
 description: Audit and remediate web interfaces for WCAG 2.2 Level AA/AAA accessibility compliance, semantic HTML landmarks, ARIA authoring patterns, keyboard navigation, focus management, color contrast, touch target sizing, and screen-reader ergonomics. Use when reviewing UI components, building interactive widgets, fixing accessibility issues, or verifying inclusive UX.
 license: MIT
 metadata:
+  display-name: Accessibility audits
+  summary: Check focus, contrast, keyboard paths and accessible names against WCAG 2.2.
   author: Kaivian
   version: "1.0.0"
   category: accessibility
@@ -45,6 +47,13 @@ Accessibility is an engineering requirement, not an optional coat of paint. Favo
 
 5. **Deep Checklist**
    - Verify widget-specific ARIA states (`combobox`, `tabs`, `dialog`, `menu`, `accordion`, `table`) against [wcag-2-2-checklist.md](./references/wcag-2-2-checklist.md).
+
+## Composed Controls and Icon Slots
+
+- Check that authored icons render from SVG geometry and that interface labels, status messages and generated content are free of emoji. Verify the accessible name independently of the visual asset.
+- Follow focus through the rendered composition. Check that card links and sibling buttons activate independently, a media crop leaves focus rings visible, and zoomed text or a sticky footer cannot obscure the focused control. Preserve trigger, dialog heading and field associations when customizing slots.
+- Give an icon-only control an accessible name on the button, such as `aria-label="Close filters"`. Hide decorative SVGs inside labeled controls from assistive technology and keep them outside the tab order. Preserve the action's meaning when a glyph is loading or unavailable.
+- Test the interactive hit area independently of the glyph size. Check essential icon contrast against its actual background in light, dark, and interactive states. Pair status icon variants with text or an equivalent programmatic state. Mirror directional icons in RTL when their meaning follows reading direction.
 
 ## Verification Steps
 

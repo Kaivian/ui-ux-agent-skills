@@ -4,7 +4,7 @@
 
 1. **Visibility of System Status**
    - Active navigation item clearly marked (`aria-current="page"` + visual indicator).
-   - Async operations show progress/loading within `100ms–300ms` (spinner, skeleton, or progress bar).
+   - Activation is acknowledged promptly. A fast result can appear directly. For longer work, the waiting cue fits the affected region, its expected layout and any measurable progress.
    - Multi-step flows display current step and remaining steps.
 
 2. **Match Between System and the Real World**

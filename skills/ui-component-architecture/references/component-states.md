@@ -9,9 +9,9 @@
 | **3. Focus-Visible** | Unmistakable high-contrast outer ring (`outline: 2px solid var(--ring-focus); outline-offset: 2px;`). |
 | **4. Active / Pressed** | Tactile feedback (`transform: scale(0.985)` or deeper background shade). |
 | **5. Disabled** | Visually muted (`opacity: 0.5`, `cursor: not-allowed`) + tooltip or adjacent helper explaining *why* if non-obvious. Prefer `aria-disabled="true"` when keyboard discoverability matters. |
-| **6. Loading** | `aria-busy="true"`, disabled duplicate submit, width preserved, skeleton matching final geometry for containers. |
+| **6. Loading** | Mark the updating region busy and prevent duplicate submissions. Keep control width stable. Choose a matched skeleton, a local status or measured progress according to the known layout and work. |
 | **7. Empty** | Helpful illustration/icon (optional), concise headline explaining the state, and a primary CTA to create/reset filters. |
-| **8. Error** | Specific actionable message + recovery button (`Retry`) + preserved user input. |
+| **8. Error** | Preserve input, explain the outcome in user language, and offer the applicable correction, status check or support route. Keep essential recovery available. |
 | **9. Success** | Clear confirmation (inline checkmark or `aria-live="polite"` toast) without blocking the next user action. |
 
 ## 2. Accessible Form Field Anatomy
@@ -43,6 +43,6 @@
 
 | Risk Level | Example | Required Guardrail |
 | :--- | :--- | :--- |
-| **Low / Reversible** | Archive note, remove filter chip | Immediate action + **Undo toast** (`5s–8s`) |
+| **Low / Reversible** | Archive note, remove filter chip | Apply the action and offer Undo or an accessible recovery path such as an archive view. |
 | **Medium** | Remove team member, reset draft | Inline confirmation popover or modal naming target item |
 | **High / Irreversible** | Delete workspace, revoke production key | Modal requiring typing target identifier + non-primary destructive button styling |

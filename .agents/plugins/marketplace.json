@@ -7,7 +7,7 @@
     {
       "name": "ui-ux-agent-skills",
       "version": "1.0.0",
-      "description": "Universal UI/UX engineering skills, design tokens, WCAG 2.2 audits, UX heuristics, responsive layouts, and motion architecture.",
+      "description": "Six UI/UX skills for semantic themes and SVG icons, responsive components, accessible feedback, CSS motion and UX audits.",
       "source": {
         "path": "./"
       },

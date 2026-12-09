@@ -3,6 +3,8 @@ dist/
 site-dist/
 coverage/
 .tmp/
+qa/chrome-*/
+qa/*.png
 
 # Node / Python caches
 node_modules/

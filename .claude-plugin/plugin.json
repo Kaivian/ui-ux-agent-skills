@@ -1,7 +1,7 @@
 {
   "name": "ui-ux-agent-skills",
   "version": "1.0.0",
-  "description": "Universal UI/UX Design Skills & Agent Plugin covering design systems, WCAG 2.2 accessibility, UX heuristic audits, responsive layouts, micro-interactions, and component architecture.",
+  "description": "Six UI/UX skills for semantic themes and SVG icons, responsive components, accessible feedback, CSS motion and UX audits.",
   "author": {
     "name": "Kaivian",
     "url": "https://github.com/Kaivian"

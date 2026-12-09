@@ -1,69 +1,57 @@
-# Design Tokens, Scales, and Tailwind v4 Reference
+# Semantic colors, type and spacing
 
-## 1. Semantic CSS Custom Properties Template (OKLCH + Fallback)
+## Assign colors by what the user sees
+
+| Where | Fill and foreground | Decision |
+| --- | --- | --- |
+| Page, card and nested panel | `--bg-canvas`, `--bg-surface`, `--bg-subtle` with `--fg-primary` or `--fg-secondary` | Keep text hierarchy consistent across adjacent surfaces. A nested group often needs only a quieter fill or extra spacing. |
+| Menu or dialog | `--bg-elevated` with `--fg-primary` | Give the panel an edge or shadow that separates it from its host. Use a backdrop for a modal. |
+| Fields | `--bg-field`, `--fg-primary`, `--border-control` | Check input boundaries against the surrounding card. A decorative divider can be quieter than an edge needed to recognize a control. |
+| Primary action | `--accent-primary` with `--fg-on-accent` | Check the label at rest, hover and press. A light accent in dark mode may need a dark label. Keep selection, focus and press independently identifiable. |
+| Feedback | Paired subtle fills and readable foregrounds for danger, success and warning | Use the pair for compact inline feedback. Add the status in words. Reserve a strong danger fill for an action whose consequence warrants it. |
+| Focus | `--ring-focus` | Verify the ring against the surface it actually touches. Use an offset or two-color treatment where the same control can appear on varied fills. |
+
+## A standalone CSS theme
+
+These example pairs use sRGB values for easy sampling. OKLCH or HSL palettes can supply the same roles. When varying lightness or chroma, measure the resulting foreground/background contrast. The same lightness step can produce different contrast at different hues.
 
 ```css
 :root {
-  color-scheme: light;
-
-  /* Surfaces */
-  --bg-canvas: oklch(0.985 0.004 250);
-  --bg-surface: oklch(1 0 0);
-  --bg-elevated: oklch(1 0 0);
-  --bg-subtle: oklch(0.955 0.008 250);
-
-  /* Foregrounds */
-  --fg-primary: oklch(0.18 0.02 255);
-  --fg-secondary: oklch(0.42 0.02 255);
-  --fg-muted: oklch(0.55 0.015 255);
-  --fg-inverse: oklch(0.985 0.004 250);
-
-  /* Borders & Dividers */
-  --border-subtle: oklch(0.90 0.008 255);
-  --border-strong: oklch(0.76 0.015 255);
-
-  /* Brand & Semantic Status */
-  --accent-primary: oklch(0.54 0.21 262);
-  --accent-primary-hover: oklch(0.48 0.22 262);
-  --status-success: oklch(0.56 0.16 150);
-  --status-warning: oklch(0.68 0.16 75);
-  --status-danger: oklch(0.56 0.21 25);
-
-  /* Focus Ring */
-  --ring-focus: oklch(0.58 0.22 262);
-
-  /* Radius & Elevation */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 1rem;
-  --shadow-sm: 0 1px 2px oklch(0.15 0.02 255 / 0.06);
-  --shadow-md: 0 8px 24px -4px oklch(0.15 0.02 255 / 0.10);
+  color-scheme: light dark;
+  --blue-700: #1749a5;
+  --blue-300: #a9c7ff;
+  --bg-canvas: light-dark(#f3f5f8, #10151d);
+  --bg-surface: light-dark(#ffffff, #1b2330);
+  --bg-subtle: light-dark(#e9eef5, #283343);
+  --bg-elevated: light-dark(#ffffff, #303d50);
+  --bg-field: light-dark(#ffffff, #151c26);
+  --fg-primary: light-dark(#17202e, #f4f7fb);
+  --fg-secondary: light-dark(#475569, #c2cddd);
+  --border-subtle: light-dark(#d1d9e4, #425067);
+  --border-control: light-dark(#65758a, #94a6bf);
+  --accent-primary: light-dark(var(--blue-700), var(--blue-300));
+  --accent-primary-hover: light-dark(#103a89, #bdd4ff);
+  --accent-primary-pressed: light-dark(#0b2b69, #93b8ff);
+  --fg-on-accent: light-dark(#ffffff, #10203e);
+  --bg-danger-soft: light-dark(#ffe7e5, #50252c);
+  --fg-danger: light-dark(#892222, #ffcccc);
+  --bg-success-soft: light-dark(#dbf4e6, #163b30);
+  --fg-success: light-dark(#175435, #acf0c8);
+  --bg-warning-soft: light-dark(#fff0c9, #46351b);
+  --fg-warning: light-dark(#684500, #ffe3a2);
+  --ring-focus: light-dark(#064fc4, #a2cbff);
+  --radius-md: 0.5rem;
+  --radius-lg: 1.25rem;
 }
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
 
-[data-theme="dark"] {
-  color-scheme: dark;
-
-  --bg-canvas: oklch(0.14 0.018 258);
-  --bg-surface: oklch(0.18 0.02 258);
-  --bg-elevated: oklch(0.22 0.022 258);
-  --bg-subtle: oklch(0.24 0.02 258);
-
-  --fg-primary: oklch(0.95 0.006 250);
-  --fg-secondary: oklch(0.76 0.014 255);
-  --fg-muted: oklch(0.62 0.014 255);
-  --fg-inverse: oklch(0.16 0.02 255);
-
-  --border-subtle: oklch(0.28 0.018 258);
-  --border-strong: oklch(0.40 0.022 258);
-
-  --accent-primary: oklch(0.68 0.18 262);
-  --accent-primary-hover: oklch(0.74 0.17 262);
-  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.35), inset 0 1px 0 oklch(1 0 0 / 0.05);
-  --shadow-md: 0 12px 32px -4px oklch(0 0 0 / 0.50), inset 0 1px 0 oklch(1 0 0 / 0.07);
-}
+body { background: var(--bg-canvas); color: var(--fg-primary); }
 ```
 
-## 2. Tailwind CSS v4 `@theme` Mapping
+For targets that lack `light-dark()`, put explicit role values in light and dark selector blocks and use `prefers-color-scheme` for the system setting. Keep the same role names in both implementations. For a brand override, set accent values together with their hover, pressed and foreground roles on the themed root. Declare derived aliases within that scope when they reference locally overridden primitives.
+
+## Optional mapping for an existing Tailwind CSS v4 project
 
 ```css
 @import "tailwindcss";
@@ -82,7 +70,7 @@
 }
 ```
 
-## 3. Typography Pairing Rules
+## Typography pairing
 
 | Role | Size Range | Line Height | Tracking | Font Weight |
 | :--- | :--- | :--- | :--- | :--- |
@@ -93,7 +81,7 @@
 | UI Control / Label | `0.8125rem–0.875rem` | `1.25–1.4` | `0em` | `500` |
 | Caption / Micro | `0.75rem` (`12px` floor) | `1.35–1.45` | `0.01em` | `400–500` |
 
-## 4. 4px / 8px Spacing Scale
+## 4px / 8px spacing scale
 
 | Token | Value | Primary Usage |
 | :--- | :--- | :--- |

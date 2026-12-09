@@ -1,0 +1,37 @@
+# Splitting a composed component in code
+
+Split along decisions that can change independently. Follow the project's module conventions. These boundaries can start in one file.
+
+| Owner | Example responsibility |
+| --- | --- |
+| Page or collection | Fetch records, choose sort order, render list loading/empty/error states, select columns and gap. Pass the individual record and permitted actions to each feature card. |
+| Feature component | Turn an invoice's amount, currency, status and due date into localized content. Choose the available action from product rules and coordinate pending, retry and error state for that invoice. |
+| Surface or layout primitive | Place supplied heading, content and actions. Own padding, density and the relationship between the surface and adjacent children. Render optional slots only when populated. |
+| Interactive primitive | Render the native button or link, its accessible name, target, focus ring and disabled behavior. Consume the surface's scoped styling override only where its geometry calls for one. |
+| Theme | Define the shared spacing and shape scale and assign colors by semantic role. A new theme should be applicable above the feature. |
+
+For example, two billing screens may both show this shape. The following pseudocode describes the data flow. Named slots can be template blocks, function arguments or children in the host stack.
+
+```text
+InvoiceList(records, locale, onPay)
+  for each invoice keyed by invoice.id
+    InvoiceCard(invoice, locale, onPay)
+
+InvoiceCard(invoice, locale, onPay)
+  Card(
+    heading = invoice.displayNumber,
+    content = Money(invoice.amount, invoice.currency, locale),
+    actions = invoice.canPay
+      ? PayAction(invoice.id, onPay)
+      : absent
+  )
+```
+
+`PayAction` can hold a per-item pending flag while it awaits the feature's mutation callback. If a list-level operation also changes payment state, keep that state in their nearest shared owner and pass it down. A stable record key preserves the association when sorting. Derive visible text and disabled state from the same operation state. Keep error and retry next to the affected invoice.
+
+**Choose the API by what varies**
+
+- Use a value for content (amount, localized label), a slot for arbitrary markup (footer containing one or two actions), and a finite variant for repeated visual intent (primary, quiet, danger). Avoid exposing a prop for every CSS property.
+- Use a shared style class when two pieces only share paint. Extract a component when callers share behavior, semantics or a meaningful structure. Keep a one-off wrapper local until another caller needs the same contract.
+- Keep raw design values in token definitions. Derive related dimensions where the elements are composed. Keep product records, route construction, translations and date/currency formatting in feature code. Let intrinsic layout determine line count and card height.
+- Check the boundary by changing one thing at a time. Adding a refund action should touch billing permissions and the action slot. Moving the card to a sidebar should touch layout. Changing the brand accent should touch theme values. None of these requires adding invoice-specific props to a generic button.

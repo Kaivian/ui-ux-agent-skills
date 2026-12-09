@@ -36,6 +36,9 @@ test('buildSite generates SEO files and static catalog', () => {
     'skills-index.json',
     'marketplace.json',
     'logo.svg',
+    'anatomy.svg',
+    'style.css',
+    'catalog.js',
     'sitemap.xml',
     'robots.txt',
   ]) {
@@ -47,7 +50,15 @@ test('buildSite generates SEO files and static catalog', () => {
   }
   const html = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
   assert.match(html, /application\/ld\+json/);
-  assert.match(html, /ui-design-system/);
+  const index = buildIndexData(REPO_ROOT);
+  const source = index.repository.replace(/\.git$/, '') + '/blob/main/';
+  for (const entry of [...index.skills, ...index.commands]) {
+    for (const file of [entry.path, ...(entry.references || [])]) {
+      assert.ok(html.includes(`href="${source}${file}"`), `Missing catalog link for ${file}`);
+      assert.ok(fs.existsSync(path.join(REPO_ROOT, file)), `Missing catalog source ${file}`);
+    }
+  }
+  assert.doesNotMatch(html, /[\p{Emoji_Presentation}\uFE0F\u20E3]/u);
 });
 
 test('CLI installer deploys cleanly across all supported agents in project scope', () => {
@@ -81,6 +92,12 @@ test('CLI installer deploys cleanly across all supported agents in project scope
         true,
         `Missing installed project file: ${rel}`,
       );
+    }
+    for (const command of buildIndexData(REPO_ROOT).commands) {
+      const source = fs.readFileSync(path.join(REPO_ROOT, command.path), 'utf8');
+      for (const target of ['.claude', '.cursor']) {
+        assert.equal(fs.readFileSync(path.join(tmpDir, target, command.path), 'utf8'), source);
+      }
     }
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });

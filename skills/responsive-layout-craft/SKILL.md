@@ -3,6 +3,8 @@ name: responsive-layout-craft
 description: Engineer responsive, fluid web layouts using mobile-first CSS Grid/Subgrid, Container Queries (@container), clamp() fluid spacing and typography, safe-area insets, CSS logical properties for RTL support, and zero Cumulative Layout Shift (CLS) guards. Use when designing page shells, dashboards, bento grids, responsive navigation, or fixing mobile overflow issues.
 license: MIT
 metadata:
+  display-name: Responsive layout
+  summary: Fit real content into grids, narrow panels and layouts that adapt to their container.
   author: Kaivian
   version: "1.0.0"
   category: layout
@@ -37,15 +39,22 @@ Design layouts that adapt intrinsically to container space and viewport constrai
    - Honor notched mobile devices on fixed headers/bottom bars via `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)`.
 
 4. **Zero Cumulative Layout Shift (CLS)**
-   - Always supply explicit `aspect-ratio` or `width` / `height` attributes on images, embeds, and skeletons before content loads.
+   - Reserve media and embed dimensions before loading. A skeleton should use the final component's responsive tracks, type metrics and media slots. When only the container is predictable, keep it stable and use a local loading status.
    - Reserve scrollbar gutter stability with `scrollbar-gutter: stable` on scrollable panels.
 
 5. **Pattern Library**
    - Copy tested CSS shells (App Shell, Bento Grid, Subgrid Cards, Sticky Table Wrapper) from [layout-patterns.md](./references/layout-patterns.md).
+
+## Adapt Compositions to Their Container
+
+- Let card content and form fields shrink within grid tracks. Keep labels and descriptions readable when density changes. Move button groups onto multiple lines or stack their actions when localized labels no longer fit, preserving the decision order and touch target size.
+- Choose the transition by shrinking the actual slot until the longest title, trailing action and required gaps compete. Test the same component in a sidebar and a grid on the same viewport. See the [container and card-grid examples](./references/layout-patterns.md) for slot ownership and fallback order.
+- Anchor Select and Popover to their triggers. Use the trigger width as a minimum when the available space permits, cap the panel to the available width, and let a long list scroll within its own bounded region. Test collision handling and long item labels in narrow containers.
+- Use centered dialogs for focused decisions and bottom drawers for narrow-screen tasks that benefit from an edge-attached panel. Fit overlays to the dynamic viewport, account for safe-area insets and the on-screen keyboard, and keep dismissal and primary actions reachable while the body scrolls. Preserve shared state and accessible titles when changing placement or presentation.
 
 ## Verification Checklist
 
 - [ ] No unintended horizontal scroll at `320px`, `375px`, `768px`, `1280px`, `1440px`
 - [ ] Flex/grid children with text truncation or code use `min-width: 0`
 - [ ] Reusable widgets respond to `@container` rather than assuming viewport width
-- [ ] Media/skeleton placeholders reserve explicit `aspect-ratio` to keep CLS near `0`
+- [ ] Loading and populated layouts align at narrow and wide sizes, including when optional media disappears

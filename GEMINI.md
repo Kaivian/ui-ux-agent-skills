@@ -2,9 +2,11 @@
 
 Use the bundled UI/UX skills under `./skills/` and follow these engineering standards across frontend tasks:
 
+Use actual SVG assets for authored icons. Never use emoji in interface copy, feedback or decoration.
+
 1. **Design Tokens (`ui-design-system`)**: Define semantic light/dark color, surface, border, typography, and spacing variables before implementing components.
 2. **UX Heuristics (`ux-audit-heuristics`)**: Prioritize clear 3-second visual hierarchy, progressive disclosure, error prevention, and P0–P3 severity reporting during reviews.
 3. **Accessibility (`a11y-wcag-audit`)**: Enforce WCAG 2.2 AA semantics, keyboard navigation, `aria-describedby` form errors, and `>= 4.5:1` contrast.
 4. **Responsive Layout (`responsive-layout-craft`)**: Use mobile-first Grid/Subgrid, `@container` queries, `100dvh`, and logical CSS properties (`inline`/`block`).
-5. **Motion (`micro-interactions-motion`)**: Animate only `transform` and `opacity` with explicit `@media (prefers-reduced-motion: reduce)` fallbacks.
+5. **Motion (`micro-interactions-motion`)** — Map page and component state changes before adding motion. Prefer CSS opacity or transform transitions and preserve focus and the final state under reduced motion.
 6. **Components (`ui-component-architecture`)**: Design composable compound components covering all 9 lifecycle states and accessible form validation.

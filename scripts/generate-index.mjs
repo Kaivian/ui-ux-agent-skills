@@ -26,6 +26,8 @@ export function buildIndexData(rootDir = getRepoRoot(import.meta.url)) {
     return {
       id: data.name || slug,
       name: data.name || slug,
+      displayName: data.metadata?.['display-name'] || data.name || slug,
+      summary: data.metadata?.summary || data.description || '',
       description: data.description || '',
       license: data.license || pkg.license || 'MIT',
       category: data.metadata?.category || 'ui-ux',

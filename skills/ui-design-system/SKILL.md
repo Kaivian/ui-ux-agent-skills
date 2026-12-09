@@ -1,8 +1,10 @@
 ---
 name: ui-design-system
-description: Design and implement cohesive design systems with semantic OKLCH/HSL color tokens, light/dark surface hierarchies, fluid typography scales, spacing rhythm, elevation, and Tailwind CSS v4 @theme or CSS custom properties. Use when building a UI from scratch, establishing design tokens, theming dark/light mode, or unifying inconsistent styles.
+description: Design and manage themes using semantic color pairs, surface hierarchy, typography, spacing, shape and icons. Use when establishing tokens, implementing system/light/dark preferences, or adapting a shared theme to nested components and overlays.
 license: MIT
 metadata:
+  display-name: Design systems
+  summary: Build semantic themes, type scales and a consistent SVG icon vocabulary.
   author: Kaivian
   version: "1.0.0"
   category: design-system
@@ -10,7 +12,7 @@ metadata:
     - design-tokens
     - color-palette
     - typography
-    - tailwind-v4
+    - theme-management
     - dark-mode
 ---
 
@@ -18,11 +20,17 @@ metadata:
 
 Create disciplined, multi-theme design token architectures before authoring individual components. Never hardcode arbitrary hex colors, ad-hoc pixel spacing, or random font sizes inside component files.
 
+## Set the Design Baseline
+
+- Honor the product's existing theme. For a new UI, start with CSS custom properties and native controls. Choose the smallest set of roles that distinguishes content, actions, selection, feedback and focus.
+- Separate canvas (`background`), inline panels (`surface`), floating panels (`overlay`), form controls (`field-*`), and inset tracks or secondary fields (`fill`). Pair each layer with its foreground and assign surface, field, and overlay shadows by role. Use an accent for the primary action and semantic soft fills for supporting actions and statuses. Measure the resulting color pairs in both themes.
+- Use real SVG geometry for every authored icon. Never use emoji in interface copy, decoration or fallbacks. Keep native control indicators and use the same SVG for the same action. Read the [icon guide](./references/iconography.md) for family, alignment and accessible naming.
+
 ## Core Workflow
 
 1. **Establish the Domain Personality & Contrast Polarity**
    - Pick **one** dominant neutral base (`slate`, `zinc`, `stone`, or tinted neutral) and **one** primary brand accent, plus **one** optional secondary accent.
-   - Define explicit surface layering rather than flat monochrome backgrounds:
+   - Use the role names already provided by the project. For a standalone token system, start with these layers:
      - `--bg-canvas` (page base)
      - `--bg-surface` (cards, panels)
      - `--bg-elevated` (popovers, modals, sticky headers)
@@ -33,7 +41,7 @@ Create disciplined, multi-theme design token architectures before authoring indi
    - **Primitive tokens** (raw values): `--palette-indigo-500`, `--space-4`.
    - **Semantic tokens** (intent): `--color-action-primary`, `--border-subtle`, `--text-danger`.
    - **Component tokens** (scoped overrides, only when needed): `--btn-primary-bg`.
-   - Components consume **semantic tokens only**. Switching themes (light, dark, high-contrast) happens solely by remapping semantic tokens.
+   - Components consume semantic roles directly or through a scoped component alias. Keep structural relationships such as child radius and inset in component CSS. Map a brand or mode at the theme boundary so features can share the same component styles.
 
 3. **Typography & Spacing Rhythm**
    - Use a modular type scale (e.g., `1.200` Minor Third for compact SaaS dashboards; `1.250` Major Third for marketing/editorial) with explicit `line-height` and `letter-spacing` pairs.
@@ -41,14 +49,13 @@ Create disciplined, multi-theme design token architectures before authoring indi
    - Apply `font-variant-numeric: tabular-nums` to prices, counters, tables, timestamps, and metrics so digits never jitter.
    - Anchor all spacing on a 4px/8px grid (`4, 8, 12, 16, 24, 32, 48, 64, 96`).
 
-4. **Dark Mode Rules (Never Just Invert)**
-   - Avoid pure `#000000` canvas + pure `#FFFFFF` text (causes halation); prefer `#090B10`–`#0F172A` canvases and `#F1F5F9`–`#F8FAFC` primary ink.
-   - Replace heavy drop shadows with subtle `1px` top/outer borders (`rgba(255,255,255,0.08)`) and progressive surface lightness for elevated layers.
-   - Desaturate vibrant brand accents slightly in dark mode to maintain comfortable luminance and WCAG contrast.
+4. **Dark Mode**
+   - Choose dark surface and foreground pairs deliberately. Use subtle edge highlights, tonal separation, and restrained shadows to convey elevation on a dark canvas.
+   - Adjust brand accents and their foreground pairs based on measured contrast in the rendered theme.
 
 5. **Implementation Targets**
-   - For Tailwind CSS v4, emit tokens inside `@theme` and semantic variables in `:root` / `[data-theme="dark"]`.
-   - For vanilla CSS / CSS Modules / design-token JSON, follow the full scales and examples in [tokens-and-scales.md](./references/tokens-and-scales.md).
+   - Use the [semantic palette and scales](./references/tokens-and-scales.md) to define paired colors for actual surfaces and states. The optional utility mapping is for projects already using Tailwind.
+   - For preference precedence, persistence, first paint, scoped overrides and portaled overlays, use [Managing theme preference and scope](./references/theme-management.md).
 
 ## Verification Checklist
 

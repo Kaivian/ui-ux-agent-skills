@@ -8,6 +8,7 @@ Thank you for helping make AI coding agents better at UI/UX engineering!
 2. **Single Source of Truth**: Skill content lives once in `skills/<skill-name>/SKILL.md` with optional `references/`. Never duplicate skill bodies across agent directories.
 3. **Progressive Disclosure**: Keep `SKILL.md` concise and actionable; move deep reference checklists and token tables into `references/*.md`.
 4. **Cross-Agent Compatibility**: Instructions must stay vendor-neutral (avoid hardcoding proprietary tool calls unless scoped gracefully).
+5. Write repository prose, examples, comments and user-facing messages in English. Explain skill patterns locally so a reader can apply them without consulting another repository. Name icon families when their visual characteristics help the reader choose a glyph.
 
 ## Adding or Updating a Skill
 

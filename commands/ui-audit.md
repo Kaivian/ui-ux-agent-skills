@@ -1,5 +1,5 @@
 ---
-description: Run a comprehensive UI/UX, design-token, responsive, and WCAG 2.2 accessibility audit on the target screen or component.
+description: Audit a screen across themes, component composition, responsive layout, motion, accessibility and UX.
 ---
 
 # /ui-audit
@@ -12,3 +12,5 @@ Perform a full-spectrum UI/UX engineering audit on the specified files, componen
 4. **Responsive & Motion Craft**: Check against `skills/responsive-layout-craft/SKILL.md` and `skills/micro-interactions-motion/SKILL.md` for horizontal overflow at `320px`, layout-thrashing animations, and missing `prefers-reduced-motion`.
 
 Return a prioritized `P0`–`P3` action list with exact file locations and ready-to-apply fixes.
+
+Exercise the real task with long content, a rejected write and a filtered list. Verify SVG-only iconography, skeleton alignment and a reachable recovery action after transient feedback disappears.

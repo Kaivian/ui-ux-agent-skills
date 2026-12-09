@@ -89,5 +89,6 @@ Place `.stat-card` **inside** `.widget-slot`. The wrapper measures the available
 
 ## 4. Responsive Data Table Strategy
 
-- Never squish 8+ table columns into unreadable 1-word-per-line slivers on mobile.
-- Either wrap tables in a horizontally scrollable container (`overflow-x: auto; -webkit-overflow-scrolling: touch;`) with a subtle scroll shadow **and** `tabindex="0"` + `aria-label`, OR collapse secondary columns into key-value stacked cards below `40rem`.
+Keep the grid track shrinkable with `minmax(0, 1fr)`. Give the table its own horizontal scroll container and place the filter toolbar, result count and pagination outside that container. At 320 CSS px, scroll to the last column, then use Next page. The pager should stay in view and the page itself should keep its width. Give a keyboard-focusable scroll region an accessible name. For item-by-item lookup, a stacked row with visible field labels can use the available space. Preserve aligned columns when the task requires cross-row comparison. [HeroUI table layout and scroll container](https://github.com/heroui-inc/heroui/blob/9828b636597175a6f6e120241611afa57ac651a1/packages/styles/components/table.css)
+
+For resizable columns, test the hit area at both edges of a header in LTR and RTL. Dragging the divider should resize the intended column. Clicking the neighboring sort button should sort once and preserve column width. Provide a single-pointer alternative for resizing, such as a column-width menu, and a keyboard path. Test a wrapped header at high zoom before pinning its width.

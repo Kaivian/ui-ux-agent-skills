@@ -11,6 +11,10 @@
 | Feedback | Paired subtle fills and readable foregrounds for danger, success and warning | Use the pair for compact inline feedback. Add the status in words. Reserve a strong danger fill for an action whose consequence warrants it. |
 | Focus | `--ring-focus` | Verify the ring against the surface it actually touches. Use an offset or two-color treatment where the same control can appear on varied fills. |
 
+## System colors for custom controls
+
+Test custom checkboxes with forced colors active as well as with both theme preferences. Compare unchecked, mixed, checked, disabled and keyboard-focused states on the actual surface. A fill or shadow can disappear when the browser substitutes system colors. Keep the boundary and check or dash discernible and give focus its own outline. For disabled controls, use an appropriate system color such as `GrayText` when an override is needed. Fluent UI assigns it to both the disabled label and indicator. Check that the drawn mixed state also matches the native checkbox state. [Fluent UI checkbox styles](https://github.com/microsoft/fluentui/blob/b230589f642b1e62f0bd01ac056c104e2a6eba70/packages/react-components/react-checkbox/library/src/components/Checkbox/useCheckboxStyles.styles.ts)
+
 ## A standalone CSS theme
 
 These example pairs use sRGB values for easy sampling. OKLCH or HSL palettes can supply the same roles. When varying lightness or chroma, measure the resulting foreground/background contrast. The same lightness step can produce different contrast at different hues.

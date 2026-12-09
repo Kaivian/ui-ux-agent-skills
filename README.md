@@ -130,6 +130,17 @@ For example, ask `/ui-audit /invoices — apply the overdue filter using only th
 
 See the [subscription checkout walkthrough](./qa/checkout-review/review.md) for an example of a shopper changing their mind and returning to compare plans.
 
+### Implementation references
+
+The guides link to source files and browser tests for decisions that are easy to miss in a screenshot.
+
+| Code studied | Behavior to reproduce | Skill guide |
+| --- | --- | --- |
+| HeroUI and TanStack Table | Type in an editable cell, sort tied values, and select a page with a locked row. | [Table interactions](./skills/data-table-design/references/table-interactions.md) |
+| HeroUI and Radix Primitives | Close and reopen a layered overlay during its exit. Check focus, backdrop and final opacity. | [Transition lifecycles](./skills/micro-interactions-motion/references/transition-lifecycles.md) |
+| Microsoft Fluent UI | Distinguish a mixed checkbox from a disabled or focused checkbox in forced colors. | [Semantic tokens and system colors](./skills/ui-design-system/references/tokens-and-scales.md) |
+| D3 Shape | Plot a zero and a missing interval, then compare the chart with the detail records. | [Analytical screens](./skills/data-table-design/references/analytical-screens.md) |
+
 ---
 
 ## Repository Architecture

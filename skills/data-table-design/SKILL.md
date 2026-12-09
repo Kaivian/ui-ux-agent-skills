@@ -17,7 +17,7 @@ Start with a question the person can answer using the data. “Which overdue inv
 
 ## Choose the surface
 
-- Use a semantic HTML table for scanning records and comparing exact values across rows. A sort button, row link or checkbox can live inside a native table. Choose a composite grid when the task needs cell-to-cell keyboard navigation or spreadsheet-style editing. For focus, selection, sorting and result states, use [Table interactions](./references/table-interactions.md).
+- Use a semantic HTML table for scanning records and comparing exact values across rows. A sort button, row link or checkbox can live inside a native table. Choose a composite grid when the task needs cell-to-cell keyboard navigation or spreadsheet-style editing. Test what happens when a cell editor and grid navigation both recognize the same keystroke. For editing, mixed selection and sorting, use [Table interactions](./references/table-interactions.md).
 - Use a chart for a trend or distribution, a summary for a decision-relevant figure, and a detail view for the records and exceptions that explain it. Define how filters, periods and units travel between them. For analytical screens, use [Metrics and drill-down](./references/analytical-screens.md).
 
 ## Keep the data legible

@@ -6,6 +6,8 @@ For each headline figure, name the population, unit, aggregation, relevant times
 
 Choose a line for a trend over time, aligned bars for comparing categories, and a table for exact lookup. Label units and time intervals directly. Use a zero baseline for bars encoding magnitude. Show a missing observation as a gap or a stated estimate. Give the chart a text summary or a tabular path to the same information, including any detail otherwise available only on hover.
 
+**Verify a missing reporting period.** For a daily series, try values of 4, 0, missing and 7 on consecutive dates. The second point belongs on zero. The line should break across the third date when a gap means unknown. If the service omits missing dates, first align the data with the expected reporting calendar. Dropping the missing point connects its neighbors. Configure a D3 line generator with `.defined(d => Number.isFinite(d.value))` for numeric-or-null values and one row per expected date. A lone valid observation after a gap may need a point marker to remain visible. Check the chart, tooltip and detail table against the same four values. [D3 line generator](https://github.com/d3/d3-shape/blob/v3.2.0/src/line.js)
+
 ## Work through an example
 
 A collections manager sees **12 overdue invoices totaling USD 8,400** for one account as of the end of November. Selecting the figure should open those invoices with the account, currency and cutoff still apparent. A five-row page can show “5 of 12” and a separate page subtotal. Only a total computed across all 12 records can represent the headline. If the queue uses live balances and the figure uses a month-end snapshot, identify both dates and explain why they can differ.

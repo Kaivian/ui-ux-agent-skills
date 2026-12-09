@@ -27,7 +27,13 @@
 - Use native `<button aria-expanded="true|false" aria-controls="<panel-id>">` inside a heading (`<h3><button>...</button></h3>`) or native `<details><summary>`.
 
 ### Icon-Only Buttons
+
 - Must have an accessible name via `aria-label="Close settings"` or `<span class="sr-only">Close settings</span>`, with `aria-hidden="true"` on the decorative SVG icon.
+
+### Range filters and timeline windows
+
+- Give each adjustable endpoint its own name, current value and effective bounds. Expose human-readable units when the numeric value alone is ambiguous. Keep the tab order stable and update the dependent thumb's bounds when its neighbor moves. Try keyboard adjustment to each limit and a tap-only or field-based alternative for a custom drag control. [WAI multi-thumb slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/)
+- A fixed-width window and two adjustable endpoints have different outcomes. For a 30-second window on a two-minute track, moving the window to the end should yield 1:30–2:00. When editing one endpoint, the other should stay put within the product's duration constraints. If an annotation is separately actionable, activating it should only perform its labeled task. Check keyboard focus and the announced value after each action.
 
 ### Images & SVGs
 - Meaningful image: concise descriptive `alt="..."` conveying purpose (not "image of...").

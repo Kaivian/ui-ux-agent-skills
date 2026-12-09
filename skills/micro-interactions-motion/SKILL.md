@@ -6,7 +6,7 @@ metadata:
   display-name: Interaction & motion
   summary: Guide attention through navigation, new content and interrupted transitions.
   author: Kaivian
-  version: "1.0.0"
+  version: "1.1.0"
   category: motion
   tags:
     - micro-interactions

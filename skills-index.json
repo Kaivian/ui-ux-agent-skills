@@ -2,7 +2,7 @@
   "$schema": "https://agentskills.io/schemas/skills-index-v1.json",
   "name": "ui-ux-agent-skills",
   "displayName": "UI/UX Agent Skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Six UI/UX skills for semantic themes and SVG icons, responsive components, accessible feedback, CSS motion and UX audits.",
   "homepage": "https://kaivian.github.io/ui-ux-agent-skills/",
   "repository": "https://github.com/Kaivian/ui-ux-agent-skills.git",
@@ -69,7 +69,7 @@
         "aria",
         "keyboard-navigation"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "Kaivian",
       "path": "skills/a11y-wcag-audit/SKILL.md",
       "trigger": "/a11y-wcag-audit",
@@ -92,7 +92,7 @@
         "performance",
         "reduced-motion"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "Kaivian",
       "path": "skills/micro-interactions-motion/SKILL.md",
       "trigger": "/micro-interactions-motion",
@@ -117,7 +117,7 @@
         "rtl-support",
         "mobile-first"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "Kaivian",
       "path": "skills/responsive-layout-craft/SKILL.md",
       "trigger": "/responsive-layout-craft",
@@ -140,7 +140,7 @@
         "frontend-craft",
         "design-engineering"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "Kaivian",
       "path": "skills/ui-component-architecture/SKILL.md",
       "trigger": "/ui-component-architecture",
@@ -166,7 +166,7 @@
         "theme-management",
         "dark-mode"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "Kaivian",
       "path": "skills/ui-design-system/SKILL.md",
       "trigger": "/ui-design-system",
@@ -191,7 +191,7 @@
         "cognitive-load",
         "conversion"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "Kaivian",
       "path": "skills/ux-audit-heuristics/SKILL.md",
       "trigger": "/ux-audit-heuristics",

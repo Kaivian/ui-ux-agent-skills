@@ -6,7 +6,7 @@ metadata:
   display-name: Accessibility audits
   summary: Check focus, contrast, keyboard paths and accessible names against WCAG 2.2.
   author: Kaivian
-  version: "1.0.0"
+  version: "1.1.0"
   category: accessibility
   tags:
     - accessibility

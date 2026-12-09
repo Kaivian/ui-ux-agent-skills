@@ -5,6 +5,12 @@ All notable changes to `ui-ux-agent-skills` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-09
+
+- Add component composition, responsive layout and motion commands for Claude Code and Cursor.
+- Expand the six skills with SVG icon guidance, theme management, loading and recovery patterns.
+- Redesign the searchable GitHub Pages catalog.
+
 ## [1.0.0] - 2026-12-09
 
 ### Added

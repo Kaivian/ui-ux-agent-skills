@@ -6,7 +6,7 @@ metadata:
   display-name: Component architecture
   summary: Compose cards, fields and actions with clear boundaries and useful feedback.
   author: Kaivian
-  version: "1.0.0"
+  version: "1.1.0"
   category: components
   tags:
     - components

@@ -6,7 +6,7 @@ metadata:
   display-name: Responsive layout
   summary: Fit real content into grids, narrow panels and layouts that adapt to their container.
   author: Kaivian
-  version: "1.0.0"
+  version: "1.1.0"
   category: layout
   tags:
     - responsive-design

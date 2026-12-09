@@ -6,7 +6,7 @@ metadata:
   display-name: UX heuristics
   summary: Find friction in a user journey and prioritize fixes by their impact.
   author: Kaivian
-  version: "1.0.0"
+  version: "1.1.0"
   category: ux-audit
   tags:
     - ux-audit

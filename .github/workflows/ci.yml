@@ -26,6 +26,15 @@ jobs:
         run: npm run validate
       - name: Check skills-index.json freshness
         run: npm run check:index
+      - name: Install native marketplace and browser test tools
+        if: matrix.os == 'ubuntu-latest' && matrix.node == '22'
+        shell: bash
+        run: |
+          tools_dir="$RUNNER_TEMP/uiux-test-tools"
+          npm install --prefix "$tools_dir" --no-save playwright@1.62.0 @openai/codex@0.174.0-alpha.17
+          "$tools_dir/node_modules/.bin/playwright" install --with-deps chromium
+          echo "$tools_dir/node_modules/.bin" >> "$GITHUB_PATH"
+          echo "UIUX_PLAYWRIGHT_MODULE=$tools_dir/node_modules/playwright" >> "$GITHUB_ENV"
       - name: Run unit and CLI installation tests
         run: npm test
       - name: Build static Marketplace site

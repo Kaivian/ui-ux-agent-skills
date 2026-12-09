@@ -8,12 +8,7 @@ metadata:
   author: Kaivian
   version: "1.1.0"
   category: components
-  tags:
-    - components
-    - form-ux
-    - edge-states
-    - frontend-craft
-    - design-engineering
+  tags: components, form-ux, edge-states, frontend-craft, design-engineering
 ---
 
 # UI Component Architecture & Visual Craft
@@ -41,10 +36,11 @@ Build components that feel intentionally crafted by a senior design engineer—r
    - Forward native attributes, accessible names, events and focus references to the actual control. Work through the [component boundaries example](./references/component-boundaries.md) when factoring repeated UI or deciding which layer owns state and styling.
 
 3. **High-Craft Form UX**
-   - Top-aligned labels (`12px–14px` medium weight) maximize scan speed on both desktop and mobile.
+   - Keep each question and its label visible together when text wraps or the keyboard opens. Decide who needs to answer it and what the service does with the answer. For example, ask for a delivery phone number only on the fulfillment path that uses it, and explain its use there. Jarrett and Teinaki's workshop calls this inventory a question protocol. [Creating truly accessible forms, SDinGov 2024](https://www.effortmark.co.uk/workshop-accessible-forms-sdingov24/)
    - Validate **on blur** (after user leaves field) or **on submit**—never show aggressive red errors on the very first keystroke while typing (`reward early, punish late`: clear error immediately on valid input).
    - Provide smart `inputmode` (`numeric`, `email`, `tel`, `url`) and `autocomplete` attributes for mobile keyboards and password managers.
    - Place helper hints above or directly below inputs via `aria-describedby`—never hide critical constraints inside disappearing placeholders.
+   - For a button inside a scrollable row, keep pressed styling separate from committing the action. Use native button activation. Try a tap, a scroll starting on the button, a release outside with a mouse, and keyboard activation. Confirm that a canceled gesture commits nothing and an intentional activation commits once. Adobe's press implementation handles cancellation and multiple input types explicitly. [React Spectrum press handling](https://github.com/adobe/react-spectrum/blob/main/packages/react-aria/src/interactions/usePress.ts)
 
 4. **Anti-Generic-AI Visual Discipline**
    - Avoid tired visual clichés unless requested by a brand: arbitrary purple-pink gradients, identical 3-card icon grids with glowing neon borders, fake decorative metrics, or bloated padding hiding sparse content.

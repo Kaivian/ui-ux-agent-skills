@@ -38,7 +38,44 @@ const filterPanel = document.querySelector('.filter-panel');
 const query = document.querySelector('#skill-search');
 const category = document.querySelector('#category-filter');
 const cards = [...document.querySelectorAll('.skill-slot')];
+const atlas = document.querySelector('.hero-figure');
+if (atlas && cards.length > 1) {
+  const image = atlas.querySelector('#atlas-image');
+  const link = atlas.querySelector('#atlas-link');
+  const title = atlas.querySelector('#atlas-title');
+  const position = atlas.querySelector('#atlas-count');
+  const status = atlas.querySelector('#atlas-status');
+  const length = String(cards.length).padStart(2, '0');
+  let current = 0;
+
+  function showSkill(offset) {
+    current = (current + offset + cards.length) % cards.length;
+    const card = cards[current];
+    const skill = card.querySelector('.skill-link');
+    title.textContent = skill.textContent.trim();
+    link.href = skill.href;
+    image.src = card.querySelector('.plate img').src;
+    position.textContent = `${String(current + 1).padStart(2, '0')} / ${length}`;
+    status.textContent = `${title.textContent}, skill ${current + 1} of ${cards.length}.`;
+  }
+
+  atlas.querySelector('#atlas-prev').addEventListener('click', () => showSkill(-1));
+  atlas.querySelector('#atlas-next').addEventListener('click', () => showSkill(1));
+  atlas.querySelector('.atlas-controls').hidden = false;
+}
+
+const spotlightMedia = matchMedia('(pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)');
+for (const card of document.querySelectorAll('.skill-card')) {
+  card.addEventListener('pointermove', event => {
+    if (!spotlightMedia.matches) return;
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`);
+    card.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`);
+  });
+}
+
 const count = document.querySelector('#count');
+const visibleCount = document.querySelector('.section-count');
 const empty = document.querySelector('#empty');
 
 function filterSkills() {
@@ -51,6 +88,7 @@ function filterSkills() {
     if (!card.hidden) shown += 1;
   }
   empty.hidden = shown > 0;
+  visibleCount.textContent = String(shown).padStart(2, '0');
   count.textContent = `${shown} ${shown === 1 ? 'skill' : 'skills'}`;
 }
 

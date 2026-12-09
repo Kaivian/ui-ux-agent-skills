@@ -198,10 +198,13 @@ export function validateRepository(rootDir = getRepoRoot(import.meta.url)) {
     const codexItem = codexMarketplace.plugins?.[0];
     assert(
       errors,
-      Boolean(codexItem?.name && codexItem?.source?.path) &&
+      Boolean(codexItem?.name) && codexItem.name === codexPlugin.name && codexItem.source?.source === 'local' &&
+        typeof codexItem.source.path === 'string' && codexItem.source.path.startsWith('./') &&
         fs.existsSync(resolveRelativeAsset(rootDir, codexItem.source.path)),
-      '.agents/plugins/marketplace.json must reference a valid source.path',
+      '.agents/plugins/marketplace.json must identify the plugin and a typed local source.path',
     );
+    assert(errors, ['ON_INSTALL', 'ON_USE'].includes(codexItem?.policy?.authentication),
+      '.agents/plugins/marketplace.json authentication must be ON_INSTALL or ON_USE');
     assert(
       errors,
       fs.existsSync(resolveRelativeAsset(rootDir, codexPlugin.skills || '')),
@@ -303,6 +306,11 @@ export function validateRepository(rootDir = getRepoRoot(import.meta.url)) {
     );
 
     // Check relative markdown links inside SKILL.md
+    if (data.metadata !== undefined) {
+      assert(errors, data.metadata !== null && typeof data.metadata === 'object' &&
+        !Array.isArray(data.metadata) && Object.values(data.metadata).every(value => typeof value === 'string'),
+        `skills/${dirName}/SKILL.md metadata values must be strings`);
+    }
     const linkMatches = body.matchAll(/\[[^\]]+\]\((\.[^)]+)\)/g);
     for (const match of linkMatches) {
       const target = match[1].split('#')[0];

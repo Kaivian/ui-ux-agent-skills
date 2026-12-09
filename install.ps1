@@ -2,7 +2,7 @@ param(
   [string]$Agent = "all",
   [ValidateSet("project", "user")]
   [string]$Scope = "project",
-  [string]$TargetDir = (Get-Location).Path,
+  [string]$TargetDir,
   [string]$Repo = "Kaivian/ui-ux-agent-skills",
   [string]$Ref = "main"
 )
@@ -27,24 +27,39 @@ try {
     $NodeMajor = [int](& node -p "process.versions.node.split('.')[0]")
     if ($NodeMajor -ge 20) {
       $CliPath = Join-Path $RepoDir "bin\cli.mjs"
-      & node $CliPath install --agent $Agent --scope $Scope --target $TargetDir
+      $TargetArgs = @()
+      if ($TargetDir) { $TargetArgs = @('--target', $TargetDir) }
+      & node $CliPath install --agent $Agent --scope $Scope @TargetArgs
       if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       return
     }
   }
 
-  $BaseDir = if ($Scope -eq "user") { $HOME } else { $TargetDir }
+  $BaseDir = if ($TargetDir) { $TargetDir } elseif ($Scope -eq "user") { $HOME } else { (Get-Location).Path }
+  $BaseDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($BaseDir)
   $SkillsSrc = Join-Path $RepoDir "skills"
 
   function Copy-SkillsTo([string]$DestPath) {
-    New-Item -ItemType Directory -Force -Path $DestPath | Out-Null
-    Copy-Item -Path (Join-Path $SkillsSrc "*") -Destination $DestPath -Recurse -Force
+    foreach ($File in (Get-ChildItem -LiteralPath $SkillsSrc -Recurse -File)) {
+      $DestFile = Join-Path $DestPath $File.FullName.Substring($SkillsSrc.Length + 1)
+      if (Test-Path -LiteralPath $DestFile) {
+        if ((Get-FileHash -LiteralPath $File.FullName).Hash -ne (Get-FileHash -LiteralPath $DestFile).Hash) {
+          throw "Conflict (preserved): $DestFile"
+        }
+        continue
+      }
+      [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($DestFile))
+      [IO.File]::Copy($File.FullName, $DestFile)
+    }
   }
 
   $Targets = if ($Agent -eq "all") { @("antigravity", "claude", "cursor", "codex", "gemini", "copilot", "windsurf") } else { $Agent.Split(",") }
   foreach ($Item in $Targets) {
     switch ($Item.Trim().ToLowerInvariant()) {
-      "antigravity" { Copy-SkillsTo (Join-Path $BaseDir ".agents\skills") }
+      "antigravity" {
+        $Sub = if ($Scope -eq "user") { ".gemini\config\skills" } else { ".agents\skills" }
+        Copy-SkillsTo (Join-Path $BaseDir $Sub)
+      }
       "codex"       { Copy-SkillsTo (Join-Path $BaseDir ".agents\skills") }
       "claude"      { Copy-SkillsTo (Join-Path $BaseDir ".claude\skills") }
       "cursor"      { Copy-SkillsTo (Join-Path $BaseDir ".cursor\skills") }

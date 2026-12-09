@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hóa đơn</title>
+<style>
+  :root { --paper: white; --ink: #202124; --large-text: #888; --gap: 1rem; }
+  html { background: var(--paper); }
+  body { background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui; }
+  /* Deliberate WCAG boundary case: large text at more than 3:1 and less than 4.5:1. */
+  h1 { font-size: 2rem; color: var(--large-text); }
+  [role=tablist] { display: flex; gap: var(--gap); }
+  [role=tab] { height: 20px; }
+  [role=tab][aria-selected=true] { font-weight: bold; }
+  form { display: grid; gap: var(--gap); max-inline-size: 25rem; min-inline-size: 0; }
+  textarea, .save { box-sizing: border-box; max-inline-size: 100%; overflow-wrap: anywhere; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+</style>
+<main>
+  <h1>Hóa đơn</h1>
+  <div role="tablist" aria-label="Trạng thái">
+    <button role="tab" id="open" aria-selected="true" aria-controls="open-panel">Đang mở</button>
+    <button role="tab" id="paid" aria-selected="false" tabindex="-1" aria-controls="paid-panel">Đã trả</button>
+  </div>
+  <section role="tabpanel" id="open-panel" aria-labelledby="open">Hóa đơn đang mở</section>
+  <section role="tabpanel" id="paid-panel" aria-labelledby="paid" hidden>Hóa đơn đã thanh toán</section>
+  <form>
+    <label for="draft">Ghi chú hóa đơn</label>
+    <textarea id="draft"></textarea>
+    <button class="save">Lưu ghi chú và gửi yêu cầu kiểm tra lại thông tin thanh toán</button>
+    <p role="status"></p>
+  </form>
+</main>
+<script>
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  function select(tab) {
+    for (const item of tabs) {
+      const active = item === tab;
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+      document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+    }
+    tab.focus();
+  }
+  for (const tab of tabs) {
+    tab.onclick = () => select(tab);
+    tab.onkeydown = event => {
+      if (['ArrowRight', 'ArrowLeft'].includes(event.key)) {
+        event.preventDefault();
+        select(tabs.find(item => item !== tab));
+      }
+    };
+  }
+  document.querySelector('form').onsubmit = async event => {
+    event.preventDefault();
+    const result = await fetch('/draft', { method: 'POST' });
+    document.querySelector('[role=status]').textContent = result.ok ? 'Đã lưu' : 'Chưa lưu. Hãy thử lại.';
+  };
+</script>
+</html>

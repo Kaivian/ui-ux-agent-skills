@@ -4,9 +4,9 @@ description: Audit keyboard access, SVG control names, focus and status announce
 
 # /a11y-check
 
-Execute a targeted WCAG 2.2 Level AA audit using `skills/a11y-wcag-audit/SKILL.md` and `skills/a11y-wcag-audit/references/wcag-2-2-checklist.md`:
+Use the installed `a11y-wcag-audit` skill and its WCAG checklist for the requested route or component.
 
 1. Inspect landmarks, heading order, form label bindings (`for`/`aria-describedby`/`aria-invalid`), and live status announcements.
-2. Check keyboard operability (`Tab`, `Enter`, `Space`, `Esc`, arrow navigation) and `:focus-visible` ring contrast.
-3. Flag contrast violations (`< 4.5:1` text / `< 3:1` UI) and small touch targets (`< 24x24px`).
+2. Trace keyboard focus through standalone and composite controls. Exercise the composite's internal navigation keys and check focus visibility.
+3. Measure contrast for the rendered text size and weight, and for essential control features. Measure pointer hit regions and check SC 2.5.8 exceptions. Report the applicable criterion, level, evidence and reproduction steps for each failure.
 4. Inspect the accessible name on each icon-only control and hide decorative SVGs from assistive technology. Verify a failed save, insertion and reduced-motion path. Report observed issues separately from remaining manual screen-reader checks.

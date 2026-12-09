@@ -8,7 +8,7 @@
     {
       "name": "ui-ux-agent-skills",
       "source": "./",
-      "description": "Six UI/UX skills for semantic themes and SVG icons, responsive components, accessible feedback, CSS motion and UX audits."
+      "description": "UI/UX skills for semantic themes, responsive components, data tables and dashboards, accessible feedback, CSS motion and usability reviews."
     }
   ]
 }

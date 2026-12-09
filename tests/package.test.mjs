@@ -97,6 +97,13 @@ test('CLI installer deploys cleanly across all supported agents in project scope
       const source = fs.readFileSync(path.join(REPO_ROOT, command.path), 'utf8');
       for (const target of ['.claude', '.cursor']) {
         assert.equal(fs.readFileSync(path.join(tmpDir, target, command.path), 'utf8'), source);
+        assert.doesNotMatch(source, /`(?:\.\/)?skills\//, 'Command assumes a repository-root skills folder');
+        const skillDirs = fs.readdirSync(path.join(tmpDir, target, 'skills'))
+          .filter(name => source.includes('`' + name + '`'));
+        assert.ok(skillDirs.length, `No installed skill named by ${command.path}`);
+        for (const [, ref] of source.matchAll(/`(references\/[^\s`]+\.md)`/g)) {
+          assert.ok(skillDirs.some(name => fs.existsSync(path.join(tmpDir, target, 'skills', name, ref))), ref);
+        }
       }
     }
   } finally {

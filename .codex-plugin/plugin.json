@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ui-ux-agent-skills",
   "version": "1.1.0",
-  "description": "Six UI/UX skills for semantic themes and SVG icons, responsive components, accessible feedback, CSS motion and UX audits.",
+  "description": "UI/UX skills for semantic themes, responsive components, data tables and dashboards, accessible feedback, CSS motion and usability reviews.",
   "skills": "./skills/",
   "interface": {
     "displayName": "UI/UX Agent Skills",

@@ -8,12 +8,7 @@ metadata:
   author: Kaivian
   version: "1.1.0"
   category: layout
-  tags:
-    - responsive-design
-    - css-grid
-    - container-queries
-    - rtl-support
-    - mobile-first
+  tags: responsive-design, css-grid, container-queries, rtl-support, mobile-first
 ---
 
 # Responsive Layout & Fluid Architecture
@@ -47,6 +42,8 @@ Design layouts that adapt intrinsically to container space and viewport constrai
 
 ## Adapt Compositions to Their Container
 
+- Test the same compact toolbar with touch and a fine pointer. Viewport width tells you how much fits. It cannot tell you how someone will activate a control on a touchscreen laptop. Keep essential actions available without hover and use pointer media queries only to enhance the base layout. [MDN pointer media feature](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/pointer)
+- In a timed Android tapping game, Henze and colleagues recorded over 120 million touches and found errors varied with target size and screen position. For neighboring row actions, measure the actual hit areas, then try tapping either action and starting a scroll there on a representative device. Increase the gap or wrap the actions if the neighboring command fires. Record the input and device tested. Emulation can verify geometry but physical use is needed to assess grip and reach. [Henze et al., MobileHCI 2011](https://nhenze.net/uploads/100000000-Taps-Analysis-and-Improvement-of-Touch-Performance-in-the-Large.pdf)
 - Let card content and form fields shrink within grid tracks. Keep labels and descriptions readable when density changes. Move button groups onto multiple lines or stack their actions when localized labels no longer fit, preserving the decision order and touch target size.
 - Choose the transition by shrinking the actual slot until the longest title, trailing action and required gaps compete. Test the same component in a sidebar and a grid on the same viewport. See the [container and card-grid examples](./references/layout-patterns.md) for slot ownership and fallback order.
 - Anchor Select and Popover to their triggers. Use the trigger width as a minimum when the available space permits, cap the panel to the available width, and let a long list scroll within its own bounded region. Test collision handling and long item labels in narrow containers.

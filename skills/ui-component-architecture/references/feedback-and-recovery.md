@@ -16,6 +16,8 @@ Use a toast for a brief result when work can continue, such as “Report downloa
 
 Keep focus with the task. A pre-existing polite status region can announce a routine result once. Reserve an alert for urgent feedback that warrants interruption. Put an actionable link or button in the normal tab order. Give timed notifications a persistent way to recover time-sensitive actions and pause dismissal while the user is interacting with them.
 
+For a rejected form with errors across sections, focus an error summary on submission and link each message to its field. Follow a link with the keyboard at high zoom. The field should receive focus with its label or group legend still in view, and the person's other answers should survive correction. GOV.UK Frontend scrolls the relevant question into view before focusing the input. [GOV.UK error summary implementation](https://github.com/alphagov/govuk-frontend/blob/main/packages/govuk-frontend/src/govuk/components/error-summary/error-summary.mjs)
+
 ## Choose a loading state by what is known
 
 | Situation | What to render |

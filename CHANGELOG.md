@@ -5,6 +5,11 @@ All notable changes to `ui-ux-agent-skills` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- Add the `data-table-design` skill and `/design-table` command for work queues, accessible tables and analytical dashboards.
+- Extend behavioral UX reviews with subscription offer comparisons, return navigation and evidence from a public checkout walkthrough.
+
 ## [1.1.0] - 2026-12-09
 
 - Add component composition, responsive layout and motion commands for Claude Code and Cursor.

@@ -31,23 +31,32 @@ export function escapeHtml(value) {
     .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 
+const agentLabels = {
+  'claude-code': 'Claude Code', cursor: 'Cursor', 'openai-codex': 'OpenAI Codex',
+  antigravity: 'Antigravity', 'gemini-cli': 'Gemini CLI', 'github-copilot': 'GitHub Copilot',
+  windsurf: 'Windsurf',
+};
+
+const catalogOrder = ['design-system', 'components', 'layout', 'data-views', 'accessibility', 'motion', 'ux-audit'];
+const ordinal = value => String(value).padStart(2, '0');
+const studyPath = skill => `./studies/${escapeHtml(skill.category)}.svg`;
+
 function renderCard(skill, source) {
   const e = escapeHtml;
   const search = [skill.name, skill.displayName, skill.description, skill.summary, ...skill.tags, ...skill.references].join(' ');
-  const referenceLabel = `${skill.references.length} reference ${skill.references.length === 1 ? 'guide' : 'guides'}`;
   return `<div class="skill-slot" data-category="${e(skill.category)}" data-search="${e(search.toLowerCase())}">
     <article class="skill-card">
-      <div class="skill-card__top">
-        <span class="skill-icon">${icon(skill.category)}</span>
+      <div class="card-plate plate" aria-hidden="true">
+        <img src="${studyPath(skill)}" width="400" height="296" loading="lazy" alt="" />
+      </div>
+      <div class="card-body">
+        <h3><a class="skill-link" href="${source}/${e(skill.path)}"><span>${e(skill.displayName)}</span>${icon('external')}</a></h3>
+        <p>${e(skill.summary)}</p>
         <code class="skill-trigger">${e(skill.trigger)}</code>
       </div>
-      <div class="skill-card__body">
-        <h3><a href="${source}/${e(skill.path)}">${e(skill.displayName)}${icon('arrow')}</a></h3>
-        <p>${e(skill.summary)}</p>
-      </div>
-      <ul class="tag-list" aria-label="Topics">${skill.tags.slice(0, 3).map(tag => `<li>${e(tag)}</li>`).join('')}</ul>
       <details class="skill-details">
-        <summary><span>${referenceLabel}</span>${icon('chevron', 'chevron')}</summary>
+        <summary><span>${icon('book')}${skill.references.length} reference ${skill.references.length === 1 ? 'guide' : 'guides'}</span>${icon('chevron', 'chevron')}</summary>
+        <p class="skill-topics">Topics · ${skill.tags.map(e).join(', ')}</p>
         <ul>${skill.references.map(ref => {
           const title = ref.split('/').pop().replace(/\.md$/, '').replaceAll('-', ' ');
           return `<li><a href="${source}/${e(ref)}">${e(title)}${icon('external')}</a></li>`;
@@ -57,198 +66,140 @@ function renderCard(skill, source) {
   </div>`;
 }
 
-const agentLabels = {
-  'claude-code': 'Claude Code',
-  cursor: 'Cursor',
-  'openai-codex': 'OpenAI Codex',
-  antigravity: 'Antigravity',
-  'gemini-cli': 'Gemini CLI',
-  'github-copilot': 'GitHub Copilot',
-  windsurf: 'Windsurf',
-  'skills-sh': 'skills.sh',
-};
+function renderAtlas(skills, source) {
+  const first = skills[0];
+  return `<figure class="hero-figure" aria-label="Skill atlas">
+    <div class="atlas-stage">
+      <div class="atlas-bar"><span>${icon('layers')}Skill atlas</span><span id="atlas-count">01 / ${ordinal(skills.length)}</span></div>
+      <img id="atlas-image" src="${studyPath(first)}" width="400" height="296" alt="" fetchpriority="high" />
+      <span class="registration reg-start" aria-hidden="true"></span><span class="registration reg-end" aria-hidden="true"></span>
+    </div>
+    <figcaption>
+      <a id="atlas-link" href="${source}/${escapeHtml(first.path)}"><span id="atlas-title">${escapeHtml(first.displayName)}</span>${icon('external')}</a>
+      <div class="atlas-controls" hidden>
+        <button type="button" id="atlas-prev" aria-label="Previous skill">${icon('arrow', 'reverse')}</button>
+        <button type="button" id="atlas-next" aria-label="Next skill">${icon('arrow')}</button>
+      </div>
+      <span class="sr-only" id="atlas-status" role="status"></span>
+    </figcaption>
+  </figure>`;
+}
+
+function renderInstall(options, repo) {
+  const e = escapeHtml;
+  return `<section class="install-section" id="install" aria-labelledby="install-title">
+    <div class="shell section install-layout">
+      <div class="install-copy">
+        <h2 id="install-title">Install the toolkit.</h2>
+        <p>Choose your coding agent to get its install command. The universal installer can detect supported agents in your project.</p>
+        <a class="text-link" href="${repo}#cross-agent-compatibility-matrix">Agent compatibility${icon('external')}</a>
+      </div>
+      <div class="install-console">
+        <div class="console-heading"><span>${icon('terminal')}Quick install</span><span class="window-marks" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="console-body">
+          <div class="installer-field">
+            <label for="installer" id="installer-label">Installation method</label>
+            <select id="installer" disabled>${options.map(option => `<option value="${e(option.id)}" data-command="${e(option.cmd)}">${e(option.label)}</option>`).join('')}</select>
+          </div>
+          <div class="code-panel">
+            <pre id="install-cmd" tabindex="0"><code>${e(options[0].cmd)}</code></pre>
+            <button class="copy-button" id="copy" type="button" aria-label="Copy install command" hidden>${icon('copy')}<span id="copy-label">Copy</span></button>
+          </div>
+          <p class="copy-status" id="copy-status" role="status"></p>
+          <noscript><details><summary>Commands for each agent</summary>${options.slice(1).map(option => `<p>${e(option.label)}</p><pre><code>${e(option.cmd)}</code></pre>`).join('')}</details></noscript>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderResources(title, id, glyph, items, source) {
+  return `<section class="resource-group" aria-labelledby="${id}">
+    <div class="resource-heading">${icon(glyph)}<h3 id="${id}">${title}</h3><span>${ordinal(items.length)}</span></div>
+    <ul>${items.map(item => `<li><a href="${source}/${escapeHtml(item.path)}">
+      <div><code>${escapeHtml(item.command || item.name)}</code><p>${escapeHtml(item.description)}</p></div>${icon('external')}
+    </a></li>`).join('')}</ul>
+  </section>`;
+}
 
 export function renderPage(index, installOptions, repository) {
   const e = escapeHtml;
   const repo = e(repository);
   const source = repo + '/blob/main';
-  const skillPath = (id) => `${source}/${e(index.skills.find(skill => skill.id === id)?.path || '')}`;
+  const skills = [...index.skills].sort((a, b) => catalogOrder.indexOf(a.category) - catalogOrder.indexOf(b.category));
+  const nav = '<a href="#skills">Skill library</a><a href="#workflow">Workflow</a><a href="#install">Install</a><a href="#commands">Reference</a>';
+  const agents = index.supportedAgents.filter(id => id !== 'skills-sh');
   return `<a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="./" aria-label="${e(index.displayName)} home">
-        <img src="./logo.svg" width="40" height="40" alt="" />
-        <span class="brand-name">UI/UX <span>Agent Skills</span></span>
-      </a>
-      <nav class="desktop-nav" aria-label="Primary">
-        <a href="#skills">Skills</a>
-        <a href="#workflow">System</a>
-        <a href="#install">Install</a>
-        <a href="#commands">Commands</a>
-      </nav>
+      <a class="brand" href="./" aria-label="${e(index.displayName)} home"><img src="./logo.svg" width="34" height="34" alt="" /><span>UI/UX Agent Skills</span></a>
+      <nav class="desktop-nav" aria-label="Primary">${nav}</nav>
       <div class="header-actions">
         <div class="theme-control" hidden>
           <span class="sr-only" id="theme-choice-label">Appearance</span>
-          <select id="theme-choice" aria-label="Appearance" hidden>
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
+          <select id="theme-choice" aria-label="Appearance" hidden><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
         </div>
         <a class="header-repo" href="${repo}">GitHub${icon('external')}</a>
         <details class="mobile-nav">
-          <summary>${icon('menu')}<span>Menu</span></summary>
-          <nav aria-label="Mobile navigation">
-            <a href="#skills">Skills${icon('arrow')}</a>
-            <a href="#workflow">System${icon('arrow')}</a>
-            <a href="#install">Install${icon('arrow')}</a>
-            <a href="#commands">Commands${icon('arrow')}</a>
-            <a href="${repo}">GitHub repository${icon('external')}</a>
-          </nav>
+          <summary aria-label="Navigation menu">${icon('menu')}</summary>
+          <nav aria-label="Mobile navigation">${nav}<a href="${repo}">GitHub repository${icon('external')}</a></nav>
         </details>
       </div>
     </div>
   </header>
-
   <main id="main">
-    <section class="hero shell" aria-labelledby="hero-title">
+    <section class="shell hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="release-line"><span class="release-dot" aria-hidden="true"></span>Version ${e(index.version)}<span aria-hidden="true">/</span>${e(index.license)} licensed</p>
-        <h1 id="hero-title">Your agent can code.<span>Now teach it to design.</span></h1>
-        <p class="hero-intro">Six practical skills for semantic tokens, resilient components, accessible interactions, fluid layouts, purposeful motion, and sharper UX audits.</p>
+        <p class="release-line"><span class="release-dot" aria-hidden="true"></span>Open-source toolkit<span class="version">v${e(index.version)}</span></p>
+        <h1 id="hero-title">Design skills<br><em>for AI agents.</em></h1>
+        <p class="hero-intro">Build responsive layouts, design data tables, and review accessibility and user flows with your coding agent.</p>
         <div class="hero-actions">
-          <a class="button button--primary" href="#install">Install the toolkit${icon('arrow')}</a>
-          <a class="text-link" href="#skills">Explore the six skills${icon('arrow')}</a>
+          <a class="button button--primary" href="#skills">Explore skills${icon('arrow')}</a>
+          <a class="button button--secondary" href="#install">${icon('terminal')}Install toolkit</a>
         </div>
       </div>
-      <figure class="hero-figure">
-        <div class="figure-bar"><span>design-system.html</span><span class="figure-status"><span aria-hidden="true"></span>Agent ready</span></div>
-        <img src="./anatomy.svg" width="640" height="480" alt="Exploded component diagram connecting design tokens, responsive layout, and a verified interface." />
-        <figcaption><span>Design decisions, made executable.</span>${icon('layers')}</figcaption>
-      </figure>
+      ${renderAtlas(skills, source)}
     </section>
-
-    <div class="shell metrics-wrap">
-      <dl class="metrics" aria-label="Toolkit at a glance">
-        <div><dt>Focused skills</dt><dd>${String(index.skills.length).padStart(2, '0')}</dd></div>
-        <div><dt>Supported runtimes</dt><dd>${String(index.supportedAgents.length).padStart(2, '0')}</dd></div>
-        <div><dt>Component states</dt><dd>09</dd></div>
-        <div><dt>Runtime dependencies</dt><dd>00</dd></div>
-      </dl>
-    </div>
-
-    <section class="workflow-section" id="workflow" aria-labelledby="workflow-title">
-      <div class="shell section">
-        <div class="section-heading section-heading--inverse">
-          <h2 id="workflow-title">From vague taste to<br>verifiable craft.</h2>
-          <p>Give your agent a shared language for every design decision, then a concrete way to check the result.</p>
-        </div>
-        <div class="workflow-grid">
-          <article class="workflow-step">
-            <span class="workflow-icon">${icon('design-system')}</span>
-            <h3>Define the system</h3>
-            <p>Pair semantic color roles, fluid type, spacing, and theme behavior before styling a single component.</p>
-            <a href="${skillPath('ui-design-system')}">Explore design systems${icon('arrow')}</a>
-          </article>
-          <article class="workflow-step">
-            <span class="workflow-icon">${icon('components')}</span>
-            <h3>Compose every state</h3>
-            <p>Build clear ownership, concentric geometry, keyboard paths, and feedback into the component contract.</p>
-            <a href="${skillPath('ui-component-architecture')}">Explore components${icon('arrow')}</a>
-          </article>
-          <article class="workflow-step">
-            <span class="workflow-icon">${icon('ux-audit')}</span>
-            <h3>Verify the outcome</h3>
-            <p>Audit accessibility, responsive behavior, motion, and usability in the rendered interface—not just the code.</p>
-            <a href="${skillPath('a11y-wcag-audit')}">Explore accessibility${icon('arrow')}</a>
-          </article>
-        </div>
-      </div>
-    </section>
+    <div class="compat-strip"><div class="shell compat-inner">
+      <p>Works with</p><ul aria-label="Supported coding agents">${agents.map(id => `<li>${e(agentLabels[id] || id)}</li>`).join('')}</ul>
+    </div></div>
 
     <section class="shell section skills-section" id="skills" aria-labelledby="skills-title">
-      <div class="section-heading">
-        <p class="section-label">The skill library</p>
-        <h2 id="skills-title">Small skills.<br>Higher standards.</h2>
-        <p>Each skill stays focused on one discipline, with deep references available exactly when your agent needs them.</p>
+      <div class="section-heading"><h2 id="skills-title">Skill library<span class="section-count" aria-hidden="true">${ordinal(skills.length)}</span></h2>
+        <p>Browse by discipline or search for a topic inside a skill.</p></div>
+      <div class="filter-panel" hidden>
+        <div class="field"><label class="sr-only" for="skill-search">Search skills</label>
+          <div class="search-control">${icon('search')}<input type="search" id="skill-search" placeholder="Search skills, topics, or references…" autocomplete="off" /></div></div>
+        <div class="field"><label class="sr-only" for="category-filter" id="category-filter-label">Discipline</label>
+          <select id="category-filter"><option value="">All disciplines</option>${index.skills.map(skill => `<option value="${e(skill.category)}">${e(skill.displayName)}</option>`).join('')}</select></div>
+        <span id="count" class="sr-only" role="status">${skills.length} skills</span>
       </div>
-      <div class="filter-panel" data-enhance hidden>
-        <div class="field search-field">
-          <label for="skill-search">Search the library</label>
-          <div class="search-control">${icon('search')}<input type="search" id="skill-search" placeholder="Try “contrast” or “grid”" autocomplete="off" /></div>
-        </div>
-        <div class="field">
-          <label for="category-filter" id="category-filter-label">Discipline</label>
-          <select id="category-filter">
-            <option value="">All disciplines</option>
-            ${index.skills.map(skill => `<option value="${e(skill.category)}">${e(skill.displayName)}</option>`).join('')}
-          </select>
-        </div>
-        <p class="results-count" id="count" role="status" aria-live="polite">${index.skills.length} skills</p>
-      </div>
-      <div class="skill-grid">${index.skills.map(skill => renderCard(skill, source)).join('\n')}</div>
-      <div class="empty-state" id="empty" hidden>
-        <span class="empty-icon">${icon('search')}</span>
-        <h3>No skills match those filters.</h3>
-        <p>Try a broader phrase or reset the library to see all six disciplines.</p>
-        <button class="button" id="reset" type="button">${icon('reset')}Reset filters</button>
-      </div>
-      <noscript><p class="noscript-note">Search and filters need JavaScript. All skill links remain available above.</p></noscript>
+      <div class="skill-grid">${skills.map(skill => renderCard(skill, source)).join('')}</div>
+      <div class="empty-state" id="empty" hidden>${icon('search')}<h3>No matching skills</h3>
+        <p>Try a broader search or clear your filters.</p><button class="button button--secondary" id="reset" type="button">${icon('reset')}Clear filters</button></div>
     </section>
 
-    <section class="install-section" id="install" aria-labelledby="install-title">
-      <div class="shell section install-layout">
-        <div class="install-copy">
-          <h2 id="install-title">One command.<br>Your entire toolkit.</h2>
-          <p>Install all six skills where you work. No runtime package, account, or external service is required by the toolkit itself.</p>
-          <ul class="agent-cloud" aria-label="Supported agents">${index.supportedAgents.map(agent => `<li>${e(agentLabels[agent] || agent)}</li>`).join('')}</ul>
-          <a class="text-link" href="${repo}#cross-agent-compatibility-matrix">Read the compatibility matrix${icon('external')}</a>
-        </div>
-        <div class="install-console">
-          <div class="console-heading">
-            <div><span class="console-kicker">Quick install</span><h3>Choose your agent</h3></div>
-            ${icon('terminal')}
-          </div>
-          <div class="installer-field">
-            <label for="installer" id="installer-label">Installation method</label>
-            <select id="installer" disabled>${installOptions.map(option => `<option value="${e(option.id)}" data-command="${e(option.cmd)}">${e(option.label)}</option>`).join('')}</select>
-          </div>
-          <div class="code-panel">
-            <pre id="install-cmd" tabindex="0"><code>${e(installOptions[0].cmd)}</code></pre>
-            <button class="copy-button" id="copy" type="button" aria-label="Copy install command" hidden><span class="copy-icon">${icon('copy')}</span><span id="copy-label">Copy</span></button>
-          </div>
-          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-          <p class="console-note">Run in your project directory. Review the generated files before committing them.</p>
-        </div>
-      </div>
-    </section>
+    <section id="workflow" class="workflow-section" aria-labelledby="workflow-title"><div class="shell section workflow-layout">
+      <div class="workflow-intro"><h2 id="workflow-title">A skill in practice.</h2>
+        <p>Take a settings panel from its first design decision through keyboard review. Give your agent one task at a time.</p></div>
+      <ol class="workflow-steps">
+        <li><h3>Set the visual rules</h3><p>Define a color role for each surface, label, and action in both themes.</p><a href="${source}/commands/design-system.md"><code>/design-system</code>${icon('arrow')}</a></li>
+        <li><h3>Build the settings form</h3><p>Compose fields, validation messages, and a save button with pending and success states.</p><a href="${source}/commands/compose-component.md"><code>/compose-component</code>${icon('arrow')}</a></li>
+        <li><h3>Test the keyboard path</h3><p>Tab through the panel. Check where focus lands after a save or a validation error.</p><a href="${source}/commands/a11y-check.md"><code>/a11y-check</code>${icon('arrow')}</a></li>
+      </ol>
+    </div></section>
 
-    <section class="shell section resources-section" id="commands" aria-labelledby="resources-title">
-      <div class="section-heading">
-        <h2 id="resources-title">A complete review loop,<br>ready on demand.</h2>
-        <p>Call a focused slash command or hand the problem to a specialist. Every workflow links directly to its source.</p>
-      </div>
-      <div class="resource-grid">
-        <section class="resource-group" aria-labelledby="commands-title">
-          <div class="resource-heading">${icon('command')}<h3 id="commands-title">Slash commands</h3><span>${index.commands.length}</span></div>
-          <ul class="command-list">${index.commands.map(command => `<li><a href="${source}/${e(command.path)}"><div><code>${e(command.command)}</code><p>${e(command.description)}</p></div>${icon('arrow')}</a></li>`).join('')}</ul>
-        </section>
-        <section class="resource-group" aria-labelledby="agents-title">
-          <div class="resource-heading">${icon('agent')}<h3 id="agents-title">Specialist agents</h3><span>${index.agents.length}</span></div>
-          <ul class="agent-list">${index.agents.map(agent => `<li><a href="${source}/${e(agent.path)}"><div><strong>${e(agent.name)}</strong><p>${e(agent.description)}</p></div>${icon('arrow')}</a></li>`).join('')}</ul>
-        </section>
-      </div>
+    ${renderInstall(installOptions, repo)}
+
+    <section class="shell section" id="commands" aria-labelledby="resources-title">
+      <div class="section-heading"><h2 id="resources-title">Command reference</h2><p>Open a command or specialist profile to read its instructions on GitHub.</p></div>
+      <div class="resource-grid">${renderResources('Slash commands', 'commands-title', 'command', index.commands, source)}
+        ${renderResources('Specialist agents', 'agents-title', 'agent', index.agents, source)}</div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-main">
-      <div class="footer-brand"><img src="./logo.svg" width="48" height="48" alt="" /><div><strong>${e(index.displayName)}</strong><p>Built with the same six skills it ships.</p></div></div>
-      <a class="button button--primary" href="${repo}">Star on GitHub${icon('external')}</a>
-    </div>
-    <div class="shell footer-bottom">
-      <p>Designed and maintained by <a href="${e(index.author.url)}">${e(index.author.name)}</a>.</p>
-      <nav aria-label="Resources"><a href="./skills-index.json">Skill index</a><a href="./marketplace.json">Marketplace JSON</a><a href="${repo}/blob/main/LICENSE">${e(index.license)} license</a><a href="#main">Back to top</a></nav>
-    </div>
-  </footer>`;
+  <footer class="site-footer"><div class="shell footer-inner">
+    <div><a class="brand" href="./"><img src="./logo.svg" width="34" height="34" alt="" />UI/UX Agent Skills</a>
+      <p>Maintained by <a href="${e(index.author.url)}">${e(index.author.name)}</a></p></div>
+    <nav aria-label="Project resources"><a href="./skills-index.json">Skill index</a><a href="./marketplace.json">Marketplace JSON</a><a href="${repo}/blob/main/LICENSE">${e(index.license)} license</a><a href="#main">Back to top${icon('arrow', 'up')}</a></nav>
+  </div></footer>`;
 }

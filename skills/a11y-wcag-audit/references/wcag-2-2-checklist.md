@@ -6,8 +6,8 @@
 | :--- | :--- | :--- |
 | **2.4.11 Focus Not Obscured (Min)** | AA | Focused element is not completely hidden by sticky headers, cookie banners, or drawers (`scroll-padding-top`). |
 | **2.4.13 Focus Appearance** | AAA | Focus indicator >= 2px perimeter with >= 3:1 contrast change (recommended baseline for AA too). |
-| **2.5.7 Dragging Movements** | AA | Any drag-and-drop (kanban, sliders, reordering) must have a single-pointer click/tap alternative (e.g., Up/Down buttons). |
-| **2.5.8 Target Size (Minimum)** | AA | Pointer targets are at least `24x24 CSS px` or have sufficient 24px spacing around smaller inline targets. |
+| **2.5.7 Dragging Movements** | AA | Check that the same function can be performed with a single pointer without dragging, unless dragging is essential or the user agent determines the functionality and the author has left it unmodified. For a board, try selecting a card and tapping its destination. [W3C guidance](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) |
+| **2.5.8 Target Size (Minimum)** | AA | Measure the active hit area. For each undersized target, center a 24 CSS px diameter circle on its bounding box. The spacing exception applies if that circle intersects neither another target nor the corresponding circle of another undersized target. Also check equivalent controls, inline targets, user agent controls and essential presentation. [W3C guidance](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) |
 | **3.2.6 Consistent Help** | A | Help links/chat triggers stay in consistent relative order across pages. |
 | **3.3.7 Redundant Entry** | A | Don't ask users to re-type already provided information in the same session/flow. |
 | **3.3.8 Accessible Authentication** | AA | Allow password managers/paste (`autocomplete`, no `onPaste` blocking); avoid cognitive puzzles without alternatives. |
@@ -21,7 +21,7 @@
 ### Tabs (`role="tablist"`)
 - Container: `role="tablist"`; triggers: `role="tab"`, `aria-selected="true|false"`, `aria-controls="<panel-id>"`, roving `tabindex` (`0` active, `-1` inactive).
 - Panels: `role="tabpanel"`, `aria-labelledby="<tab-id>"`.
-- Keyboard: `ArrowLeft`/`ArrowRight` (or `ArrowUp`/`ArrowDown` if vertical), `Home`, `End`.
+- Tab enters on the selected tab and exits the tablist. Horizontal arrows move focus between horizontal tabs. Vertical lists use Up/Down. For manual activation use Enter or Space. Home and End are optional. [W3C Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
 
 ### Accordion / Disclosure
 - Use native `<button aria-expanded="true|false" aria-controls="<panel-id>">` inside a heading (`<h3><button>...</button></h3>`) or native `<details><summary>`.

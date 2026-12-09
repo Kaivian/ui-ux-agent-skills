@@ -14,5 +14,5 @@ alwaysApply: false
 - Use native `<button type="button">`, `<a href>`, `<label for>`, `<main>`, and `<nav>` elements instead of clickable `<div>`/`<span>` wrappers.
 - Never remove `:focus-visible` outlines without providing a `>= 2px` high-contrast focus indicator (`outline-offset: 2px`).
 - Bind form hints and validation messages with `aria-describedby` and `aria-invalid="true"`; announce async status updates via `aria-live` (`role="status"` / `role="alert"`).
-- Verify `>= 4.5:1` contrast for body text, `>= 3:1` for UI icons/borders, and `>= 24x24px` (`44x44px` ideal on touch) interactive target sizes.
+- Check ordinary text at 4.5:1, large text and essential control features at 3:1. Measure hit areas in CSS pixels and apply the SC 2.5.8 exceptions. Use the installed accessibility skill for audit criteria and levels.
 - Support `Esc` dismissal and focus restoration on all dialogs, drawers, and dropdown menus.

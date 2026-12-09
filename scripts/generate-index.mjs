@@ -31,7 +31,7 @@ export function buildIndexData(rootDir = getRepoRoot(import.meta.url)) {
       description: data.description || '',
       license: data.license || pkg.license || 'MIT',
       category: data.metadata?.category || 'ui-ux',
-      tags: Array.isArray(data.metadata?.tags) ? data.metadata.tags : [],
+      tags: String(data.metadata?.tags ?? '').split(',').map(tag => tag.trim()).filter(Boolean),
       version: String(data.metadata?.version || pkg.version),
       author: data.metadata?.author || pkg.author?.name || 'Kaivian',
       path: `skills/${slug}/SKILL.md`,

@@ -3,7 +3,7 @@
   "name": "ui-ux-agent-skills",
   "displayName": "UI/UX Agent Skills",
   "version": "1.1.0",
-  "description": "Six UI/UX skills for semantic themes and SVG icons, responsive components, accessible feedback, CSS motion and UX audits.",
+  "description": "UI/UX skills for semantic themes, responsive components, data tables and dashboards, accessible feedback, CSS motion and usability reviews.",
   "homepage": "https://kaivian.github.io/ui-ux-agent-skills/",
   "repository": "https://github.com/Kaivian/ui-ux-agent-skills.git",
   "license": "MIT",
@@ -75,6 +75,31 @@
       "trigger": "/a11y-wcag-audit",
       "references": [
         "skills/a11y-wcag-audit/references/wcag-2-2-checklist.md"
+      ]
+    },
+    {
+      "id": "data-table-design",
+      "name": "data-table-design",
+      "displayName": "Tables & data screens",
+      "summary": "Design tables and dashboards for comparison, bulk actions and drill-down.",
+      "description": "Design and review data tables, work queues, editable grids and analytical dashboards. Use when people need to find or compare records, apply filters, act on a selection, or trace a summary metric to the rows behind it.",
+      "license": "MIT",
+      "category": "data-views",
+      "tags": [
+        "data-tables",
+        "data-grids",
+        "dashboards",
+        "sorting",
+        "filters",
+        "bulk-actions"
+      ],
+      "version": "1.1.0",
+      "author": "Kaivian",
+      "path": "skills/data-table-design/SKILL.md",
+      "trigger": "/data-table-design",
+      "references": [
+        "skills/data-table-design/references/analytical-screens.md",
+        "skills/data-table-design/references/table-interactions.md"
       ]
     },
     {
@@ -180,8 +205,8 @@
       "id": "ux-audit-heuristics",
       "name": "ux-audit-heuristics",
       "displayName": "UX heuristics",
-      "summary": "Find friction in a user journey and prioritize fixes by their impact.",
-      "description": "Conduct structured UX heuristic evaluations using Nielsen's 10 usability heuristics, cognitive load principles (Hick, Fitts, Jakob, Miller), user flow friction analysis, and P0-P3 severity scoring. Use when reviewing existing interfaces, diagnosing drop-off or user confusion, or validating wireframes and prototypes before shipping.",
+      "summary": "Trace task failures, interpret drop-off and test whether people can make informed choices.",
+      "description": "Audit task flows with Nielsen's heuristics and behavioral research. Use when reviewing findability, control errors, onboarding, purchase decisions, cancellation or drop-off. Prioritize reproducible problems with P0–P3 severity and identify hypotheses that need user evidence.",
       "license": "MIT",
       "category": "ux-audit",
       "tags": [
@@ -196,7 +221,9 @@
       "path": "skills/ux-audit-heuristics/SKILL.md",
       "trigger": "/ux-audit-heuristics",
       "references": [
-        "skills/ux-audit-heuristics/references/nielsen-and-cognitive-checklist.md"
+        "skills/ux-audit-heuristics/references/browser-evidence.md",
+        "skills/ux-audit-heuristics/references/nielsen-and-cognitive-checklist.md",
+        "skills/ux-audit-heuristics/references/product-decisions.md"
       ]
     }
   ],
@@ -240,6 +267,12 @@
       "path": "commands/design-system.md"
     },
     {
+      "id": "design-table",
+      "command": "/design-table",
+      "description": "Design a data table or analytical screen around a lookup, comparison or bulk action.",
+      "path": "commands/design-table.md"
+    },
+    {
       "id": "motion-design",
       "command": "/motion-design",
       "description": "Design CSS transitions for navigation, component handoffs and newly inserted content.",
@@ -254,7 +287,7 @@
     {
       "id": "ui-audit",
       "command": "/ui-audit",
-      "description": "Audit a screen across themes, component composition, responsive layout, motion, accessibility and UX.",
+      "description": "Audit a route and user task in the browser with reproducible steps, screenshots and measured findings. Also supports source-only reviews.",
       "path": "commands/ui-audit.md"
     },
     {

@@ -43,9 +43,9 @@
 10. **Help and Documentation**
     - Empty states explain *what goes here*, *why it matters*, and offer a **1-click primary CTA** to populate or create the first item.
 
-## Cognitive UX Laws
+## Using cognitive research in a walkthrough
 
-- **Hick's Law**: Decision time grows logarithmically with choices. Cap top-level nav to 5–7 items; group settings into scannable sections.
-- **Fitts's Law**: Hit target size + proximity dictate speed. Keep primary action close to the form/content it submits; separate `Delete` from `Save`.
-- **Jakob's Law**: Users expect familiar mental models (top-left logo links home, cart/profile top-right, search bar magnifying glass). Innovate on value, not basic navigation conventions.
-- **Miller's Law**: Chunk dense forms and tables into digestible groups (`3–5` fields per logical group).
+- **Hick studied reaction time when selecting a response to a stimulus.** For navigation, give someone a destination such as “get a copy of last month's bill”. Check their first choice and where similar labels lead. Group or rename ambiguous destinations before hiding frequently used ones behind another level. [Hick's choice-reaction experiments](https://doi.org/10.1080/17470215208416600)
+- **Fitts's law relates aimed movement time to distance and target width along the movement.** Trace the path from a selected row to its action. Inspect the interactive rectangle and its nearest neighbor. Try the same task by touch with a scroll starting on the action. Note misses, unintended commits and the cost of undoing them.
+- **Familiarity depends on the audience and task.** For an unfamiliar icon or term, ask what will happen before activation. Compare answers from a newcomer and a repeat user if both use the feature. A recognizable symbol can still predict the wrong scope, such as deleting a row or the whole list.
+- **Miller studied immediate memory and chunking.** Look for facts that disappear between steps. Keep a plan name, billing period and current selection available while comparing alternatives. Group inputs that answer one question, such as the parts of a date. The task determines where the group ends. [Miller's paper on memory span](https://stanford.edu/~knutson/jdm/miller56.pdf)

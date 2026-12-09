@@ -8,12 +8,7 @@ metadata:
   author: Kaivian
   version: "1.1.0"
   category: motion
-  tags:
-    - micro-interactions
-    - css-animations
-    - view-transitions
-    - performance
-    - reduced-motion
+  tags: micro-interactions, css-animations, view-transitions, performance, reduced-motion
 ---
 
 # Motion for navigation and components
@@ -34,6 +29,8 @@ Use [transition lifecycles](./references/transition-lifecycles.md) to trace a ro
 Choose the first thing the person needs to notice for this event. On entry to an invoice page, place the invoice identity, amount and due date together. Let that group lead the reveal. Supporting history can arrive together just behind it. After a failed save on the same page, leave the heading still and give the changed field or recovery message priority.
 
 Set DOM order, heading weight, spacing and contrast so the sequence still reads clearly in a static screenshot and on mobile. Keep essential text, focused controls and the primary action usable from the first render. Overlap related entrances. Give a secondary group a short offset only if it clarifies where to look next. Skip per-item delays across a long list.
+
+Test what someone can recover after looking away. For example, change a delivery method while the total recalculates. Once movement ends, the selected method and revised amount should still be identifiable together. When animating sorted data, also check that the person can track the same item through the change. See the [perception checks](./references/transition-lifecycles.md#noticing-a-change) for both cases.
 
 ## Verify the cost and the outcome
 

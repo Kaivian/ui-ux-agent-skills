@@ -5,6 +5,7 @@ import { getRepoRoot, readJson } from './lib/frontmatter.mjs';
 import { buildIndexData } from './generate-index.mjs';
 
 import { escapeHtml, renderPage } from './site/catalog.mjs';
+import { studySvg } from './site/studies.mjs';
 
 export function buildSite(rootDir = getRepoRoot(import.meta.url)) {
   const outDir = path.join(rootDir, 'site-dist');
@@ -18,6 +19,11 @@ export function buildSite(rootDir = getRepoRoot(import.meta.url)) {
   const repoUrl = (indexData.repository || 'https://github.com/Kaivian/ui-ux-agent-skills').replace(/\.git$/, '');
   for (const asset of ['anatomy.svg', 'style.css', 'catalog.js']) {
     fs.copyFileSync(path.join(rootDir, 'scripts', 'site', asset), path.join(outDir, asset));
+  }
+  const studiesDir = path.join(outDir, 'studies');
+  fs.mkdirSync(studiesDir, { recursive: true });
+  for (const { category } of indexData.skills) {
+    fs.writeFileSync(path.join(studiesDir, `${category}.svg`), studySvg(category));
   }
   fs.cpSync(path.join(rootDir, 'assets', 'fonts'), path.join(outDir, 'fonts'), {
     recursive: true,
@@ -89,29 +95,29 @@ export function buildSite(rootDir = getRepoRoot(import.meta.url)) {
     {
       id: 'cursor',
       label: 'Cursor',
-      cmd: 'npx ui-ux-agent-skills install --agent cursor',
+      cmd: 'npx github:Kaivian/ui-ux-agent-skills install --agent cursor',
     },
     {
       id: 'codex',
       label: 'OpenAI Codex',
-      cmd: 'npx ui-ux-agent-skills install --agent codex',
+      cmd: 'npx github:Kaivian/ui-ux-agent-skills install --agent codex',
     },
     {
       id: 'antigravity',
       label: 'Antigravity',
-      cmd: 'npx ui-ux-agent-skills install --agent antigravity --scope user',
+      cmd: 'npx github:Kaivian/ui-ux-agent-skills install --agent antigravity --scope user',
     },
     {
       id: 'gemini',
       label: 'Gemini CLI',
       cmd: 'gemini extensions install https://github.com/Kaivian/ui-ux-agent-skills',
     },
-    { id: 'copilot', label: 'GitHub Copilot', cmd: 'npx ui-ux-agent-skills install --agent copilot' },
-    { id: 'windsurf', label: 'Windsurf', cmd: 'npx ui-ux-agent-skills install --agent windsurf' },
+    { id: 'copilot', label: 'GitHub Copilot', cmd: 'npx github:Kaivian/ui-ux-agent-skills install --agent copilot' },
+    { id: 'windsurf', label: 'Windsurf', cmd: 'npx github:Kaivian/ui-ux-agent-skills install --agent windsurf' },
     {
       id: 'all',
       label: 'All Agents (NPX)',
-      cmd: 'npx ui-ux-agent-skills install --agent all',
+      cmd: 'npx github:Kaivian/ui-ux-agent-skills install --agent all',
     },
   ];
 

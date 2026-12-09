@@ -2,18 +2,18 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "ui-ux-agent-skills",
   "version": "1.1.0",
-  "description": "Six UI/UX skills for semantic themes and SVG icons, responsive components, accessible feedback, CSS motion and UX audits.",
+  "description": "UI/UX skills for semantic themes, responsive components, data tables and dashboards, accessible feedback, CSS motion and usability reviews.",
   "owner": {
     "name": "Kaivian",
     "url": "https://github.com/Kaivian"
   },
   "metadata": {
-    "description": "Six UI/UX skills for semantic themes and SVG icons, responsive components, accessible feedback, CSS motion and UX audits."
+    "description": "UI/UX skills for semantic themes, responsive components, data tables and dashboards, accessible feedback, CSS motion and usability reviews."
   },
   "plugins": [
     {
       "name": "ui-ux-agent-skills",
-      "description": "Six UI/UX skills for semantic themes and SVG icons, responsive components, accessible feedback, CSS motion and UX audits.",
+      "description": "UI/UX skills for semantic themes, responsive components, data tables and dashboards, accessible feedback, CSS motion and usability reviews.",
       "version": "1.1.0",
       "author": {
         "name": "Kaivian",

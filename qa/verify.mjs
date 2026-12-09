@@ -240,10 +240,25 @@ try {
   })()`);
   assert.equal(structure.h1, 1);
   assert.equal(structure.main, 1);
-  assert.equal(structure.skills, 6);
+  assert.equal(structure.skills, JSON.parse(fs.readFileSync(path.join(ROOT, 'skills-index.json'), 'utf8')).skills.length);
   assert.equal(structure.missingAlt, 0);
   assert.equal(structure.clickableDivs, 0);
   assert.equal(structure.scheme, true);
+  const atlasOrder = await evaluate(`[...document.querySelectorAll('.skill-link')].map(a => ({
+    title: a.textContent.trim(), href: a.href, image: a.closest('article').querySelector('.plate img').src,
+  }))`);
+  await clickSelector('#atlas-prev');
+  for (let index = 0; index < atlasOrder.length; index++) {
+    await clickSelector('#atlas-next');
+    await waitFor(`document.querySelector('#atlas-image').complete && document.querySelector('#atlas-image').naturalWidth > 0`);
+    const current = await evaluate(`({
+      title: document.querySelector('#atlas-title').textContent,
+      href: document.querySelector('#atlas-link').href,
+      image: document.querySelector('#atlas-image').src,
+    })`);
+    assert.deepEqual(current, atlasOrder[index]);
+  }
+  await clickSelector('#atlas-next');
   for (const key of ['duplicates', 'missingAnchors', 'unnamedControls', 'unlabeledFields']) {
     assert.deepEqual(structure[key], [], `${key}: ${JSON.stringify(structure[key])}`);
   }
@@ -346,7 +361,7 @@ try {
   })`), { value: 'motion', count: '1 skill', visible: 1 });
   await evaluate(`document.querySelector('#reset').click()`);
   await clickSelector('#category-filter-trigger');
-  await clickSelector('#category-filter-option-2');
+  await clickSelector('#category-filter-listbox [data-value="motion"]');
   assert.equal(await evaluate(`document.querySelector('#category-filter').value`), 'motion');
   await clickSelector('#category-filter-trigger');
   const dropdownCategory = await screenshot('dropdown-category.png');
@@ -610,11 +625,14 @@ try {
         inner: innerWidth,
         client: root.clientWidth,
         scroll: root.scrollWidth,
+        overflowingArt: [...document.querySelectorAll('.plate img')].some(img =>
+          img.getBoundingClientRect().bottom > img.parentElement.getBoundingClientRect().bottom + 1),
         smallTargets,
       };
     })()`);
     responsive.push({ width, ...result });
     assert.ok(result.scroll <= result.client, `Overflow at ${width}: ${JSON.stringify(result)}`);
+    assert.equal(result.overflowingArt, false, `Skill illustration outside its plate at ${width}px`);
     if (width <= 375) assert.deepEqual(result.smallTargets, [], `Small targets at ${width}: ${JSON.stringify(result.smallTargets)}`);
   }
 

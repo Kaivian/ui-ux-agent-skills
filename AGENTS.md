@@ -2,12 +2,13 @@
 
 This repository provides a cross-agent UI/UX engineering toolkit compatible with **Claude Code**, **Cursor**, **OpenAI Codex**, **Google Antigravity**, **Gemini CLI**, **GitHub Copilot**, and **Windsurf**.
 
-## Available UI/UX Skills (`./skills/`)
+## Available UI/UX Skills
 
 | Skill | When to Activate |
 | :--- | :--- |
 | `ui-design-system` | Semantic color pairs, system/light/dark preferences, theme scope, typography and spacing scales. |
-| `ux-audit-heuristics` | Nielsen's 10 heuristics, Hick/Fitts/Jakob laws, flow friction reviews, P0–P3 UX audit scoring. |
+| `ux-audit-heuristics` | Nielsen's 10 heuristics, task-based reviews of findability, product choices and drop-off, P0–P3 findings. |
+| `data-table-design` | Data tables, work queues and dashboards with sorting, filtering, bulk actions and metric drill-down. |
 | `a11y-wcag-audit` | WCAG 2.2 AA/AAA audits, semantic landmarks, WAI-ARIA patterns, keyboard focus, contrast & hit targets. |
 | `responsive-layout-craft` | Mobile-first CSS Grid/Subgrid, Container Queries (`@container`), `clamp()` typography, safe-area insets, RTL logical CSS. |
 | `micro-interactions-motion` | CSS-first page and component transitions, interruption, async feedback, reduced motion and performance checks. |

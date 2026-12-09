@@ -4,7 +4,7 @@ description: Define semantic themes, spacing, typography and a consistent SVG ic
 
 # /design-system
 
-Create or normalize the project's design system using `skills/ui-design-system/SKILL.md` and `skills/ui-design-system/references/tokens-and-scales.md`:
+Create or normalize the project's design system using the installed `ui-design-system` skill and its bundled `references/tokens-and-scales.md`:
 
 1. Inspect existing styling setup (`package.json`, CSS files, Tailwind config, component tokens).
 2. Propose or update a three-tier semantic token architecture (primitive -> semantic -> component) with full light/dark mode parity and verified `>= 4.5:1` text contrast.

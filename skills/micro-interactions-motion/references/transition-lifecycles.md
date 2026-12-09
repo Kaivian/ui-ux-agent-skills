@@ -14,6 +14,12 @@ For each interaction, write down the event that starts it, what stays visible, w
 
 For example, opening an invoice from a long table rarely benefits from animating the whole table. Preserve the shell, change the main content, and restore the original row on Back. Under reduced motion, use the same history, focus and scroll sequence with an immediate visual swap.
 
+## Noticing a change
+
+In experiments with alternating photographs and a brief blank interval, observers could miss large changes. A cue helped them locate the difference. Use this as a reason to test what survives a missed transition. After a background save finishes, return to the view with motion disabled and the toast gone. Can the person identify which draft was saved and whether newer edits are still pending? Keep that information with the affected draft. [Rensink, O'Regan & Clark, 1997](https://www2.psych.ubc.ca/~rensink/flicker/abs.97.3a.html)
+
+When the task involves tracking an object, movement can carry information. Heer and Robertson tested transitions between statistical graphics in two controlled experiments. For a sortable chart, keep series identity stable as marks change position. Check whether a viewer can follow one named series and report its final rank. In the static or reduced-motion version, retain its label, selected state and final value. The chart experiments provide a specific use case for motion, with no timing prescription for unrelated controls. [InfoVis paper and demonstration](https://idl.uw.edu/papers/animated-transitions)
+
 ## Component to component
 
 | Interaction | Start and trigger | Handoff | Settle, reverse or fail |

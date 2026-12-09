@@ -1,12 +1,13 @@
 # UI/UX Agent Skills — Gemini CLI Extension Context
 
-Use the bundled UI/UX skills under `./skills/` and follow these engineering standards across frontend tasks:
+Use the installed UI/UX skills by name and follow these engineering standards across frontend tasks:
 
 Use actual SVG assets for authored icons. Never use emoji in interface copy, feedback or decoration.
 
 1. **Design Tokens (`ui-design-system`)**: Define semantic light/dark color, surface, border, typography, and spacing variables before implementing components.
-2. **UX Heuristics (`ux-audit-heuristics`)**: Prioritize clear 3-second visual hierarchy, progressive disclosure, error prevention, and P0–P3 severity reporting during reviews.
-3. **Accessibility (`a11y-wcag-audit`)**: Enforce WCAG 2.2 AA semantics, keyboard navigation, `aria-describedby` form errors, and `>= 4.5:1` contrast.
+2. **UX Heuristics (`ux-audit-heuristics`)** — Define the task, inspect what the person can find, choose and recover, and ground P0–P3 findings in observed evidence.
+3. **Accessibility (`a11y-wcag-audit`)**: Enforce WCAG 2.2 AA semantics, keyboard navigation, `aria-describedby` form errors, and WCAG contrast thresholds for the rendered text size and control state.
 4. **Responsive Layout (`responsive-layout-craft`)**: Use mobile-first Grid/Subgrid, `@container` queries, `100dvh`, and logical CSS properties (`inline`/`block`).
 5. **Motion (`micro-interactions-motion`)** — Map page and component state changes before adding motion. Prefer CSS opacity or transform transitions and preserve focus and the final state under reduced motion.
 6. **Components (`ui-component-architecture`)**: Design composable compound components covering all 9 lifecycle states and accessible form validation.
+7. **Tables and dashboards (`data-table-design`)** — Preserve row identity, selection scope and the relationship between a summary metric and its underlying records.

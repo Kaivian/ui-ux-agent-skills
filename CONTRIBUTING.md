@@ -17,7 +17,7 @@ Thank you for helping make AI coding agents better at UI/UX engineering!
    - `name`: lowercase alphanumeric + single hyphens (`^[a-z0-9]+(-[a-z0-9]+)*$`), max 64 chars, matching the directory name.
    - `description`: clear summary including *when* an agent should activate the skill, max 1024 chars.
    - `license: MIT`
-   - `metadata`: `author`, `version`, `category`, `tags`.
+   - `metadata`: string values for `author`, `version`, `category` and comma-separated `tags`. The generated catalog exposes tags as an array.
 3. Add detailed checklists/tables under `skills/<kebab-case-name>/references/`.
 4. Regenerate the index and run all checks:
 
@@ -26,6 +26,8 @@ npm run build:index
 npm run validate
 npm test
 ```
+
+The native marketplace smoke test uses a Codex CLI on PATH. The browser tests use Chromium with an installed Playwright package. Set `UIUX_PLAYWRIGHT_MODULE` to its absolute module path and optionally `UIUX_CHROMIUM_PATH` to a local Chromium executable. CI runs both on Linux. The browser cases exercise keyboard tabs, recovery after a rejected save and a long Vietnamese control label at 320 CSS pixels.
 
 ## Pull Request Checklist
 

@@ -49,22 +49,24 @@ npx skills add Kaivian/ui-ux-agent-skills
 /plugin install ui-ux-agent-skills@ui-ux-agent-skills
 ```
 
-### Option 3: Built-in Zero-Dependency CLI (`npx ui-ux-agent-skills`)
+### Option 3: Built-in zero-dependency CLI from GitHub
 
-Install into the current project (`.agents/`, `.claude/`, `.cursor/`, `.gemini/`, `.github/`, `.windsurf/`) or globally (`--scope user`):
+The commands below fetch the CLI from GitHub. A local checkout also works with `node /path/to/ui-ux-agent-skills/bin/cli.mjs install --agent claude` from the consuming project. The bare npm package name requires a published registry release.
 
 ```bash
 # Install for all supported agents in the current workspace
-npx ui-ux-agent-skills install --agent all
+npx github:Kaivian/ui-ux-agent-skills install --agent all
 
 # Or target a specific agent
-npx ui-ux-agent-skills install --agent cursor
-npx ui-ux-agent-skills install --agent codex
-npx ui-ux-agent-skills install --agent claude
-npx ui-ux-agent-skills install --agent antigravity --scope user
-npx ui-ux-agent-skills install --agent copilot
-npx ui-ux-agent-skills install --agent windsurf
+npx github:Kaivian/ui-ux-agent-skills install --agent cursor
+npx github:Kaivian/ui-ux-agent-skills install --agent codex
+npx github:Kaivian/ui-ux-agent-skills install --agent claude
+npx github:Kaivian/ui-ux-agent-skills install --agent antigravity --scope user
+npx github:Kaivian/ui-ux-agent-skills install --agent copilot
+npx github:Kaivian/ui-ux-agent-skills install --agent windsurf
 ```
+
+Run `install --dry-run` to preview destinations and differing files. The CLI checks for conflicts before copying. If a bundled file differs, it lists the path and exits with code 1. For an upgrade, review the differences and use `--force` with the intended agent to replace bundled files. Existing project-owned AGENTS.md and GEMINI.md take precedence. Use `doctor --agent claude --scope project` to compare installed files with this bundle. An explicit `--target` sets the root directory for the selected scope.
 
 ### Option 4: Gemini CLI Extension
 
@@ -73,6 +75,8 @@ gemini extensions install https://github.com/Kaivian/ui-ux-agent-skills
 ```
 
 ### Option 5: One-Line Shell Installers (No Clone Required)
+
+With Node.js 20 or later these wrappers run the full CLI. On older systems they copy the skills directly. Use the CLI for plugin bundles, slash commands, conflict previews and installation diagnostics.
 
 **macOS / Linux (Bash):**
 
@@ -110,7 +114,8 @@ Every skill uses **progressive disclosure**: agents load only `name` and `descri
 | Skill | Category | What It Teaches the Agent | Deep Reference |
 | :--- | :--- | :--- | :--- |
 | [`ui-design-system`](./skills/ui-design-system/SKILL.md) | `design-system` | Semantic color pairs, theme preference and scope, typography and spacing | [Tokens and scales](./skills/ui-design-system/references/tokens-and-scales.md), [Theme management](./skills/ui-design-system/references/theme-management.md) |
-| [`ux-audit-heuristics`](./skills/ux-audit-heuristics/SKILL.md) | `ux-audit` | Nielsen's 10 heuristics, Hick/Fitts/Jakob laws, flow friction checks, `P0`–`P3` audit rubric | [`nielsen-and-cognitive-checklist.md`](./skills/ux-audit-heuristics/references/nielsen-and-cognitive-checklist.md) |
+| [`ux-audit-heuristics`](./skills/ux-audit-heuristics/SKILL.md) | `ux-audit` | Task-based friction reviews, product choices, drop-off diagnosis and `P0`–`P3` findings | [Heuristic checklist](./skills/ux-audit-heuristics/references/nielsen-and-cognitive-checklist.md), [Product decisions and behavioral evidence](./skills/ux-audit-heuristics/references/product-decisions.md) |
+| [`data-table-design`](./skills/data-table-design/SKILL.md) | `data-views` | Row comparison, sortable tables, bulk selection and dashboard drill-down | [Table interactions](./skills/data-table-design/references/table-interactions.md), [Metrics and drill-down](./skills/data-table-design/references/analytical-screens.md) |
 | [`a11y-wcag-audit`](./skills/a11y-wcag-audit/SKILL.md) | `accessibility` | WCAG 2.2 AA/AAA, landmarks, WAI-ARIA widgets, focus trapping, `4.5:1` contrast, `24px`/`44px` targets | [`wcag-2-2-checklist.md`](./skills/a11y-wcag-audit/references/wcag-2-2-checklist.md) |
 | [`responsive-layout-craft`](./skills/responsive-layout-craft/SKILL.md) | `layout` | Mobile-first CSS Grid/Subgrid, `@container` queries, `100dvh`, safe-area insets, RTL logical CSS, CLS guards | [`layout-patterns.md`](./skills/responsive-layout-craft/references/layout-patterns.md) |
 | [`micro-interactions-motion`](./skills/micro-interactions-motion/SKILL.md) | `motion` | CSS-first page and component transitions, async feedback, interruption and reduced motion | [Transition lifecycles](./skills/micro-interactions-motion/references/transition-lifecycles.md), [CSS recipes](./skills/micro-interactions-motion/references/motion-curves.md) |
@@ -119,7 +124,11 @@ Every skill uses **progressive disclosure**: agents load only `name` and `descri
 ### Bundled Specialist Subagents & Slash Commands
 
 - **Subagents (`agents/`)**: [`ui-architect`](./agents/ui-architect.md), [`ux-auditor`](./agents/ux-auditor.md), [`a11y-specialist`](./agents/a11y-specialist.md)
-- **Commands (`commands/`)**: `/ui-audit`, `/design-system`, `/compose-component`, `/responsive-layout`, `/motion-design`, `/a11y-check`, `/ux-review`
+- **Commands (`commands/`)**: `/ui-audit`, `/design-system`, `/compose-component`, `/responsive-layout`, `/motion-design`, `/a11y-check`, `/ux-review`, [`/design-table`](./commands/design-table.md)
+
+For example, ask `/ui-audit /invoices — apply the overdue filter using only the keyboard at 375px`. The command uses the available browser, records steps and evidence, and returns findings tied to the route and task. The optional [Playwright recorder and example](./skills/ux-audit-heuristics/references/browser-evidence.md) use an existing project test session. With only source files available, the report identifies outstanding browser checks.
+
+See the [subscription checkout walkthrough](./qa/checkout-review/review.md) for an example of a shopper changing their mind and returning to compare plans.
 
 ---
 

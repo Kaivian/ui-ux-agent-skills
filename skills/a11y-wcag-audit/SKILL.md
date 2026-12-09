@@ -8,12 +8,7 @@ metadata:
   author: Kaivian
   version: "1.1.0"
   category: accessibility
-  tags:
-    - accessibility
-    - wcag-2-2
-    - a11y
-    - aria
-    - keyboard-navigation
+  tags: accessibility, wcag-2-2, a11y, aria, keyboard-navigation
 ---
 
 # Accessibility & WCAG 2.2 AA Audit
@@ -28,17 +23,16 @@ Accessibility is an engineering requirement, not an optional coat of paint. Favo
    - Use `<button type="button">` for actions and `<a href="...">` for navigation—never attach `onClick` to `<div>` or `<span>`.
 
 2. **Keyboard & Focus Integrity (Zero Traps)**
-   - Every interactive element must be reachable via `Tab` / `Shift+Tab` in visual reading order.
-   - Never remove `:focus-visible` outlines (`outline: none` without a high-contrast replacement is a P0 failure).
-   - Use `focus-visible` rings (`>= 2px` solid or offset ring, `>= 3:1` contrast against adjacent colors).
+   - Follow each task with a keyboard (SC 2.1.1, A). Check that sequential focus preserves meaning and operability (2.4.3, A). In a composite such as a tablist, Tab enters and exits the group. Arrow keys move between tabs. Check Enter or Space for manual activation.
+   - Verify a visible keyboard focus indicator (2.4.7, AA). Use a 2px high-contrast ring as a design baseline. The area and contrast-change requirements of Focus Appearance (2.4.13) apply at AAA.
    - For dialogs/drawers: move focus into the dialog on open, trap `Tab` inside while modal is open, close on `Esc`, and **restore focus** to the triggering element on close.
-   - Account for WCAG 2.2 **Focus Not Obscured**: sticky headers/footers must not cover focused elements (`scroll-margin-top` / `scroll-padding-top`).
+   - Check whether author-created content entirely hides the focused component (2.4.11, AA). Also record partial obstruction if evaluating 2.4.12 at AAA.
 
 3. **Contrast, Color Independence & Sizing**
-   - Body text (`< 18pt` / `< 24px`, or `< 14pt` bold): minimum **`4.5:1`** contrast ratio.
-   - Large text (`>= 24px` or `>= 18.67px` bold), icons, borders of inputs, and focus indicators: minimum **`3:1`** contrast ratio.
+   - Under SC 1.4.3 (AA), measure ordinary text at 4.5:1 and large text at 3:1. Large starts at 18pt regular or 14pt bold (24 or about 18.67 CSS px). Record font size, weight and the rendered foreground/background. Check exceptions such as inactive controls, logotypes and decorative text.
+   - Under SC 1.4.11 (AA), check visual information required to identify active controls, their states and meaningful graphics at 3:1 against adjacent colors. A decorative divider alone does not identify a control.
    - Never rely on color alone for status, errors, or chart series—pair with icons, text labels, or patterns.
-   - Interactive targets: minimum **`24x24px`** (WCAG 2.2 2.5.8 Target Size Minimum) and recommended **`44x44px`** on touch interfaces.
+   - Under SC 2.5.8 (AA), measure the pointer hit area in CSS pixels. For targets smaller than 24 by 24, check spacing, equivalent control, inline, user agent control and essential exceptions. Use the linked checklist for the spacing test. Prefer 44 by 44 for touch comfort.
 
 4. **Forms, Live Regions & Motion**
    - Every `<input>`, `<select>`, and `<textarea>` must have a programmatic `<label for="...">` (or `aria-labelledby`), plus `aria-describedby` linking hint and error text, and `aria-invalid="true"` when invalid.
@@ -58,6 +52,8 @@ Accessibility is an engineering requirement, not an optional coat of paint. Favo
 ## Verification Steps
 
 1. Inspect DOM landmarks, heading hierarchy, and missing labels/alt attributes.
+   On a long page, try finding a specific answer using a screen reader's heading list, then read the content under the chosen heading. Record misleading or indistinguishable headings. In WebAIM's 2026 survey, 67.8% of respondents to this question reported starting with headings. This self-report motivates a task check alongside the applicable WCAG criteria. [WebAIM survey, Finding Information](https://webaim.org/projects/screenreadersurvey11/)
 2. Trace full keyboard-only path (`Tab`, `Enter`, `Space`, Arrow keys, `Esc`).
+   For author-defined dragging such as reordering a list, also move the same item using taps or clicks alone. Confirm its final position. A keyboard shortcut covers a different input path. Check the exceptions for SC 2.5.7 in the linked checklist.
 3. Verify contrast ratios in **both** light and dark themes.
-4. Report exact file/line violations with copy-pasteable semantic fixes.
+4. For each WCAG finding, give the criterion and level, applicable conditions, route or file, reproduction steps, measured or observed result and fix. Label project conventions separately. State which manual assistive-technology checks remain.

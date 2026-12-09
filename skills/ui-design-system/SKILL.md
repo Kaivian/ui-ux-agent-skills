@@ -8,12 +8,7 @@ metadata:
   author: Kaivian
   version: "1.1.0"
   category: design-system
-  tags:
-    - design-tokens
-    - color-palette
-    - typography
-    - theme-management
-    - dark-mode
+  tags: design-tokens, color-palette, typography, theme-management, dark-mode
 ---
 
 # UI Design System & Token Architecture
@@ -45,8 +40,8 @@ Create disciplined, multi-theme design token architectures before authoring indi
 
 3. **Typography & Spacing Rhythm**
    - Use a modular type scale (e.g., `1.200` Minor Third for compact SaaS dashboards; `1.250` Major Third for marketing/editorial) with explicit `line-height` and `letter-spacing` pairs.
-   - Restrict body text line length to `55ch–72ch` for comfortable scanning.
-   - Apply `font-variant-numeric: tabular-nums` to prices, counters, tables, timestamps, and metrics so digits never jitter.
+   - Start long-form Latin text around `55ch–72ch`, then check the actual script, zoom and content. For a lookup task, make the distinguishing word in each heading easy to spot and keep its answer in the same visual group.
+   - For repeated comparisons, align labels, units and values across rows. Use `font-variant-numeric: tabular-nums` where aligning or updating figures helps. Test the hierarchy with a concrete question such as “Which plan bills monthly?” in both themes. Read the [scanning examples](./references/tokens-and-scales.md#visual-search) when choosing which type and spacing roles should stand out.
    - Anchor all spacing on a 4px/8px grid (`4, 8, 12, 16, 24, 32, 48, 64, 96`).
 
 4. **Dark Mode**

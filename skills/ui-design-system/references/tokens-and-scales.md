@@ -70,6 +70,12 @@ For targets that lack `light-dark()`, put explicit role values in light and dark
 }
 ```
 
+## Visual search
+
+Eye tracking on text-heavy web pages shows that a reader looking for a particular fact may scan headings or pick out a distinctive number. A dense passage can produce a different path. Choose type roles for the task and language. A gaze plot alone cannot tell you whether someone understood the answer. [NN/g eye-tracking examples](https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/)
+
+For example, on a list of invoices the question “Which overdue invoice is due first?” requires an invoice identity, status and date in each row. Keep those attributes in the same order, use a textual status and reserve enough space for localized dates. Compare it with the narrow layout where the columns stack. Record which row the person selects and whether they read the issue date as the due date. That error points to a label or grouping change even when every color pair passes contrast.
+
 ## Typography pairing
 
 | Role | Size Range | Line Height | Tracking | Font Weight |

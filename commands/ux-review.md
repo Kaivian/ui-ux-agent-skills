@@ -4,9 +4,9 @@ description: Review task clarity, feedback and recovery, then prioritize usabili
 
 # /ux-review
 
-Conduct a structured usability review using `skills/ux-audit-heuristics/SKILL.md` and `skills/ux-audit-heuristics/references/nielsen-and-cognitive-checklist.md`:
+Use the installed `ux-audit-heuristics` skill for a task-based usability review.
 
-1. Identify the user's primary jobs-to-be-done and evaluate the 3-second clarity test.
-2. Score the interface across Nielsen's 10 heuristics plus Fitts's, Hick's, and Jakob's laws.
-3. Follow loading, validation, undo and recovery. Check that users can locate a newly created item, understand a failed request and reach support when only support can resolve it.
-4. Produce a concise `P0`–`P3` UX report with concrete UI copy, flow, and component recommendations.
+1. Identify the person's intent, starting state and observable success. If the evidence is a screenshot, describe what is visible and which interaction needs testing.
+2. Inspect the task with `references/nielsen-and-cognitive-checklist.md`. For purchase decisions, onboarding, cancellation or drop-off, use `references/product-decisions.md` to choose a realistic task and interpret the available data.
+3. Exercise the recovery path that fits the task. For plan checkout, start with a non-default term, inspect and reverse any term change, then use browser Back and re-enter checkout. Compare the original and final amounts and billing periods. For a write, check that the result can be located, a rejection preserves work, and support is reachable when it owns the recovery.
+4. Report concrete `P0`–`P3` findings with the evidence type, consequence, proposed fix and a way to verify it. Label explanations for user behavior as hypotheses unless supported by user evidence.

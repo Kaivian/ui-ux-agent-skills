@@ -6,7 +6,7 @@ metadata:
   display-name: Component architecture
   summary: Compose cards, fields and actions with clear boundaries and useful feedback.
   author: Kaivian
-  version: "1.1.0"
+  version: "1.2.0"
   category: components
   tags: components, form-ux, edge-states, frontend-craft, design-engineering
 ---
@@ -47,6 +47,8 @@ Build components that feel intentionally crafted by a senior design engineer—r
    - Use crisp typography hierarchy, restrained `1px` structural borders, purposeful whitespace, and real domain microcopy (`"No invoices match 'Q4'"` instead of `"No items found"`).
 
 ## Verification Checklist
+
+Choose checks for the state or boundary that changed. Reuse an existing component test when it exercises that transition and asserts its outcome.
 
 - [ ] Every async component handles `loading`, `empty`, and recoverable `error` states
 - [ ] Forms support `Enter` submit, preserve inputs on validation failure, and wire `<label>` + `aria-describedby`

@@ -6,7 +6,7 @@ metadata:
   display-name: Responsive layout
   summary: Fit real content into grids, narrow panels and layouts that adapt to their container.
   author: Kaivian
-  version: "1.1.0"
+  version: "1.2.0"
   category: layout
   tags: responsive-design, css-grid, container-queries, rtl-support, mobile-first
 ---
@@ -51,7 +51,7 @@ Design layouts that adapt intrinsically to container space and viewport constrai
 
 ## Verification Checklist
 
-- [ ] No unintended horizontal scroll at `320px`, `375px`, `768px`, `1280px`, `1440px`
+- [ ] Check overflow at the reported width and around the layout transition affected by the change. Include 320px reflow for a new responsive layout and any widths the project requires.
 - [ ] Flex/grid children with text truncation or code use `min-width: 0`
 - [ ] Reusable widgets respond to `@container` rather than assuming viewport width
 - [ ] Loading and populated layouts align at narrow and wide sizes, including when optional media disappears

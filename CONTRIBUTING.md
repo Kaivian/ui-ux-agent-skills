@@ -19,13 +19,7 @@ Thank you for helping make AI coding agents better at UI/UX engineering!
    - `license: MIT`
    - `metadata`: string values for `author`, `version`, `category` and comma-separated `tags`. The generated catalog exposes tags as an array.
 3. Add detailed checklists/tables under `skills/<kebab-case-name>/references/`.
-4. Regenerate the index and run all checks:
-
-```bash
-npm run build:index
-npm run validate
-npm test
-```
+4. For skill or command prose, run `npm run validate`. It checks local skill references and index parity. Regenerate with `npm run build:index` when catalog metadata changes. For a script change, run the affected test while iterating. Use the full `npm test` for release verification or a change that spans multiple integrations.
 
 The native marketplace smoke test uses a Codex CLI on PATH. The browser tests use Chromium with an installed Playwright package. Set `UIUX_PLAYWRIGHT_MODULE` to its absolute module path and optionally `UIUX_CHROMIUM_PATH` to a local Chromium executable. CI runs both on Linux. The browser cases exercise keyboard tabs, recovery after a rejected save and a long Vietnamese control label at 320 CSS pixels.
 

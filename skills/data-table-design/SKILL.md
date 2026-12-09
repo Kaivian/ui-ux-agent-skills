@@ -6,7 +6,7 @@ metadata:
   display-name: Tables & data screens
   summary: Design tables and dashboards for comparison, bulk actions and drill-down.
   author: Kaivian
-  version: "1.1.0"
+  version: "1.2.0"
   category: data-views
   tags: data-tables, data-grids, dashboards, sorting, filters, bulk-actions
 ---
@@ -29,4 +29,4 @@ Start with a question the person can answer using the data. “Which overdue inv
 
 ## Verify through a real task
 
-At desktop and 320 CSS px, find a record with the keyboard, compare it with another, open it and return to the same context. Change a filter while a previous request is pending. Verify the visible rows, count and active filter agree when the requests settle. For multi-select, name the records affected across a page boundary before executing an action in a fixture. For a dashboard, reproduce one displayed figure from its underlying records or explain the difference in scope.
+Match the check to the change. For a metric, reconcile one displayed figure with its underlying records. For bulk actions, verify the affected IDs across a page boundary in a fixture. For an async filter, change it while a previous request is pending and compare the final rows, count and filter. For layout or keyboard changes, find and open a record at the affected width, then return to the same context.

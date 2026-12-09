@@ -1,6 +1,6 @@
 # UI/UX Agent Skills — Gemini CLI Extension Context
 
-Use the installed UI/UX skills by name and follow these engineering standards across frontend tasks:
+Load the skill and reference section that answer the task. Reuse current evidence and run the smallest check needed to verify the change. Expand coverage when a remaining question, the user or the project requires it.
 
 Use actual SVG assets for authored icons. Never use emoji in interface copy, feedback or decoration.
 

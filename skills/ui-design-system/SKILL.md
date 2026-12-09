@@ -6,7 +6,7 @@ metadata:
   display-name: Design systems
   summary: Build semantic themes, type scales and a consistent SVG icon vocabulary.
   author: Kaivian
-  version: "1.1.0"
+  version: "1.2.0"
   category: design-system
   tags: design-tokens, color-palette, typography, theme-management, dark-mode
 ---
@@ -53,6 +53,8 @@ Create disciplined, multi-theme design token architectures before authoring indi
    - For preference precedence, persistence, first paint, scoped overrides and portaled overlays, use [Managing theme preference and scope](./references/theme-management.md).
 
 ## Verification Checklist
+
+For a token edit, trace the changed pairs to their consumers and reuse current measurements for unaffected pairs. Check both resolved themes when a shared role changes.
 
 - [ ] Zero hardcoded hex/rgb values in component code outside token definition files
 - [ ] Every foreground/background semantic pair meets `>= 4.5:1` contrast in both light and dark modes

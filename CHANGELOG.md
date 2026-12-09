@@ -7,9 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [1.2.0] - 2026-12-09
+
 - Add the `data-table-design` skill and `/design-table` command for work queues, accessible tables and analytical dashboards.
 - Add source-backed examples for editable cells, scoped selection, chart gaps, custom controls and interrupted overlays.
 - Extend behavioral UX reviews with subscription offer comparisons, return navigation and evidence from a public checkout walkthrough.
+- Scope skill lookups, tool calls and verification to the task. The browser audit recipe records measurements on successful steps and captures images on failure or for selected visual evidence.
 
 ## [1.1.0] - 2026-12-09
 

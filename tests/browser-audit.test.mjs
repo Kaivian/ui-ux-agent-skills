@@ -29,7 +29,7 @@ test('installed audit workflow records real Chromium interactions', async t => {
   await page.route('http://audit.test/invoices', route => route.fulfill({ path: fixture, contentType: 'text/html' }));
   await page.route('http://audit.test/draft', route => route.fulfill({ status: 422, body: 'Invalid' }));
   const visit = () => page.goto('http://audit.test/invoices');
-  const audit = (task, run) => recordAudit(page, { task, outputDir: dir }, run);
+  const audit = (task, run, options) => recordAudit(page, { task, outputDir: dir, ...options }, run);
   const read = file => JSON.parse(fs.readFileSync(file));
 
   await t.test('one tab stop, arrow navigation and exit focus', async () => {
@@ -62,9 +62,12 @@ test('installed audit workflow records real Chromium interactions', async t => {
         await page.getByText('Chưa lưu. Hãy thử lại.').waitFor();
         assert.equal(await draft.inputValue(), 'Ghi chú mẫu');
         assert.ok(await save.isEnabled());
-      }, save);
-    });
-    assert.equal(read(report).steps.at(-1).status, 'completed');
+      }, save, { screenshot: true });
+    }, { screenshots: 'on-failure' });
+    const [write, rejection] = read(report).steps;
+    assert.equal(write.screenshot, undefined);
+    assert.equal(rejection.status, 'completed');
+    assert.deepEqual(fs.readdirSync(path.dirname(report)).sort(), ['evidence.json', rejection.screenshot]);
   });
 
   await t.test('captures the large-text and target-spacing evidence needed for an AA decision', async () => {
@@ -100,7 +103,7 @@ test('installed audit workflow records real Chromium interactions', async t => {
         const width = await page.evaluate(() => document.documentElement.scrollWidth);
         assert.ok(width <= 320, 'unexpected horizontal overflow');
       }, page.locator('.save'));
-    }), error => {
+    }, { screenshots: 'on-failure' }), error => {
       const saved = error.evidencePath;
       const [failed] = read(saved).steps;
       assert.equal(failed.status, 'failed');

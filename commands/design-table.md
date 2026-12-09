@@ -4,4 +4,4 @@ description: Design a data table or analytical screen around a lookup, compariso
 
 # /design-table
 
-Use the installed `data-table-design` skill. Identify the decision, record identity, relevant measures and data scope. For a work queue, follow `references/table-interactions.md` through sorting, filtering, selection and recovery. For a dashboard, follow `references/analytical-screens.md` from a headline figure to its underlying records. Verify a representative task at a narrow width and with keyboard input.
+Use the installed `data-table-design` skill. Identify the decision and data scope. For a work queue, choose the affected behavior in `references/table-interactions.md`. For a dashboard, trace a figure to its records with `references/analytical-screens.md`. Verify the requested task. Exercise narrow layout and keyboard input when the change affects them.

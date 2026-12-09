@@ -16,6 +16,7 @@ This repository provides a cross-agent UI/UX engineering toolkit compatible with
 
 ## Core Guardrails for All Frontend Work
 
+- Start with the skill and reference section that answer the task. Reuse supplied evidence and passing checks from the current revision. Call a tool or expand test coverage when its result could change the decision, or when the user or project requires it. Stop once the requested behavior is verified.
 - Use actual SVG assets for authored icons. Never use emoji in the interface, including headings, actions, notifications and empty states.
 - Establish semantic tokens before building components; maintain strict contrast (`>= 4.5:1` text, `>= 3:1` UI chrome).
 - Use native HTML landmarks and interactive controls; never ship clickable `<div>`s or suppress focus outlines without replacement.

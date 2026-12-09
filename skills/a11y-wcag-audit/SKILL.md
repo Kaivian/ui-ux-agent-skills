@@ -6,7 +6,7 @@ metadata:
   display-name: Accessibility audits
   summary: Check focus, contrast, keyboard paths and accessible names against WCAG 2.2.
   author: Kaivian
-  version: "1.1.0"
+  version: "1.2.0"
   category: accessibility
   tags: accessibility, wcag-2-2, a11y, aria, keyboard-navigation
 ---
@@ -50,6 +50,8 @@ Accessibility is an engineering requirement, not an optional coat of paint. Favo
 - Test the interactive hit area independently of the glyph size. Check essential icon contrast against its actual background in light, dark, and interactive states. Pair status icon variants with text or an equivalent programmatic state. Mirror directional icons in RTL when their meaning follows reading direction.
 
 ## Verification Steps
+
+For a targeted fix, check the affected criterion and interaction. For a conformance audit, cover all applicable criteria in the agreed scope. Reserve browser and assistive-technology checks for behavior that needs observation.
 
 1. Inspect DOM landmarks, heading hierarchy, and missing labels/alt attributes.
    On a long page, try finding a specific answer using a screen reader's heading list, then read the content under the chosen heading. Record misleading or indistinguishable headings. In WebAIM's 2026 survey, 67.8% of respondents to this question reported starting with headings. This self-report motivates a task check alongside the applicable WCAG criteria. [WebAIM survey, Finding Information](https://webaim.org/projects/screenreadersurvey11/)

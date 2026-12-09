@@ -13,7 +13,7 @@ alwaysApply: false
 
 # UI/UX Craft Rule
 
-When authoring or updating UI components and stylesheets:
+Load only the skill section relevant to the change. Reuse current evidence and stop once the requested behavior and project requirements are verified.
 
 - Use actual SVG assets for authored icons. Never use emoji in the interface.
 - Use semantic color, surface, text, border, and radius tokens instead of raw hex literals or magic pixel offsets.

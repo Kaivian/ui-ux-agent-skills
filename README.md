@@ -128,6 +128,8 @@ Every skill uses **progressive disclosure**: agents load only `name` and `descri
 
 For example, ask `/ui-audit /invoices — apply the overdue filter using only the keyboard at 375px`. The command uses the available browser, records steps and evidence, and returns findings tied to the route and task. The optional [Playwright recorder and example](./skills/ux-audit-heuristics/references/browser-evidence.md) use an existing project test session. With only source files available, the report identifies outstanding browser checks.
 
+For a copy review, the supplied labels may be enough. For a focus bug, a trace of the affected step on the current build may be enough. The audit recipe records measurements and captures images on failure or at a selected visual step. A request for a wider audit or a full screenshot sequence sets the scope.
+
 See the [subscription checkout walkthrough](./qa/checkout-review/review.md) for an example of a shopper changing their mind and returning to compare plans.
 
 ### Implementation references

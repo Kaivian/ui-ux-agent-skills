@@ -6,7 +6,7 @@ metadata:
   display-name: Interaction & motion
   summary: Guide attention through navigation, new content and interrupted transitions.
   author: Kaivian
-  version: "1.1.0"
+  version: "1.2.0"
   category: motion
   tags: micro-interactions, css-animations, view-transitions, performance, reduced-motion
 ---
@@ -35,5 +35,5 @@ Test what someone can recover after looking away. For example, change a delivery
 ## Verify the cost and the outcome
 
 - Prefer opacity and transform for movement. Layout is appropriate when a disclosure changes document flow. Apply the final layout once and animate only a small indicator when repeated layout would move many descendants. Large snapshots, blur, shadows and retained compositing layers can consume frame time or memory.
-- Record the same interaction with motion enabled and disabled on a representative slower device or with CPU throttling. Inspect frame intervals, repeated layout and paint, and response to the next input. At 60 Hz a frame is about 16.7 ms; at 120 Hz it is about 8.3 ms. If the effect causes missed frames, reduce the animated area or remove the effect and recheck.
-- Replay with keyboard input, two rapid activations, Back during navigation, a failed or late request, and reduced motion. Verify focus, scroll, the final visible item and its accessible state. The reduced-motion path should reach that same result immediately with a static progress cue if needed.
+- Profile frame intervals, layout and paint on a representative slower device when investigating jank or a requested performance target. Recheck the affected interaction after the fix.
+- Exercise the changed handoff and its reduced-motion path. Choose an interruption it actually supports, such as reopening a closing panel. Verify focus and the final state.

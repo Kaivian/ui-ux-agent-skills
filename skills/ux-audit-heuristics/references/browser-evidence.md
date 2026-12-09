@@ -16,6 +16,7 @@ test('apply the overdue filter with the keyboard', async ({ page }, testInfo) =>
   const report = await recordAudit(page, {
     task: 'Show overdue invoices using the keyboard',
     outputDir: testInfo.outputPath('audit'),
+    screenshots: 'on-failure',
   }, async step => {
     await step('Open invoices', () => page.goto('/invoices'));
     await step('Tab to Status filter', async () => {
@@ -40,6 +41,8 @@ test('apply the overdue filter with the keyboard', async ({ page }, testInfo) =>
 });
 ```
 
-Each run gets its own directory. Each awaited step writes its observed route pathname, viewport and document widths in CSS pixels, media preferences, focus, optional target geometry and a screenshot. The target also records computed text color, background color, font size and weight. When a background is transparent, trace the actual composited surface before calculating contrast. Capture the exact filter or query state in the step description when it affects reproduction. A failing action or assertion writes the available evidence and propagates the failure. Deliver the evidence directory together so the relative image paths resolve.
+Start with the `on-failure` setting above. Each step records the route, viewport, document widths, media preferences and focus. An optional target adds geometry and computed text styles. The recorder attempts a screenshot on failure. To capture a successful visual step, pass `{ screenshot: true }` as the fourth argument to `step`. For a requested image sequence, use `screenshots: 'all'`, the default for existing callers.
+
+Each run writes its own evidence directory. Link the report or relevant image and quote the decisive value. Record the active filter in the step label when it affects reproduction. For contrast on a transparent background, trace the composited surface. A failing assertion saves the available evidence and propagates the failure.
 
 For a narrow card, compare document and viewport widths and inspect the card's bounding box. For a failed save, exercise a controlled rejected response, check the draft and persistent recovery action, and capture their state. For tabs, trace Tab into the group, arrows within it and Tab out. Repeat the affected case after the fix. A screenshot alone cannot establish screen-reader announcements or WCAG conformance.

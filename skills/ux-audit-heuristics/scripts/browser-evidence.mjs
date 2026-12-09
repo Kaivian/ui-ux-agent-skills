@@ -20,14 +20,15 @@ function describeElement(element) {
   };
 }
 
-export async function recordAudit(page, { task, outputDir }, run) {
+export async function recordAudit(page, { task, outputDir, screenshots = 'all' }, run) {
   if (!task?.trim()) throw new Error('Describe the task being audited.');
+  if (!['all', 'on-failure'].includes(screenshots)) throw new Error('Use all or on-failure for screenshots.');
   await fs.mkdir(outputDir, { recursive: true });
   const directory = await fs.mkdtemp(path.join(outputDir, 'ui-audit-'));
   const reportPath = path.join(directory, 'evidence.json');
   const report = { task, steps: [] };
 
-  async function step(label, action, target) {
+  async function step(label, action, target, { screenshot = false } = {}) {
     const entry = { label };
     report.steps.push(entry);
     let failure;
@@ -54,12 +55,19 @@ export async function recordAudit(page, { task, outputDir }, run) {
       if (target) {
         entry.target = await target.count() === 1 ? await target.evaluate(describeElement) : null;
       }
-      const screenshot = `step-${report.steps.length}.png`;
-      await page.screenshot({ path: path.join(directory, screenshot), timeout: 10_000 });
-      entry.screenshot = screenshot;
     } catch (error) {
       entry.captureError = String(error.message ?? error);
       failure ??= error;
+    }
+    if (screenshots === 'all' || screenshot || failure) {
+      try {
+        const filename = `step-${report.steps.length}.png`;
+        await page.screenshot({ path: path.join(directory, filename), timeout: 10_000 });
+        entry.screenshot = filename;
+      } catch (error) {
+        entry.captureError ??= String(error.message ?? error);
+        failure ??= error;
+      }
     }
     await fs.writeFile(reportPath, JSON.stringify(report, null, 2) + '\n');
     if (failure) {

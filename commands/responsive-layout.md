@@ -4,4 +4,4 @@ description: Adapt a layout to its content, container, reading order and availab
 
 # /responsive-layout
 
-Apply the installed `responsive-layout-craft` skill and its layout patterns. Identify the element causing overflow or competing for width. Choose intrinsic tracks and logical spacing. Keep task and tab order aligned as actions wrap. Verify at 320px, in a sidebar, and on a wide canvas with long content and optional slots.
+Apply the installed `responsive-layout-craft` skill. Locate the element competing for width. Check the affected container just before and after wrapping, including tab order when controls move. For a new layout, cover its narrow and wide forms.

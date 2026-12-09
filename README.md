@@ -1,0 +1,179 @@
+<div align="center">
+  <img src="./assets/logo.svg" alt="UI/UX Agent Skills logo" width="96" height="96" />
+  <h1>UI/UX Agent Skills</h1>
+  <p>
+    <strong>Universal UI/UX Design Skills, Rules &amp; Plugin for AI Coding Agents</strong><br />
+    Works out of the box with <strong>Claude Code</strong>, <strong>Cursor</strong>, <strong>OpenAI Codex</strong>, <strong>Google Antigravity</strong>, <strong>Gemini CLI</strong>, <strong>GitHub Copilot</strong>, <strong>Windsurf</strong> &amp; <code>skills.sh</code>.
+  </p>
+
+  <p>
+    <a href="https://github.com/Kaivian/ui-ux-agent-skills/actions/workflows/ci.yml"><img src="https://github.com/Kaivian/ui-ux-agent-skills/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+    <a href="https://github.com/Kaivian/ui-ux-agent-skills/actions/workflows/pages.yml"><img src="https://github.com/Kaivian/ui-ux-agent-skills/actions/workflows/pages.yml/badge.svg" alt="Marketplace Site" /></a>
+    <a href="https://github.com/Kaivian/ui-ux-agent-skills/releases"><img src="https://img.shields.io/github/v/release/Kaivian/ui-ux-agent-skills?include_prereleases&sort=semver" alt="Release" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
+    <a href="https://agentskills.io"><img src="https://img.shields.io/badge/standard-agentskills.io-6366f1.svg" alt="agentskills.io standard" /></a>
+  </p>
+
+  <p>
+    <a href="https://kaivian.github.io/ui-ux-agent-skills/"><strong>Live Marketplace &amp; Docs</strong></a> &middot;
+    <a href="#quick-install"><strong>Quick Install</strong></a> &middot;
+    <a href="#skills-catalog"><strong>Skills Catalog</strong></a> &middot;
+    <a href="#marketplace-publishing"><strong>Marketplace Guide</strong></a>
+  </p>
+</div>
+
+---
+
+## Why `ui-ux-agent-skills`?
+
+AI coding assistants write functional components quickly—yet often default to raw hex colors, missing loading/empty/error states, broken keyboard focus rings, clickable `<div>` soup, and layout-thrashing animations.
+
+**`ui-ux-agent-skills`** packages battle-tested **UI/UX design systems, WCAG 2.2 accessibility engineering, Nielsen UX heuristic audits, responsive CSS Grid/Container Query patterns, reduced-motion micro-interactions, and 9-state component architecture** into a single **zero-dependency, cross-agent plugin** following the open [`agentskills.io`](https://agentskills.io) standard.
+
+---
+
+## Quick Install
+
+### Option 1: Universal `skills.sh` CLI (Recommended)
+
+Auto-detects Claude Code, Cursor, OpenAI Codex, Antigravity, Gemini CLI, and more:
+
+```bash
+npx skills add Kaivian/ui-ux-agent-skills
+```
+
+### Option 2: Claude Code Plugin Marketplace
+
+```text
+/plugin marketplace add Kaivian/ui-ux-agent-skills
+/plugin install ui-ux-agent-skills@ui-ux-agent-skills
+```
+
+### Option 3: Built-in Zero-Dependency CLI (`npx ui-ux-agent-skills`)
+
+Install into the current project (`.agents/`, `.claude/`, `.cursor/`, `.gemini/`, `.github/`, `.windsurf/`) or globally (`--scope user`):
+
+```bash
+# Install for all supported agents in the current workspace
+npx ui-ux-agent-skills install --agent all
+
+# Or target a specific agent
+npx ui-ux-agent-skills install --agent cursor
+npx ui-ux-agent-skills install --agent codex
+npx ui-ux-agent-skills install --agent claude
+npx ui-ux-agent-skills install --agent antigravity --scope user
+npx ui-ux-agent-skills install --agent copilot
+npx ui-ux-agent-skills install --agent windsurf
+```
+
+### Option 4: Gemini CLI Extension
+
+```bash
+gemini extensions install https://github.com/Kaivian/ui-ux-agent-skills
+```
+
+### Option 5: One-Line Shell Installers (No Clone Required)
+
+**macOS / Linux (Bash):**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Kaivian/ui-ux-agent-skills/main/install.sh | bash
+```
+
+**Windows (PowerShell):**
+
+```powershell
+irm https://raw.githubusercontent.com/Kaivian/ui-ux-agent-skills/main/install.ps1 | iex
+```
+
+---
+
+## Cross-Agent Compatibility Matrix
+
+| Agent / Runtime | Native Manifest Included | Skills Path | Rules / Context | Subagents & Commands |
+| :--- | :--- | :--- | :--- | :--- |
+| **Claude Code** | `.claude-plugin/marketplace.json` & `plugin.json` | `skills/*/SKILL.md` | `AGENTS.md` | `agents/*.md`, `commands/*.md` |
+| **Cursor** | `.cursor-plugin/marketplace.json` & `plugin.json` | `skills/*/SKILL.md` | `.cursor/rules/*.mdc` | `agents/*.md`, `commands/*.md` |
+| **OpenAI Codex** | `.agents/plugins/marketplace.json` & `.codex-plugin/plugin.json` | `.agents/skills/*/SKILL.md` | `AGENTS.md` | Native progressive disclosure |
+| **Google Antigravity** | `plugin.json` | `skills/*/SKILL.md` | `rules/AGENTS.md` | `agents/*.md` |
+| **Gemini CLI** | `gemini-extension.json` | `skills/*/SKILL.md` | `GEMINI.md` | Context + skills |
+| **GitHub Copilot** | `skills-index.json` + CLI installer | `.github/skills/*/SKILL.md` | `.github/instructions/*.md` | Scoped instructions |
+| **Windsurf** | `skills-index.json` + CLI installer | `.windsurf/skills/*/SKILL.md` | `.windsurf/rules/*.md` | Scoped rules |
+| **`skills.sh`** | `SKILL.md` standard + `skills-index.json` | `skills/*/SKILL.md` | Progressive disclosure | Works via `npx skills add` |
+
+---
+
+## Skills Catalog
+
+Every skill uses **progressive disclosure**: agents load only `name` and `description` (~100 tokens) until needed, then read `SKILL.md` and deep-dive `references/*.md` on demand.
+
+| Skill | Category | What It Teaches the Agent | Deep Reference |
+| :--- | :--- | :--- | :--- |
+| [`ui-design-system`](./skills/ui-design-system/SKILL.md) | `design-system` | Semantic OKLCH/HSL tokens, light/dark surfaces, fluid typography, 4/8px spacing, Tailwind v4 `@theme` | [`tokens-and-scales.md`](./skills/ui-design-system/references/tokens-and-scales.md) |
+| [`ux-audit-heuristics`](./skills/ux-audit-heuristics/SKILL.md) | `ux-audit` | Nielsen's 10 heuristics, Hick/Fitts/Jakob laws, flow friction checks, `P0`–`P3` audit rubric | [`nielsen-and-cognitive-checklist.md`](./skills/ux-audit-heuristics/references/nielsen-and-cognitive-checklist.md) |
+| [`a11y-wcag-audit`](./skills/a11y-wcag-audit/SKILL.md) | `accessibility` | WCAG 2.2 AA/AAA, landmarks, WAI-ARIA widgets, focus trapping, `4.5:1` contrast, `24px`/`44px` targets | [`wcag-2-2-checklist.md`](./skills/a11y-wcag-audit/references/wcag-2-2-checklist.md) |
+| [`responsive-layout-craft`](./skills/responsive-layout-craft/SKILL.md) | `layout` | Mobile-first CSS Grid/Subgrid, `@container` queries, `100dvh`, safe-area insets, RTL logical CSS, CLS guards | [`layout-patterns.md`](./skills/responsive-layout-craft/references/layout-patterns.md) |
+| [`micro-interactions-motion`](./skills/micro-interactions-motion/SKILL.md) | `motion` | Duration/easing tokens, GPU-composited animations, skeletons, View Transitions, `prefers-reduced-motion` | [`motion-curves.md`](./skills/micro-interactions-motion/references/motion-curves.md) |
+| [`ui-component-architecture`](./skills/ui-component-architecture/SKILL.md) | `components` | Compound components, 9-state matrix, reward-early/punish-late form UX, anti-slop UI polish | [`component-states.md`](./skills/ui-component-architecture/references/component-states.md) |
+
+### Bundled Specialist Subagents & Slash Commands
+
+- **Subagents (`agents/`)**: [`ui-architect`](./agents/ui-architect.md), [`ux-auditor`](./agents/ux-auditor.md), [`a11y-specialist`](./agents/a11y-specialist.md)
+- **Commands (`commands/`)**: `/ui-audit`, `/design-system`, `/a11y-check`, `/ux-review`
+
+---
+
+## Repository Architecture
+
+```text
+ui-ux-agent-skills/
+├── plugin.json                         # Google Antigravity plugin manifest
+├── .claude-plugin/
+│   ├── marketplace.json                # Claude Code marketplace catalog
+│   └── plugin.json                     # Claude Code plugin manifest
+├── .cursor-plugin/
+│   ├── marketplace.json                # Cursor marketplace catalog
+│   └── plugin.json                     # Cursor plugin manifest
+├── .cursor/rules/                      # Cursor .mdc rules
+├── .agents/plugins/marketplace.json    # OpenAI Codex & .agents marketplace
+├── .codex-plugin/plugin.json           # OpenAI Codex compatibility manifest
+├── gemini-extension.json               # Gemini CLI extension manifest
+├── AGENTS.md / GEMINI.md / rules/      # Cross-agent base instructions
+├── skills/<skill-name>/                # Single source of truth (SKILL.md + references/)
+├── agents/ & commands/                 # Reusable subagents & slash commands
+├── bin/cli.mjs                         # Zero-dependency cross-agent CLI installer
+├── install.sh & install.ps1            # One-line POSIX & PowerShell installers
+├── scripts/                            # Indexer, validator, site builder, release packager
+└── .github/workflows/                  # CI matrix, GitHub Pages, Release automation
+```
+
+---
+
+## Marketplace Publishing
+
+This repository is structured for automated distribution across every major agent ecosystem:
+
+1. **GitHub Pages Static Marketplace**: Automatically built and deployed on every push to `main` via [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) (`https://kaivian.github.io/ui-ux-agent-skills/`).
+2. **`skills.sh` Registry**: Public GitHub repositories with valid `skills/*/SKILL.md` frontmatter are immediately installable via `npx skills add Kaivian/ui-ux-agent-skills`.
+3. **Claude Code / Cursor / Antigravity / Codex Marketplaces**: Ready for direct submission or team marketplace indexing using the native manifests at root, `.claude-plugin/`, `.cursor-plugin/`, and `.agents/plugins/`.
+4. **npm Registry (`ui-ux-agent-skills`)**: Add an `NPM_TOKEN` repository secret in GitHub Settings &rarr; Secrets and Variables &rarr; Actions, then push a `v*` tag (`git tag v1.0.0 && git push --tags`) to auto-publish via [`.github/workflows/release.yml`](./.github/workflows/release.yml) with npm provenance alongside downloadable per-agent GitHub Release tarballs.
+
+---
+
+## Local Validation & Testing
+
+Requires **Node.js >= 20** (zero `npm install` needed):
+
+```bash
+npm run validate      # Validate all 9 manifests, SKILL.md frontmatters, relative links & rules
+npm run check:index   # Verify skills-index.json matches repository contents
+npm test              # Run unit + cross-agent CLI installation tests
+npm run build:site    # Generate static SEO marketplace site in site-dist/
+npm run package       # Build per-agent release tarballs + SHA256SUMS.txt in dist/
+```
+
+---
+
+## License
+
+Released under the [MIT License](./LICENSE) &copy; 2026 [Kaivian](https://github.com/Kaivian).

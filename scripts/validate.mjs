@@ -1,0 +1,391 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import {
+  getRepoRoot,
+  listFiles,
+  listSubdirs,
+  parseFrontmatter,
+  readJson,
+} from './lib/frontmatter.mjs';
+import { buildIndexData } from './generate-index.mjs';
+
+const ANTIGRAVITY_ALLOWED_PLUGIN_KEYS = new Set([
+  'name',
+  'displayName',
+  'version',
+  'description',
+  'author',
+  'homepage',
+  'repository',
+  'logo',
+  'suggestedPrompts',
+  'disabled',
+]);
+
+const CURSOR_MARKETPLACE_ITEM_ALLOWED_KEYS = new Set([
+  'name',
+  'source',
+  'description',
+  'minClientVersions',
+]);
+
+const SKILL_NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+function assert(errors, condition, message) {
+  if (!condition) {
+    errors.push(message);
+  }
+}
+
+function resolveRelativeAsset(rootDir, relPath) {
+  return path.resolve(rootDir, relPath.replace(/^\.\//, ''));
+}
+
+export function validateRepository(rootDir = getRepoRoot(import.meta.url)) {
+  const errors = [];
+  const checks = [];
+
+  const checkJson = (relPath) => {
+    const absPath = path.join(rootDir, relPath);
+    if (!fs.existsSync(absPath)) {
+      errors.push(`Missing required JSON file: ${relPath}`);
+      return null;
+    }
+    try {
+      const data = readJson(absPath);
+      checks.push(`Parsed ${relPath}`);
+      return data;
+    } catch (err) {
+      errors.push(`Invalid JSON in ${relPath}: ${err.message}`);
+      return null;
+    }
+  };
+
+  const pkg = checkJson('package.json');
+  const agyPlugin = checkJson('plugin.json');
+  const claudeMarketplace = checkJson('.claude-plugin/marketplace.json');
+  const claudePlugin = checkJson('.claude-plugin/plugin.json');
+  const cursorMarketplace = checkJson('.cursor-plugin/marketplace.json');
+  const cursorPlugin = checkJson('.cursor-plugin/plugin.json');
+  const codexMarketplace = checkJson('.agents/plugins/marketplace.json');
+  const codexPlugin = checkJson('.codex-plugin/plugin.json');
+  const geminiExt = checkJson('gemini-extension.json');
+
+  if (!pkg) {
+    return { valid: false, errors, checks };
+  }
+
+  const version = pkg.version;
+  assert(
+    errors,
+    typeof version === 'string' && /^\d+\.\d+\.\d+/.test(version),
+    'package.json version must be a valid semver string',
+  );
+  assert(
+    errors,
+    !pkg.dependencies && !pkg.devDependencies,
+    'package.json must have zero external dependencies/devDependencies',
+  );
+
+  // Version parity across manifests
+  const versioned = [
+    ['plugin.json', agyPlugin?.version],
+    ['.claude-plugin/marketplace.json', claudeMarketplace?.version],
+    ['.claude-plugin/marketplace.json#plugins[0]', claudeMarketplace?.plugins?.[0]?.version],
+    ['.claude-plugin/plugin.json', claudePlugin?.version],
+    ['.cursor-plugin/plugin.json', cursorPlugin?.version],
+    ['.agents/plugins/marketplace.json#plugins[0]', codexMarketplace?.plugins?.[0]?.version],
+    ['.codex-plugin/plugin.json', codexPlugin?.version],
+    ['gemini-extension.json', geminiExt?.version],
+  ];
+  for (const [label, foundVersion] of versioned) {
+    assert(
+      errors,
+      foundVersion === version,
+      `${label} version (${foundVersion}) must match package.json (${version})`,
+    );
+  }
+
+  // Validate Antigravity plugin.json strict schema
+  if (agyPlugin) {
+    for (const key of Object.keys(agyPlugin)) {
+      assert(
+        errors,
+        ANTIGRAVITY_ALLOWED_PLUGIN_KEYS.has(key),
+        `plugin.json contains unsupported top-level key "${key}"`,
+      );
+    }
+    assert(
+      errors,
+      SKILL_NAME_RE.test(agyPlugin.name || ''),
+      'plugin.json name must be lowercase kebab-case',
+    );
+    assert(
+      errors,
+      typeof agyPlugin.description === 'string' && agyPlugin.description.length > 20,
+      'plugin.json description must be non-empty',
+    );
+    if (agyPlugin.logo) {
+      assert(
+        errors,
+        /\.(png|svg|jpg|jpeg|webp)$/.test(agyPlugin.logo) &&
+          !agyPlugin.logo.startsWith('http'),
+        'plugin.json logo must be a relative image asset path',
+      );
+      assert(
+        errors,
+        fs.existsSync(resolveRelativeAsset(rootDir, agyPlugin.logo)),
+        `plugin.json logo file missing: ${agyPlugin.logo}`,
+      );
+    }
+    if (Array.isArray(agyPlugin.suggestedPrompts)) {
+      assert(
+        errors,
+        agyPlugin.suggestedPrompts.length === 3 &&
+          agyPlugin.suggestedPrompts.every(
+            (item) => typeof item === 'string' && item.trim().length > 0,
+          ),
+        'plugin.json suggestedPrompts should contain 3 non-empty prompts',
+      );
+    }
+    checks.push('Validated Antigravity plugin.json');
+  }
+
+  // Validate Claude Code manifests
+  if (claudeMarketplace && claudePlugin) {
+    assert(
+      errors,
+      Boolean(claudeMarketplace.name && claudeMarketplace.owner?.name),
+      '.claude-plugin/marketplace.json requires name and owner.name',
+    );
+    const entry = claudeMarketplace.plugins?.[0];
+    assert(
+      errors,
+      entry?.name === claudePlugin.name && entry?.source === './',
+      '.claude-plugin/marketplace.json plugins[0] must match .claude-plugin/plugin.json and point to "./"',
+    );
+    checks.push('Validated Claude Code plugin & marketplace manifests');
+  }
+
+  // Validate Cursor manifests (strict additionalProperties check)
+  if (cursorMarketplace && cursorPlugin) {
+    assert(
+      errors,
+      Boolean(cursorMarketplace.name && Array.isArray(cursorMarketplace.plugins)),
+      '.cursor-plugin/marketplace.json requires name and plugins array',
+    );
+    for (const item of cursorMarketplace.plugins || []) {
+      for (const key of Object.keys(item)) {
+        assert(
+          errors,
+          CURSOR_MARKETPLACE_ITEM_ALLOWED_KEYS.has(key),
+          `.cursor-plugin/marketplace.json plugin entry has disallowed key "${key}"`,
+        );
+      }
+      assert(
+        errors,
+        item.name === cursorPlugin.name &&
+          fs.existsSync(resolveRelativeAsset(rootDir, item.source || '')),
+        '.cursor-plugin/marketplace.json plugin entry must match plugin name and valid source',
+      );
+    }
+    checks.push('Validated Cursor plugin & marketplace manifests');
+  }
+
+  // Validate Codex & Gemini manifests
+  if (codexMarketplace && codexPlugin) {
+    const codexItem = codexMarketplace.plugins?.[0];
+    assert(
+      errors,
+      Boolean(codexItem?.name && codexItem?.source?.path) &&
+        fs.existsSync(resolveRelativeAsset(rootDir, codexItem.source.path)),
+      '.agents/plugins/marketplace.json must reference a valid source.path',
+    );
+    assert(
+      errors,
+      fs.existsSync(resolveRelativeAsset(rootDir, codexPlugin.skills || '')),
+      '.codex-plugin/plugin.json skills path must exist',
+    );
+    checks.push('Validated Codex plugin & marketplace manifests');
+  }
+
+  if (geminiExt) {
+    assert(
+      errors,
+      geminiExt.name === pkg.name &&
+        fs.existsSync(resolveRelativeAsset(rootDir, geminiExt.contextFileName || '')),
+      'gemini-extension.json name must match package.json and contextFileName must exist',
+    );
+    checks.push('Validated gemini-extension.json');
+  }
+
+  // Validate rules
+  const agyRulesPath = path.join(rootDir, 'rules', 'AGENTS.md');
+  assert(errors, fs.existsSync(agyRulesPath), 'Missing rules/AGENTS.md');
+  if (fs.existsSync(agyRulesPath)) {
+    const rawRules = fs.readFileSync(agyRulesPath, 'utf8');
+    assert(
+      errors,
+      !parseFrontmatter(rawRules).hasFrontmatter,
+      'rules/AGENTS.md must NOT contain YAML frontmatter',
+    );
+  }
+  assert(
+    errors,
+    fs.existsSync(path.join(rootDir, 'AGENTS.md')),
+    'Missing root AGENTS.md',
+  );
+  assert(
+    errors,
+    fs.existsSync(path.join(rootDir, 'GEMINI.md')),
+    'Missing root GEMINI.md',
+  );
+
+  const cursorRuleFiles = listFiles(path.join(rootDir, '.cursor', 'rules'), '.mdc');
+  assert(
+    errors,
+    cursorRuleFiles.length > 0,
+    'Expected at least one .cursor/rules/*.mdc file',
+  );
+  for (const file of cursorRuleFiles) {
+    const mdcPath = path.join(rootDir, '.cursor', 'rules', file);
+    const { hasFrontmatter, data } = parseFrontmatter(
+      fs.readFileSync(mdcPath, 'utf8'),
+    );
+    assert(
+      errors,
+      hasFrontmatter &&
+        typeof data.description === 'string' &&
+        Array.isArray(data.globs) &&
+        typeof data.alwaysApply === 'boolean',
+      `.cursor/rules/${file} requires description, globs[], and boolean alwaysApply`,
+    );
+  }
+  checks.push(`Validated ${cursorRuleFiles.length} Cursor .mdc rule(s)`);
+
+  // Validate skills & relative links
+  const skillsDir = path.join(rootDir, 'skills');
+  const skillDirs = listSubdirs(skillsDir);
+  assert(errors, skillDirs.length >= 1, 'Expected at least one skill in skills/');
+
+  for (const dirName of skillDirs) {
+    const skillFolder = path.join(skillsDir, dirName);
+    const skillMdPath = path.join(skillFolder, 'SKILL.md');
+    assert(errors, fs.existsSync(skillMdPath), `Missing skills/${dirName}/SKILL.md`);
+    if (!fs.existsSync(skillMdPath)) continue;
+
+    const raw = fs.readFileSync(skillMdPath, 'utf8');
+    const { hasFrontmatter, data, body } = parseFrontmatter(raw);
+    assert(
+      errors,
+      hasFrontmatter,
+      `skills/${dirName}/SKILL.md is missing YAML frontmatter`,
+    );
+    assert(
+      errors,
+      data.name === dirName,
+      `skills/${dirName}/SKILL.md frontmatter name "${data.name}" must match directory "${dirName}"`,
+    );
+    assert(
+      errors,
+      typeof data.name === 'string' &&
+        data.name.length <= 64 &&
+        SKILL_NAME_RE.test(data.name),
+      `skills/${dirName}/SKILL.md invalid skill name`,
+    );
+    assert(
+      errors,
+      typeof data.description === 'string' &&
+        data.description.trim().length > 20 &&
+        data.description.length <= 1024,
+      `skills/${dirName}/SKILL.md description must be 21..1024 chars`,
+    );
+
+    // Check relative markdown links inside SKILL.md
+    const linkMatches = body.matchAll(/\[[^\]]+\]\((\.[^)]+)\)/g);
+    for (const match of linkMatches) {
+      const target = match[1].split('#')[0];
+      const resolved = path.resolve(skillFolder, target);
+      assert(
+        errors,
+        fs.existsSync(resolved),
+        `skills/${dirName}/SKILL.md broken relative link: ${match[1]}`,
+      );
+    }
+  }
+  checks.push(`Validated ${skillDirs.length} skills and local reference links`);
+
+  // Validate agents & commands
+  const agentFiles = listFiles(path.join(rootDir, 'agents'), '.md');
+  assert(errors, agentFiles.length >= 1, 'Expected at least one agent in agents/');
+  for (const file of agentFiles) {
+    const { hasFrontmatter, data } = parseFrontmatter(
+      fs.readFileSync(path.join(rootDir, 'agents', file), 'utf8'),
+    );
+    assert(
+      errors,
+      hasFrontmatter && Boolean(data.name && data.description),
+      `agents/${file} requires name and description frontmatter`,
+    );
+  }
+
+  const commandFiles = listFiles(path.join(rootDir, 'commands'), '.md');
+  assert(
+    errors,
+    commandFiles.length >= 1,
+    'Expected at least one command in commands/',
+  );
+  for (const file of commandFiles) {
+    const { hasFrontmatter, data } = parseFrontmatter(
+      fs.readFileSync(path.join(rootDir, 'commands', file), 'utf8'),
+    );
+    assert(
+      errors,
+      hasFrontmatter && Boolean(data.description),
+      `commands/${file} requires description frontmatter`,
+    );
+  }
+  checks.push(
+    `Validated ${agentFiles.length} subagents and ${commandFiles.length} slash commands`,
+  );
+
+  // Validate skills-index.json freshness
+  const indexPath = path.join(rootDir, 'skills-index.json');
+  if (!fs.existsSync(indexPath)) {
+    errors.push('Missing skills-index.json (run npm run build:index)');
+  } else {
+    const expectedIndex = `${JSON.stringify(buildIndexData(rootDir), null, 2)}\n`;
+    const actualIndex = fs.readFileSync(indexPath, 'utf8').replace(/\r\n/g, '\n');
+    assert(
+      errors,
+      actualIndex === expectedIndex,
+      'skills-index.json does not match generated output (run npm run build:index)',
+    );
+    checks.push('Verified skills-index.json parity');
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    checks,
+  };
+}
+
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+) {
+  const result = validateRepository();
+  for (const line of result.checks) {
+    console.log(`[PASS] ${line}`);
+  }
+  if (!result.valid) {
+    console.error('\nValidation failed:');
+    for (const err of result.errors) {
+      console.error(`  - ${err}`);
+    }
+    process.exit(1);
+  }
+  console.log('\nAll package & cross-agent manifest checks passed.');
+}

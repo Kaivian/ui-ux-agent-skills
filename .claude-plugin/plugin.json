@@ -1,0 +1,24 @@
+{
+  "name": "ui-ux-agent-skills",
+  "version": "1.0.0",
+  "description": "Universal UI/UX Design Skills & Agent Plugin covering design systems, WCAG 2.2 accessibility, UX heuristic audits, responsive layouts, micro-interactions, and component architecture.",
+  "author": {
+    "name": "Kaivian",
+    "url": "https://github.com/Kaivian"
+  },
+  "homepage": "https://kaivian.github.io/ui-ux-agent-skills/",
+  "repository": "https://github.com/Kaivian/ui-ux-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "ui-ux",
+    "ui-design",
+    "ux-design",
+    "design-system",
+    "accessibility",
+    "wcag",
+    "responsive-design",
+    "micro-interactions",
+    "tailwind-css",
+    "agent-skills"
+  ]
+}

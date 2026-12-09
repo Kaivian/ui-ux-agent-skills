@@ -1,0 +1,34 @@
+# Contributing to UI/UX Agent Skills
+
+Thank you for helping make AI coding agents better at UI/UX engineering!
+
+## Repository Design Principles
+
+1. **Zero External Dependencies**: Tooling runs on pure Node.js (`>=20`) so plugin caching across Claude Code, Cursor, Codex, and Antigravity stays fast and dependency-free.
+2. **Single Source of Truth**: Skill content lives once in `skills/<skill-name>/SKILL.md` with optional `references/`. Never duplicate skill bodies across agent directories.
+3. **Progressive Disclosure**: Keep `SKILL.md` concise and actionable; move deep reference checklists and token tables into `references/*.md`.
+4. **Cross-Agent Compatibility**: Instructions must stay vendor-neutral (avoid hardcoding proprietary tool calls unless scoped gracefully).
+
+## Adding or Updating a Skill
+
+1. Create `skills/<kebab-case-name>/SKILL.md`.
+2. Ensure YAML frontmatter includes:
+   - `name`: lowercase alphanumeric + single hyphens (`^[a-z0-9]+(-[a-z0-9]+)*$`), max 64 chars, matching the directory name.
+   - `description`: clear summary including *when* an agent should activate the skill, max 1024 chars.
+   - `license: MIT`
+   - `metadata`: `author`, `version`, `category`, `tags`.
+3. Add detailed checklists/tables under `skills/<kebab-case-name>/references/`.
+4. Regenerate the index and run all checks:
+
+```bash
+npm run build:index
+npm run validate
+npm test
+```
+
+## Pull Request Checklist
+
+- [ ] `npm run validate` exits `0`
+- [ ] `npm test` passes completely
+- [ ] `skills-index.json` is up to date (`node scripts/generate-index.mjs --check`)
+- [ ] No extraneous top-level keys added to `plugin.json` or `.cursor-plugin/marketplace.json`

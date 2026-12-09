@@ -1,0 +1,265 @@
+{
+  "$schema": "https://agentskills.io/schemas/skills-index-v1.json",
+  "name": "ui-ux-agent-skills",
+  "displayName": "UI/UX Agent Skills",
+  "version": "1.0.0",
+  "description": "Universal UI/UX Design Skills & Agent Plugin for Claude Code, Cursor, OpenAI Codex, Antigravity & Gemini CLI — Design Systems, Accessibility (WCAG), UX Audit, Responsive Layout & Motion.",
+  "homepage": "https://kaivian.github.io/ui-ux-agent-skills/",
+  "repository": "https://github.com/Kaivian/ui-ux-agent-skills.git",
+  "license": "MIT",
+  "author": {
+    "name": "Kaivian",
+    "url": "https://github.com/Kaivian"
+  },
+  "keywords": [
+    "ui-ux",
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "claude-code-plugin",
+    "cursor",
+    "cursor-rules",
+    "codex",
+    "openai-codex",
+    "antigravity",
+    "gemini-cli",
+    "design-system",
+    "frontend",
+    "accessibility",
+    "wcag",
+    "ux-design",
+    "ui-design",
+    "tailwind-css",
+    "developer-tools",
+    "skills-sh"
+  ],
+  "supportedAgents": [
+    "claude-code",
+    "cursor",
+    "openai-codex",
+    "antigravity",
+    "gemini-cli",
+    "github-copilot",
+    "windsurf",
+    "skills-sh"
+  ],
+  "manifests": {
+    "antigravity": "plugin.json",
+    "claudeMarketplace": ".claude-plugin/marketplace.json",
+    "claudePlugin": ".claude-plugin/plugin.json",
+    "cursorMarketplace": ".cursor-plugin/marketplace.json",
+    "cursorPlugin": ".cursor-plugin/plugin.json",
+    "codexMarketplace": ".agents/plugins/marketplace.json",
+    "codexPlugin": ".codex-plugin/plugin.json",
+    "geminiExtension": "gemini-extension.json"
+  },
+  "skills": [
+    {
+      "id": "a11y-wcag-audit",
+      "name": "a11y-wcag-audit",
+      "description": "Audit and remediate web interfaces for WCAG 2.2 Level AA/AAA accessibility compliance, semantic HTML landmarks, ARIA authoring patterns, keyboard navigation, focus management, color contrast, touch target sizing, and screen-reader ergonomics. Use when reviewing UI components, building interactive widgets, fixing accessibility issues, or verifying inclusive UX.",
+      "license": "MIT",
+      "category": "accessibility",
+      "tags": [
+        "accessibility",
+        "wcag-2-2",
+        "a11y",
+        "aria",
+        "keyboard-navigation"
+      ],
+      "version": "1.0.0",
+      "author": "Kaivian",
+      "path": "skills/a11y-wcag-audit/SKILL.md",
+      "trigger": "/a11y-wcag-audit",
+      "references": [
+        "skills/a11y-wcag-audit/references/wcag-2-2-checklist.md"
+      ]
+    },
+    {
+      "id": "micro-interactions-motion",
+      "name": "micro-interactions-motion",
+      "description": "Craft purposeful, accessible UI micro-interactions and animations using GPU-composited properties, duration/easing tokens, optimistic UI updates, shimmer skeletons, View Transitions API, and strict prefers-reduced-motion compliance. Use when polishing interaction feel, adding state transitions, reducing perceived latency, or fixing janky animations.",
+      "license": "MIT",
+      "category": "motion",
+      "tags": [
+        "micro-interactions",
+        "css-animations",
+        "view-transitions",
+        "performance",
+        "reduced-motion"
+      ],
+      "version": "1.0.0",
+      "author": "Kaivian",
+      "path": "skills/micro-interactions-motion/SKILL.md",
+      "trigger": "/micro-interactions-motion",
+      "references": [
+        "skills/micro-interactions-motion/references/motion-curves.md"
+      ]
+    },
+    {
+      "id": "responsive-layout-craft",
+      "name": "responsive-layout-craft",
+      "description": "Engineer responsive, fluid web layouts using mobile-first CSS Grid/Subgrid, Container Queries (@container), clamp() fluid spacing and typography, safe-area insets, CSS logical properties for RTL support, and zero Cumulative Layout Shift (CLS) guards. Use when designing page shells, dashboards, bento grids, responsive navigation, or fixing mobile overflow issues.",
+      "license": "MIT",
+      "category": "layout",
+      "tags": [
+        "responsive-design",
+        "css-grid",
+        "container-queries",
+        "rtl-support",
+        "mobile-first"
+      ],
+      "version": "1.0.0",
+      "author": "Kaivian",
+      "path": "skills/responsive-layout-craft/SKILL.md",
+      "trigger": "/responsive-layout-craft",
+      "references": [
+        "skills/responsive-layout-craft/references/layout-patterns.md"
+      ]
+    },
+    {
+      "id": "ui-component-architecture",
+      "name": "ui-component-architecture",
+      "description": "Architect reusable, accessible UI components with compound composition, a complete 9-state matrix (default, hover, focus, active, disabled, loading, empty, error, success), high-craft form UX, and intentional visual polish free of generic AI template cliches. Use when building React/Vue/Svelte/Web components or refactoring brittle monolithic UIs.",
+      "license": "MIT",
+      "category": "components",
+      "tags": [
+        "components",
+        "form-ux",
+        "edge-states",
+        "frontend-craft",
+        "design-engineering"
+      ],
+      "version": "1.0.0",
+      "author": "Kaivian",
+      "path": "skills/ui-component-architecture/SKILL.md",
+      "trigger": "/ui-component-architecture",
+      "references": [
+        "skills/ui-component-architecture/references/component-states.md"
+      ]
+    },
+    {
+      "id": "ui-design-system",
+      "name": "ui-design-system",
+      "description": "Design and implement cohesive design systems with semantic OKLCH/HSL color tokens, light/dark surface hierarchies, fluid typography scales, spacing rhythm, elevation, and Tailwind CSS v4 @theme or CSS custom properties. Use when building a UI from scratch, establishing design tokens, theming dark/light mode, or unifying inconsistent styles.",
+      "license": "MIT",
+      "category": "design-system",
+      "tags": [
+        "design-tokens",
+        "color-palette",
+        "typography",
+        "tailwind-v4",
+        "dark-mode"
+      ],
+      "version": "1.0.0",
+      "author": "Kaivian",
+      "path": "skills/ui-design-system/SKILL.md",
+      "trigger": "/ui-design-system",
+      "references": [
+        "skills/ui-design-system/references/tokens-and-scales.md"
+      ]
+    },
+    {
+      "id": "ux-audit-heuristics",
+      "name": "ux-audit-heuristics",
+      "description": "Conduct structured UX heuristic evaluations using Nielsen's 10 usability heuristics, cognitive load principles (Hick, Fitts, Jakob, Miller), user flow friction analysis, and P0-P3 severity scoring. Use when reviewing existing interfaces, diagnosing drop-off or user confusion, or validating wireframes and prototypes before shipping.",
+      "license": "MIT",
+      "category": "ux-audit",
+      "tags": [
+        "ux-audit",
+        "heuristics",
+        "usability",
+        "cognitive-load",
+        "conversion"
+      ],
+      "version": "1.0.0",
+      "author": "Kaivian",
+      "path": "skills/ux-audit-heuristics/SKILL.md",
+      "trigger": "/ux-audit-heuristics",
+      "references": [
+        "skills/ux-audit-heuristics/references/nielsen-and-cognitive-checklist.md"
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "id": "a11y-specialist",
+      "name": "a11y-specialist",
+      "description": "Accessibility and WCAG 2.2 AA/AAA remediation specialist auditing semantics, ARIA widgets, contrast, keyboard navigation, and target sizing.",
+      "path": "agents/a11y-specialist.md"
+    },
+    {
+      "id": "ui-architect",
+      "name": "ui-architect",
+      "description": "Specialist UI systems architect who designs semantic token layers, responsive layout shells, and composable 9-state components.",
+      "path": "agents/ui-architect.md"
+    },
+    {
+      "id": "ux-auditor",
+      "name": "ux-auditor",
+      "description": "Principal UX evaluator applying Nielsen's 10 usability heuristics, cognitive laws, and flow-friction analysis with P0-P3 prioritization.",
+      "path": "agents/ux-auditor.md"
+    }
+  ],
+  "commands": [
+    {
+      "id": "a11y-check",
+      "command": "/a11y-check",
+      "description": "Perform a focused WCAG 2.2 AA accessibility and keyboard-navigation audit with concrete semantic HTML and ARIA fixes.",
+      "path": "commands/a11y-check.md"
+    },
+    {
+      "id": "design-system",
+      "command": "/design-system",
+      "description": "Scaffold or refactor a semantic design system (OKLCH/HSL colors, light/dark tokens, typography scale, 4/8px spacing, Tailwind v4 @theme).",
+      "path": "commands/design-system.md"
+    },
+    {
+      "id": "ui-audit",
+      "command": "/ui-audit",
+      "description": "Run a comprehensive UI/UX, design-token, responsive, and WCAG 2.2 accessibility audit on the target screen or component.",
+      "path": "commands/ui-audit.md"
+    },
+    {
+      "id": "ux-review",
+      "command": "/ux-review",
+      "description": "Review a user flow or interface with Nielsen's 10 usability heuristics and cognitive UX laws, outputting prioritized P0-P3 fixes.",
+      "path": "commands/ux-review.md"
+    }
+  ],
+  "rules": {
+    "universal": "AGENTS.md",
+    "antigravity": "rules/AGENTS.md",
+    "gemini": "GEMINI.md",
+    "cursor": [
+      {
+        "id": "accessibility-wcag",
+        "description": "Enforce WCAG 2.2 AA accessibility, semantic HTML, keyboard navigation, and focus management on interactive frontend markup.",
+        "globs": [
+          "**/*.tsx",
+          "**/*.jsx",
+          "**/*.vue",
+          "**/*.svelte",
+          "**/*.html"
+        ],
+        "alwaysApply": false,
+        "path": ".cursor/rules/accessibility-wcag.mdc"
+      },
+      {
+        "id": "ui-ux-craft",
+        "description": "Enforce semantic UI design tokens, responsive layout craft, 9-state component coverage, and reduced-motion-safe interactions across frontend files.",
+        "globs": [
+          "**/*.css",
+          "**/*.scss",
+          "**/*.tsx",
+          "**/*.jsx",
+          "**/*.vue",
+          "**/*.svelte",
+          "**/*.html"
+        ],
+        "alwaysApply": false,
+        "path": ".cursor/rules/ui-ux-craft.mdc"
+      }
+    ]
+  }
+}

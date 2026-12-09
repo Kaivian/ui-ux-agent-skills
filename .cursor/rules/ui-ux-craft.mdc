@@ -1,0 +1,22 @@
+---
+description: Enforce semantic UI design tokens, responsive layout craft, 9-state component coverage, and reduced-motion-safe interactions across frontend files.
+globs:
+  - "**/*.css"
+  - "**/*.scss"
+  - "**/*.tsx"
+  - "**/*.jsx"
+  - "**/*.vue"
+  - "**/*.svelte"
+  - "**/*.html"
+alwaysApply: false
+---
+
+# UI/UX Craft Rule
+
+When authoring or updating UI components and stylesheets:
+
+- Use semantic color, surface, text, border, and radius tokens instead of raw hex literals or magic pixel offsets.
+- Ensure every interactive component accounts for default, hover (`@media (hover: hover)`), `:focus-visible`, active, disabled, loading, empty, error, and success states.
+- Use mobile-first CSS Grid/Subgrid, Container Queries (`@container`), `100dvh`, and CSS logical properties (`margin-inline`, `padding-block`).
+- Restrict interactive transitions to compositor-only properties (`transform`, `opacity`) and include `@media (prefers-reduced-motion: reduce)` fallbacks.
+- Avoid generic decorative bloat (unmotivated neon gradients, crowded multi-badge cards, unlabeled icon grids); prioritize clarity, spacing rhythm, and contrast.

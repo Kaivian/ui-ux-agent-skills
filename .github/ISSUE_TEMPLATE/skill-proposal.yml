@@ -1,0 +1,26 @@
+name: Skill Proposal
+description: Propose a new UI/UX agent skill, checklist reference, or cross-agent manifest enhancement.
+title: "[Skill]: "
+labels: ["enhancement", "skill"]
+body:
+  - type: input
+    id: skill-name
+    attributes:
+      label: Proposed Skill Slug (kebab-case)
+      placeholder: e.g., mobile-touch-ergonomics
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem & When Agents Should Activate This Skill
+      description: Explain what UI/UX gap this solves and clear trigger conditions.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Compatibility & Standards
+      options:
+        - label: Follows agentskills.io SKILL.md YAML frontmatter spec
+        - label: Vendor-neutral across Claude Code, Cursor, Codex, Antigravity, and Gemini CLI

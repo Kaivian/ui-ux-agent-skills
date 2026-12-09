@@ -1,0 +1,18 @@
+---
+description: Enforce WCAG 2.2 AA accessibility, semantic HTML, keyboard navigation, and focus management on interactive frontend markup.
+globs:
+  - "**/*.tsx"
+  - "**/*.jsx"
+  - "**/*.vue"
+  - "**/*.svelte"
+  - "**/*.html"
+alwaysApply: false
+---
+
+# Accessibility & WCAG 2.2 Rule
+
+- Use native `<button type="button">`, `<a href>`, `<label for>`, `<main>`, and `<nav>` elements instead of clickable `<div>`/`<span>` wrappers.
+- Never remove `:focus-visible` outlines without providing a `>= 2px` high-contrast focus indicator (`outline-offset: 2px`).
+- Bind form hints and validation messages with `aria-describedby` and `aria-invalid="true"`; announce async status updates via `aria-live` (`role="status"` / `role="alert"`).
+- Verify `>= 4.5:1` contrast for body text, `>= 3:1` for UI icons/borders, and `>= 24x24px` (`44x44px` ideal on touch) interactive target sizes.
+- Support `Esc` dismissal and focus restoration on all dialogs, drawers, and dropdown menus.

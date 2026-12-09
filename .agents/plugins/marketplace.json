@@ -1,0 +1,21 @@
+{
+  "name": "ui-ux-agent-skills",
+  "interface": {
+    "displayName": "UI/UX Agent Skills"
+  },
+  "plugins": [
+    {
+      "name": "ui-ux-agent-skills",
+      "version": "1.0.0",
+      "description": "Universal UI/UX engineering skills, design tokens, WCAG 2.2 audits, UX heuristics, responsive layouts, and motion architecture.",
+      "source": {
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "NONE"
+      },
+      "category": "Design"
+    }
+  ]
+}

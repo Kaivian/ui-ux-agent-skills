@@ -1,0 +1,78 @@
+{
+  "name": "ui-ux-agent-skills",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Universal UI/UX Design Skills & Agent Plugin for Claude Code, Cursor, OpenAI Codex, Antigravity & Gemini CLI — Design Systems, Accessibility (WCAG), UX Audit, Responsive Layout & Motion.",
+  "bin": {
+    "ui-ux-agent-skills": "./bin/cli.mjs"
+  },
+  "files": [
+    "assets/",
+    "agents/",
+    "bin/",
+    "commands/",
+    "rules/",
+    "scripts/",
+    "skills/",
+    ".agents/",
+    ".claude-plugin/",
+    ".codex-plugin/",
+    ".cursor/",
+    ".cursor-plugin/",
+    "AGENTS.md",
+    "GEMINI.md",
+    "gemini-extension.json",
+    "install.ps1",
+    "install.sh",
+    "plugin.json",
+    "skills-index.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build:index": "node scripts/generate-index.mjs",
+    "check:index": "node scripts/generate-index.mjs --check",
+    "validate": "node scripts/validate.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "package": "node scripts/package-release.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "ui-ux",
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "claude-code-plugin",
+    "cursor",
+    "cursor-rules",
+    "codex",
+    "openai-codex",
+    "antigravity",
+    "gemini-cli",
+    "design-system",
+    "frontend",
+    "accessibility",
+    "wcag",
+    "ux-design",
+    "ui-design",
+    "tailwind-css",
+    "developer-tools",
+    "skills-sh"
+  ],
+  "author": {
+    "name": "Kaivian",
+    "url": "https://github.com/Kaivian"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kaivian/ui-ux-agent-skills.git"
+  },
+  "homepage": "https://kaivian.github.io/ui-ux-agent-skills/",
+  "bugs": {
+    "url": "https://github.com/Kaivian/ui-ux-agent-skills/issues"
+  }
+}

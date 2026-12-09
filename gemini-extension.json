@@ -1,0 +1,7 @@
+{
+  "$schema": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/packages/cli/schemas/gemini-extension.json",
+  "name": "ui-ux-agent-skills",
+  "version": "1.0.0",
+  "description": "Universal UI/UX engineering skills, design systems, WCAG 2.2 accessibility, UX heuristics, responsive layouts, and motion architecture for Gemini CLI.",
+  "contextFileName": "GEMINI.md"
+}

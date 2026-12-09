@@ -1,0 +1,14 @@
+{
+  "name": "ui-ux-agent-skills",
+  "owner": {
+    "name": "Kaivian",
+    "url": "https://github.com/Kaivian"
+  },
+  "plugins": [
+    {
+      "name": "ui-ux-agent-skills",
+      "source": "./",
+      "description": "Universal UI/UX engineering skills, WCAG 2.2 accessibility rules, UX audit workflows, and specialist subagents for Cursor."
+    }
+  ]
+}

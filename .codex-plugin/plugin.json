@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ui-ux-agent-skills",
+  "version": "1.0.0",
+  "description": "Universal UI/UX engineering skills covering design systems, WCAG 2.2 accessibility, UX heuristics, responsive layouts, micro-interactions, and component architecture.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "UI/UX Agent Skills",
+    "shortDescription": "UI/UX design systems, WCAG 2.2 accessibility & UX audits",
+    "developerName": "Kaivian",
+    "category": "Design"
+  }
+}

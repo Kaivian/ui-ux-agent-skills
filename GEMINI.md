@@ -11,3 +11,7 @@ Use actual SVG assets for authored icons. Never use emoji in interface copy, fee
 5. **Motion (`micro-interactions-motion`)** — Map page and component state changes before adding motion. Prefer CSS opacity or transform transitions and preserve focus and the final state under reduced motion.
 6. **Components (`ui-component-architecture`)**: Design composable compound components covering all 9 lifecycle states and accessible form validation.
 7. **Tables and dashboards (`data-table-design`)** — Preserve row identity, selection scope and the relationship between a summary metric and its underlying records.
+8. **Forms and flows (`forms-and-flows`)** — Validate on blur/submit, retain answers across Back/Refresh, and support paste + `autocomplete` (WCAG 3.3.7/3.3.8).
+9. **Navigation and search (`navigation-ia-search`)** — Use real `<a href>` links with `aria-current`, sync filters to the URL, and abort stale search requests cleanly.
+10. **UX writing and i18n (`ux-writing-i18n`)** — Write Verb + Object copy, tolerate `+40%` text expansion and Vietnamese/CJK/Thai line-height, and isolate mixed-direction tokens with `<bdi>`.
+11. **AI and streaming UX (`ai-interface-patterns`)** — Yield auto-scroll immediately when users scroll up, retain partial output on Stop, gate sensitive tools behind approvals, and throttle `aria-live` milestones.

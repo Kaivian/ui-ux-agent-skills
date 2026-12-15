@@ -1,0 +1,17 @@
+{
+  "ui-ux-guard": {
+    "enabled": false,
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/hooks/ui-ux-guard.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

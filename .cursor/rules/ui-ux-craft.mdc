@@ -8,6 +8,9 @@ globs:
   - "**/*.vue"
   - "**/*.svelte"
   - "**/*.html"
+  - "**/*.astro"
+  - "**/*.mdx"
+  - "**/*.less"
 alwaysApply: false
 ---
 
@@ -20,4 +23,6 @@ Load only the skill section relevant to the change. Reuse current evidence and s
 - Ensure every interactive component accounts for default, hover (`@media (hover: hover)`), `:focus-visible`, active, disabled, loading, empty, error, and success states.
 - Use mobile-first CSS Grid/Subgrid, Container Queries (`@container`), `100dvh`, and CSS logical properties (`margin-inline`, `padding-block`).
 - Prefer CSS opacity or transform for transitions. Check interruption, reduced motion and input responsiveness on route and component changes.
+- For data tables and dashboards (`data-table-design`), keep row identities, `tabular-nums`, scoped selection, and metric drill-downs intact.
+- For forms, navigation, i18n, and AI streaming (`forms-and-flows`, `navigation-ia-search`, `ux-writing-i18n`, `ai-interface-patterns`), preserve drafts on error, keep URL filter state in sync, protect stacked diacritics from tight line-height clipping, yield AI auto-scroll on upward scroll, and throttle `aria-live` announcements.
 - Avoid generic decorative bloat (unmotivated neon gradients, crowded multi-badge cards, unlabeled icon grids); prioritize clarity, spacing rhythm, and contrast.

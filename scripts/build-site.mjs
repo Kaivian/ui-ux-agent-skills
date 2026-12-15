@@ -4,7 +4,9 @@ import { pathToFileURL } from 'node:url';
 import { getRepoRoot, readJson } from './lib/frontmatter.mjs';
 import { buildIndexData } from './generate-index.mjs';
 
-import { escapeHtml, renderPage } from './site/catalog.mjs';
+import { escapeHtml, renderPage, renderSkillPage } from './site/catalog.mjs';
+import { parseFrontmatter } from './lib/frontmatter.mjs';
+import { renderMarkdownToHtml } from './lib/markdown.mjs';
 import { studySvg } from './site/studies.mjs';
 
 export function buildSite(rootDir = getRepoRoot(import.meta.url)) {
@@ -17,7 +19,7 @@ export function buildSite(rootDir = getRepoRoot(import.meta.url)) {
   );
   const siteUrl = indexData.homepage || 'https://kaivian.github.io/ui-ux-agent-skills/';
   const repoUrl = (indexData.repository || 'https://github.com/Kaivian/ui-ux-agent-skills').replace(/\.git$/, '');
-  for (const asset of ['anatomy.svg', 'style.css', 'catalog.js']) {
+  for (const asset of ['style.css', 'catalog.js']) {
     fs.copyFileSync(path.join(rootDir, 'scripts', 'site', asset), path.join(outDir, asset));
   }
   const studiesDir = path.join(outDir, 'studies');
@@ -47,6 +49,16 @@ export function buildSite(rootDir = getRepoRoot(import.meta.url)) {
   const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`;
   fs.writeFileSync(path.join(outDir, 'robots.txt'), robotsTxt, 'utf8');
 
+  const skillUrls = indexData.skills
+    .map(
+      (s) => `  <url>
+    <loc>${escapeHtml(siteUrl)}skills/${escapeHtml(s.id)}.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>`,
+    )
+    .join('\n');
+
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -59,6 +71,7 @@ export function buildSite(rootDir = getRepoRoot(import.meta.url)) {
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+${skillUrls}
 </urlset>
 `;
   fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemapXml, 'utf8');
@@ -162,6 +175,78 @@ export function buildSite(rootDir = getRepoRoot(import.meta.url)) {
 `;
 
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
+
+  const skillsOutDir = path.join(outDir, 'skills');
+  fs.mkdirSync(skillsOutDir, { recursive: true });
+  for (const skill of indexData.skills) {
+    const rawSkill = fs.readFileSync(path.join(rootDir, skill.path), 'utf8');
+    const { body } = parseFrontmatter(rawSkill);
+    const refMap = new Map(
+      skill.references.map((refPath) => {
+        const base = path.basename(refPath, '.md');
+        return [base, `ref-${base}`];
+      }),
+    );
+    const rewriteSkillHref = (href) => {
+      if (href.startsWith('./references/')) {
+        const fileName = href.slice('./references/'.length).split('#')[0].replace(/\.md$/, '');
+        return `#${refMap.get(fileName) || fileName}`;
+      }
+      if (href.startsWith('./scripts/')) {
+        return `${repoUrl}/blob/main/skills/${skill.id}/${href.slice(2)}`;
+      }
+      return href;
+    };
+    const skillHtml = renderMarkdownToHtml(body, { rewriteHref: rewriteSkillHref });
+    const referenceSections = skill.references.map((refPath) => {
+      const refRaw = fs.readFileSync(path.join(rootDir, refPath), 'utf8');
+      const base = path.basename(refPath, '.md');
+      const title = base.replaceAll('-', ' ');
+      const rewriteRefHref = (href) => {
+        if (href.startsWith('../scripts/')) {
+          return `${repoUrl}/blob/main/skills/${skill.id}/${href.slice(3)}`;
+        }
+        if (href.startsWith('./')) {
+          const targetBase = href.slice(2).split('#')[0].replace(/\.md$/, '');
+          if (refMap.has(targetBase)) return `#${refMap.get(targetBase)}`;
+        }
+        return href;
+      };
+      return {
+        path: refPath,
+        anchorId: `ref-${base}`,
+        title,
+        html: renderMarkdownToHtml(refRaw, { rewriteHref: rewriteRefHref, headingOffset: 2 }),
+      };
+    });
+
+    const detailHtml = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>${escapeHtml(skill.displayName)} — ${escapeHtml(indexData.displayName)}</title>
+  <meta name="description" content="${escapeHtml(skill.description)}" />
+  <link rel="icon" type="image/svg+xml" href="../logo.svg" />
+  <script>
+    try {
+      const preference = localStorage.getItem('ui-theme');
+      if (preference === 'light' || preference === 'dark') {
+        document.documentElement.dataset.theme = preference;
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css" />
+  <script src="../catalog.js" defer></script>
+</head>
+<body>
+  ${renderSkillPage(indexData, skill, skillHtml, referenceSections, repoUrl)}
+</body>
+</html>
+`;
+    fs.writeFileSync(path.join(skillsOutDir, `${skill.id}.html`), detailHtml, 'utf8');
+  }
+
   return { outDir, indexData };
 }
 

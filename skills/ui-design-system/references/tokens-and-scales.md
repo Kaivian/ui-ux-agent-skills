@@ -43,17 +43,62 @@ These example pairs use sRGB values for easy sampling. OKLCH or HSL palettes can
   --fg-success: light-dark(#175435, #acf0c8);
   --bg-warning-soft: light-dark(#fff0c9, #46351b);
   --fg-warning: light-dark(#684500, #ffe3a2);
+  --bg-info-soft: light-dark(#e0f0ff, #17344f);
+  --fg-info: light-dark(#0f4c81, #b8dcff);
+  --bg-scrim: light-dark(#10151d80, #05080db3);
   --ring-focus: light-dark(#064fc4, #a2cbff);
+  --shadow-surface: light-dark(0 1px 3px #10151d14, 0 0 0 1px #ffffff14);
+  --shadow-elevated: light-dark(0 12px 32px #10151d24, 0 16px 40px #05080d80);
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-overlay: 40;
+  --z-popover: 50;
+  --z-toast: 60;
   --radius-md: 0.5rem;
   --radius-lg: 1.25rem;
 }
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
 
+@media (prefers-contrast: more) {
+  :root {
+    --border-subtle: light-dark(#65758a, #9fb1c9);
+    --border-control: light-dark(#243247, #d7e3f4);
+    --fg-secondary: light-dark(#17202e, #f4f7fb);
+  }
+}
+
 body { background: var(--bg-canvas); color: var(--fg-primary); }
 ```
 
-For targets that lack `light-dark()`, put explicit role values in light and dark selector blocks and use `prefers-color-scheme` for the system setting. Keep the same role names in both implementations. For a brand override, set accent values together with their hover, pressed and foreground roles on the themed root. Declare derived aliases within that scope when they reference locally overridden primitives.
+## Legacy Browser Fallback & State Derivation (`color-mix()`)
+
+For targets that lack CSS `light-dark()`, keep identical semantic token names across `:root`, `@media (prefers-color-scheme: dark)`, `[data-theme="light"]`, and `[data-theme="dark"]`. Derive subtle hover tints cleanly with `color-mix()` instead of hardcoding extra shades:
+
+```css
+:root {
+  --surface-hover: color-mix(in oklch, var(--bg-surface) 92%, var(--fg-primary));
+}
+
+@supports not (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: #f3f5f8;
+    --fg-primary: #17202e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg-canvas: #10151d;
+      --fg-primary: #f4f7fb;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg-canvas: #10151d;
+    --fg-primary: #f4f7fb;
+  }
+}
+```
+
+For a brand override, set accent values together with their hover, pressed and foreground roles on the themed root. Declare derived aliases within that scope when they reference locally overridden primitives.
 
 ## Optional mapping for an existing Tailwind CSS v4 project
 

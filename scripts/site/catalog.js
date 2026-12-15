@@ -29,6 +29,11 @@ if (mobileNav) {
   mobileNav.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => { mobileNav.open = false; });
   });
+  mobileNav.addEventListener('focusout', (event) => {
+    if (mobileNav.open && event.relatedTarget && !mobileNav.contains(event.relatedTarget)) {
+      mobileNav.open = false;
+    }
+  });
   document.addEventListener('pointerdown', (event) => {
     if (mobileNav.open && !mobileNav.contains(event.target)) mobileNav.open = false;
   });
@@ -77,8 +82,24 @@ for (const card of document.querySelectorAll('.skill-card')) {
 const count = document.querySelector('#count');
 const visibleCount = document.querySelector('.section-count');
 const empty = document.querySelector('#empty');
+let countAnnounceTimer;
 
-function filterSkills() {
+function syncFilterUrl() {
+  try {
+    const url = new URL(window.location.href);
+    const term = query.value.trim();
+    const cat = category.value;
+    if (term) url.searchParams.set('q', term);
+    else url.searchParams.delete('q');
+    if (cat) url.searchParams.set('category', cat);
+    else url.searchParams.delete('category');
+    window.history.replaceState(null, '', url);
+  } catch {
+    // Static file previews without history permission ignore query syncing.
+  }
+}
+
+function filterSkills({ immediate = true, syncUrl = true } = {}) {
   const term = query.value.trim().toLowerCase();
   let shown = 0;
   for (const card of cards) {
@@ -89,13 +110,36 @@ function filterSkills() {
   }
   empty.hidden = shown > 0;
   visibleCount.textContent = String(shown).padStart(2, '0');
-  count.textContent = `${shown} ${shown === 1 ? 'skill' : 'skills'}`;
+  const announcement = `${shown} ${shown === 1 ? 'skill' : 'skills'}`;
+  window.clearTimeout(countAnnounceTimer);
+  if (immediate) {
+    count.textContent = announcement;
+  } else {
+    countAnnounceTimer = window.setTimeout(() => {
+      count.textContent = announcement;
+    }, 280);
+  }
+  if (syncUrl) syncFilterUrl();
 }
 
 if (filterPanel && query && category) {
   filterPanel.hidden = false;
-  query.addEventListener('input', filterSkills);
-  category.addEventListener('change', filterSkills);
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get('q');
+    const initialCategory = params.get('category');
+    if (initialQuery) query.value = initialQuery;
+    if (initialCategory && [...category.options].some(opt => opt.value === initialCategory)) {
+      category.value = initialCategory;
+    }
+    if (initialQuery || category.value) {
+      filterSkills({ immediate: true, syncUrl: false });
+    }
+  } catch {
+    // Ignore malformed query strings.
+  }
+  query.addEventListener('input', () => filterSkills({ immediate: false, syncUrl: true }));
+  category.addEventListener('change', () => filterSkills({ immediate: true, syncUrl: true }));
   document.querySelector('#reset').addEventListener('click', () => {
     query.value = '';
     category.value = '';
@@ -233,6 +277,8 @@ function enhanceSelect(native, config) {
   wrapper.append(trigger, popover);
   native.insertAdjacentElement('afterend', wrapper);
   native.hidden = true;
+  const externalLabel = document.querySelector(`label[for="${native.id}"]`);
+  if (externalLabel) externalLabel.htmlFor = trigger.id;
 
   const options = [...native.options].map((nativeOption, index) => {
     const option = document.createElement('li');
@@ -353,7 +399,7 @@ function enhanceSelect(native, config) {
     } else if (event.key === 'Home' || event.key === 'End') {
       event.preventDefault();
       setActive(event.key === 'Home' ? 0 : options.length - 1);
-    } else if (event.key === 'Enter' || event.key === ' ') {
+    } else if (event.key === 'Enter' || (event.key === ' ' && !typeahead)) {
       event.preventDefault();
       commit(activeIndex);
     } else if (event.key === 'Escape') {
@@ -404,5 +450,68 @@ if (method) {
     variant: 'console',
     labelledby: 'installer-label',
     leading: 'terminal',
+  });
+}
+
+// Interactive UI/UX Craft Lab controls
+const labStage = document.querySelector('#lab-stage');
+const dirLtr = document.querySelector('#lab-dir-ltr');
+const dirRtl = document.querySelector('#lab-dir-rtl');
+const motionToggle = document.querySelector('#lab-motion-toggle');
+if (labStage && dirLtr && dirRtl && motionToggle) {
+  const setDir = (dir) => {
+    labStage.dir = dir;
+    dirLtr.setAttribute('aria-pressed', String(dir === 'ltr'));
+    dirRtl.setAttribute('aria-pressed', String(dir === 'rtl'));
+  };
+  dirLtr.addEventListener('click', () => setDir('ltr'));
+  dirRtl.addEventListener('click', () => setDir('rtl'));
+  motionToggle.addEventListener('click', () => {
+    const active = motionToggle.getAttribute('aria-pressed') === 'true';
+    const next = !active;
+    motionToggle.setAttribute('aria-pressed', String(next));
+    labStage.dataset.reduceMotion = String(next);
+  });
+}
+
+const labAction = document.querySelector('#lab-action');
+const labActionLabel = document.querySelector('#lab-action-label');
+const labActionStatus = document.querySelector('#lab-action-status');
+if (labAction && labActionLabel && labActionStatus) {
+  let labTimer;
+  labAction.addEventListener('click', () => {
+    if (labAction.dataset.state === 'loading') return;
+    window.clearTimeout(labTimer);
+    labAction.dataset.state = 'loading';
+    labAction.setAttribute('aria-busy', 'true');
+    labActionLabel.textContent = 'Saving';
+    labActionStatus.textContent = 'Saving draft invoice.';
+    labTimer = window.setTimeout(() => {
+      labAction.dataset.state = 'success';
+      labAction.removeAttribute('aria-busy');
+      labActionLabel.textContent = 'Saved';
+      labActionStatus.textContent = 'Draft invoice saved.';
+    }, 350);
+  });
+}
+
+const labSortBtn = document.querySelector('#lab-sort-balance');
+const labTable = document.querySelector('#lab-table');
+const labTableStatus = document.querySelector('#lab-table-status');
+if (labSortBtn && labTable && labTableStatus) {
+  labSortBtn.addEventListener('click', () => {
+    const th = labSortBtn.closest('th');
+    const tbody = labTable.querySelector('tbody');
+    const currentSort = th.getAttribute('aria-sort') || 'descending';
+    const nextSort = currentSort === 'descending' ? 'ascending' : 'descending';
+    th.setAttribute('aria-sort', nextSort);
+    const rows = [...tbody.querySelectorAll('tr')];
+    rows.sort((a, b) => {
+      const diff = Number(a.dataset.amount) - Number(b.dataset.amount);
+      return nextSort === 'ascending' ? diff : -diff;
+    });
+    tbody.append(...rows);
+    labTableStatus.textContent = `Sorted by Balance (USD), ${nextSort}.`;
+    labSortBtn.focus();
   });
 }

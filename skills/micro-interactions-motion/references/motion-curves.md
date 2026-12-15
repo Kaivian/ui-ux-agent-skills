@@ -113,3 +113,32 @@ For a native popover, keep trigger activation, Escape and dismissal with the nat
 ```
 
 Position the open surface in the layout before adding motion. The discrete display and overlay transitions keep the closing pixels available for the exit where supported. Reopening uses the native open state. For a modal with interactive descendants, use the dialog's focus and dismissal lifecycle and check focus restoration separately.
+
+## CSS `linear()` Springs & Auto-Height Disclosures
+
+Use CSS `linear()` for crisp spring curves without a JavaScript physics runtime, and `interpolate-size: allow-keywords` (with immediate fallback where unsupported) when a disclosure panel transitions cleanly to `height: auto`.
+
+```css
+:root {
+  --ease-spring: linear(
+    0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%,
+    0.938 16.7%, 1.017, 1.077, 1.107 24.3%, 1.11 26.8%,
+    1.092, 1.028 38.4%, 1.001, 0.989 49.4%, 0.996 63.3%, 1
+  );
+  interpolate-size: allow-keywords;
+}
+```
+
+## Skeleton Shimmer & Swipe Gestures
+
+- **Reduced-Motion Skeletons**: Under `prefers-reduced-motion: reduce`, freeze skeleton shimmer sweeps and render a quiet static tonal block (`var(--bg-subtle)`) paired with a text status or `aria-busy="true"` indicator.
+- **Swipe / Bottom-Sheet Thresholds**: Only track continuous `translateY` along the active pointer drag; commit dismissal when either drag distance exceeds `40%` of sheet height or release velocity exceeds a quick flick threshold, and immediately spring back on cancel. Always provide an adjacent visible Close button and `Esc` shortcut (WCAG 2.5.7).
+
+## Motion Anti-Patterns to Reject
+
+| Anti-Pattern | Failure Mode | Replacement |
+| :--- | :--- | :--- |
+| `transition: all 200ms` | Animates unintended layout/color props, causes jank and flash on theme toggle | Explicitly list `opacity, transform` (or discrete `display`/`overlay`) |
+| Animating `width`, `height`, `top`, `left` across lists | Triggers layout + paint on every frame (`CLS`, dropped frames) | Use `transform: translate(...) scale(...)` or `interpolate-size` for single disclosures |
+| Per-item stagger across 20+ rows (`i * 50ms`) | Delays interactive reading by > 1s; irritates repeat users | Reveal group together or cap total sequence `<= 250ms` |
+| Scroll-jacking / hijacking wheel inertia | Breaks assistive scroll, trackpads, and user reading control | Use CSS `scroll-timeline` / `view-timeline` on decorative media only, guarded by `prefers-reduced-motion` |

@@ -81,9 +81,29 @@ test('installed audit workflow records real Chromium interactions', async t => {
     const [title, first, second] = read(report).steps.map(entry => entry.target);
     assert.equal(title.fontSize, '32px');
     assert.equal(title.color, 'rgb(136, 136, 136)');
+    assert.equal(title.compositedBackground, 'rgb(255, 255, 255)');
+    assert.ok(title.contrastRatio >= 3 && title.contrastRatio < 4.5);
     assert.equal(first.bounds.height, 20);
     assert.equal(second.bounds.height, 20);
     assert.ok(second.bounds.x >= first.bounds.x + first.bounds.width + 16);
+  });
+
+  await t.test('detects WCAG 2.4.11 focus occlusion by sticky headers', async () => {
+    await visit();
+    await page.addStyleTag({
+      content: 'header.sticky-blocker { position: fixed; top: 0; left: 0; right: 0; height: 100vh; z-index: 999; background: rgba(0,0,0,0.5); }',
+    });
+    await page.evaluate(() => {
+      const h = document.createElement('header');
+      h.className = 'sticky-blocker';
+      document.body.prepend(h);
+    });
+    const report = await audit('Verify focus obscured detection', async step => {
+      await step('Focus save under overlay', () => page.locator('.save').focus(), page.locator('.save'));
+    }, { screenshots: 'on-failure', auditChecks: true });
+    const data = read(report);
+    assert.equal(data.steps[0].focus.focusObscured.occluded, true);
+    assert.ok(data.a11ySummary.headings.length >= 1);
   });
 
   await t.test('long localized label fits at 320px and failed assertions retain evidence', async () => {

@@ -74,7 +74,8 @@ case "$AGENT" in
       install_skills_into "$BASE_DIR/.github/skills"
       install_skills_into "$BASE_DIR/.windsurf/skills"
     else
-      install_skills_into "$BASE_DIR/.gemini/config/skills"
+      install_skills_into "$BASE_DIR/.gemini/config/plugins/ui-ux-agent-skills/skills"
+      install_skills_into "$BASE_DIR/.gemini/extensions/ui-ux-agent-skills/skills"
       install_skills_into "$BASE_DIR/.copilot/skills"
       install_skills_into "$BASE_DIR/.codeium/windsurf/skills"
     fi
@@ -82,7 +83,7 @@ case "$AGENT" in
     ;;
   antigravity)
     if [ "$SCOPE" = "user" ]; then
-      install_skills_into "$BASE_DIR/.gemini/config/skills"
+      install_skills_into "$BASE_DIR/.gemini/config/plugins/ui-ux-agent-skills/skills"
     else
       install_skills_into "$BASE_DIR/.agents/skills"
     fi
@@ -98,7 +99,11 @@ case "$AGENT" in
     copy_tree "$SRC_DIR/.cursor/rules" "$BASE_DIR/.cursor/rules"
     ;;
   gemini)
-    install_skills_into "$BASE_DIR/.gemini/skills"
+    if [ "$SCOPE" = "user" ]; then
+      install_skills_into "$BASE_DIR/.gemini/extensions/ui-ux-agent-skills/skills"
+    else
+      install_skills_into "$BASE_DIR/.gemini/skills"
+    fi
     ;;
   copilot)
     if [ "$SCOPE" = "user" ]; then

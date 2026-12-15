@@ -1,0 +1,9 @@
+:root {
+  color-scheme: light dark;
+  --bg-canvas: light-dark(#ffffff, #10151d);
+  --bg-surface: light-dark(#f8fafc, #1a212d);
+  --bg-field: light-dark(#ffffff, #161d28);
+  --fg-primary: light-dark(#17202e, #f4f7fb);
+  --fg-secondary: light-dark(#9aa3b0, #3f4a5c);
+  --border-control: light-dark(#d8dee8, #283242);
+}

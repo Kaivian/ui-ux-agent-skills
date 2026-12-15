@@ -31,6 +31,9 @@ const CURSOR_MARKETPLACE_ITEM_ALLOWED_KEYS = new Set([
 ]);
 
 const SKILL_NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const EMOJI_RE = /[\p{Emoji_Presentation}\uFE0F\u20E3]/u;
+const LF_CHECK_EXTS = new Set(['.json', '.mjs', '.js', '.md', '.mdc', '.yml', '.svg', '.sh', '.css']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'site-dist', '.tmp', 'dist', 'qa', 'assets']);
 
 function assert(errors, condition, message) {
   if (!condition) {
@@ -40,6 +43,74 @@ function assert(errors, condition, message) {
 
 function resolveRelativeAsset(rootDir, relPath) {
   return path.resolve(rootDir, relPath.replace(/^\.\//, ''));
+}
+
+function stripFencedCode(markdown) {
+  return markdown.replace(/^```[\s\S]*?^```/gm, '');
+}
+
+function slugifyHeading(heading) {
+  return heading
+    .toLowerCase()
+    .replace(/<[^>]+>/g, '')
+    .replace(/[`*_~]/g, '')
+    .replace(/[^\w\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-');
+}
+
+function extractHeadingSlugs(markdown) {
+  const slugs = new Set();
+  const counts = new Map();
+  for (const line of stripFencedCode(markdown).split('\n')) {
+    const match = line.match(/^#{1,6}\s+(.+?)\s*#*$/);
+    if (!match) continue;
+    const base = slugifyHeading(match[1]);
+    if (!base) continue;
+    const seen = counts.get(base) || 0;
+    counts.set(base, seen + 1);
+    slugs.add(seen === 0 ? base : `${base}-${seen}`);
+  }
+  return slugs;
+}
+
+function walkFiles(dir, predicate, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (SKIP_DIRS.has(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkFiles(full, predicate, out);
+    } else if (entry.isFile() && predicate(full, entry.name)) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+function checkMarkdownLinksAndAnchors(errors, rootDir, filePath) {
+  const relFile = path.relative(rootDir, filePath).replaceAll('\\', '/');
+  const raw = fs.readFileSync(filePath, 'utf8');
+  const content = stripFencedCode(raw);
+  const linkMatches = content.matchAll(/\[[^\]]+\]\(([^)\s]+)\)/g);
+  for (const match of linkMatches) {
+    const href = match[1];
+    if (/^(?:https?:|mailto:|#)/.test(href)) {
+      if (href.startsWith('#')) {
+        const anchor = href.slice(1);
+        const slugs = extractHeadingSlugs(raw);
+        assert(errors, slugs.has(anchor), `${relFile} broken heading anchor: ${href}`);
+      }
+      continue;
+    }
+    const [targetRel, anchor] = href.split('#');
+    const resolved = path.resolve(path.dirname(filePath), targetRel);
+    assert(errors, fs.existsSync(resolved), `${relFile} broken relative link: ${href}`);
+    if (anchor && fs.existsSync(resolved) && resolved.endsWith('.md')) {
+      const targetSlugs = extractHeadingSlugs(fs.readFileSync(resolved, 'utf8'));
+      assert(errors, targetSlugs.has(anchor), `${relFile} broken heading anchor: ${href}`);
+    }
+  }
 }
 
 export function validateRepository(rootDir = getRepoRoot(import.meta.url)) {
@@ -233,6 +304,11 @@ export function validateRepository(rootDir = getRepoRoot(import.meta.url)) {
       !parseFrontmatter(rawRules).hasFrontmatter,
       'rules/AGENTS.md must NOT contain YAML frontmatter',
     );
+    assert(
+      errors,
+      Buffer.byteLength(rawRules, 'utf8') <= 20000,
+      'rules/AGENTS.md must stay <= 20,000 bytes for Antigravity budget safety',
+    );
   }
   assert(
     errors,
@@ -279,7 +355,13 @@ export function validateRepository(rootDir = getRepoRoot(import.meta.url)) {
     if (!fs.existsSync(skillMdPath)) continue;
 
     const raw = fs.readFileSync(skillMdPath, 'utf8');
-    const { hasFrontmatter, data, body } = parseFrontmatter(raw);
+    const lineCount = raw.split(/\r?\n/).length;
+    assert(
+      errors,
+      lineCount <= 180,
+      `skills/${dirName}/SKILL.md exceeds progressive-disclosure budget (${lineCount} > 180 lines)`,
+    );
+    const { hasFrontmatter, data } = parseFrontmatter(raw);
     assert(
       errors,
       hasFrontmatter,
@@ -305,37 +387,47 @@ export function validateRepository(rootDir = getRepoRoot(import.meta.url)) {
       `skills/${dirName}/SKILL.md description must be 21..1024 chars`,
     );
 
-    // Check relative markdown links inside SKILL.md
     if (data.metadata !== undefined) {
       assert(errors, data.metadata !== null && typeof data.metadata === 'object' &&
         !Array.isArray(data.metadata) && Object.values(data.metadata).every(value => typeof value === 'string'),
         `skills/${dirName}/SKILL.md metadata values must be strings`);
     }
-    const linkMatches = body.matchAll(/\[[^\]]+\]\((\.[^)]+)\)/g);
-    for (const match of linkMatches) {
-      const target = match[1].split('#')[0];
-      const resolved = path.resolve(skillFolder, target);
+    const skillMarkdownFiles = walkFiles(skillFolder, (full, name) => name.endsWith('.md'));
+    for (const mdFile of skillMarkdownFiles) {
+      checkMarkdownLinksAndAnchors(errors, rootDir, mdFile);
+    }
+  }
+  checks.push(`Validated ${skillDirs.length} skills, progressive budgets, and local reference links`);
+
+  // Validate catalog parity across AGENTS.md and GEMINI.md
+  for (const contextFile of ['AGENTS.md', 'GEMINI.md']) {
+    const contextPath = path.join(rootDir, contextFile);
+    if (!fs.existsSync(contextPath)) continue;
+    const contextText = fs.readFileSync(contextPath, 'utf8');
+    for (const dirName of skillDirs) {
       assert(
         errors,
-        fs.existsSync(resolved),
-        `skills/${dirName}/SKILL.md broken relative link: ${match[1]}`,
+        contextText.includes(`\`${dirName}\``),
+        `${contextFile} must reference skill \`${dirName}\``,
       );
     }
   }
-  checks.push(`Validated ${skillDirs.length} skills and local reference links`);
+  checks.push('Verified AGENTS.md and GEMINI.md skill catalog parity');
 
   // Validate agents & commands
   const agentFiles = listFiles(path.join(rootDir, 'agents'), '.md');
   assert(errors, agentFiles.length >= 1, 'Expected at least one agent in agents/');
   for (const file of agentFiles) {
+    const agentPath = path.join(rootDir, 'agents', file);
     const { hasFrontmatter, data } = parseFrontmatter(
-      fs.readFileSync(path.join(rootDir, 'agents', file), 'utf8'),
+      fs.readFileSync(agentPath, 'utf8'),
     );
     assert(
       errors,
       hasFrontmatter && Boolean(data.name && data.description),
       `agents/${file} requires name and description frontmatter`,
     );
+    checkMarkdownLinksAndAnchors(errors, rootDir, agentPath);
   }
 
   const commandFiles = listFiles(path.join(rootDir, 'commands'), '.md');
@@ -345,18 +437,111 @@ export function validateRepository(rootDir = getRepoRoot(import.meta.url)) {
     'Expected at least one command in commands/',
   );
   for (const file of commandFiles) {
+    const commandPath = path.join(rootDir, 'commands', file);
     const { hasFrontmatter, data } = parseFrontmatter(
-      fs.readFileSync(path.join(rootDir, 'commands', file), 'utf8'),
+      fs.readFileSync(commandPath, 'utf8'),
     );
     assert(
       errors,
       hasFrontmatter && Boolean(data.description),
       `commands/${file} requires description frontmatter`,
     );
+    checkMarkdownLinksAndAnchors(errors, rootDir, commandPath);
+  }
+  const readmePath = path.join(rootDir, 'README.md');
+  if (fs.existsSync(readmePath)) {
+    checkMarkdownLinksAndAnchors(errors, rootDir, readmePath);
   }
   checks.push(
     `Validated ${agentFiles.length} subagents and ${commandFiles.length} slash commands`,
   );
+
+  // Validate LF line endings and zero-emoji discipline
+  const textFiles = walkFiles(rootDir, (full, name) => LF_CHECK_EXTS.has(path.extname(name)));
+  for (const file of textFiles) {
+    const rel = path.relative(rootDir, file).replaceAll('\\', '/');
+    const buf = fs.readFileSync(file);
+    assert(errors, !buf.includes('\r\n'), `${rel} must use LF line endings (not CRLF)`);
+  }
+  const uiContentFiles = [
+    ...walkFiles(path.join(rootDir, 'skills'), (f, n) => n.endsWith('.md')),
+    ...walkFiles(path.join(rootDir, 'commands'), (f, n) => n.endsWith('.md')),
+    ...walkFiles(path.join(rootDir, 'agents'), (f, n) => n.endsWith('.md')),
+    ...walkFiles(path.join(rootDir, 'rules'), (f, n) => n.endsWith('.md')),
+    ...walkFiles(path.join(rootDir, '.cursor', 'rules'), (f, n) => n.endsWith('.mdc')),
+    ...walkFiles(path.join(rootDir, 'scripts', 'site'), () => true),
+    ...['AGENTS.md', 'GEMINI.md'].map((f) => path.join(rootDir, f)).filter((f) => fs.existsSync(f)),
+  ];
+  for (const file of uiContentFiles) {
+    const rel = path.relative(rootDir, file).replaceAll('\\', '/');
+    const text = fs.readFileSync(file, 'utf8');
+    assert(errors, !EMOJI_RE.test(text), `${rel} contains disallowed emoji characters`);
+  }
+  checks.push('Verified LF line endings and zero-emoji compliance');
+
+  // Validate Antigravity & Claude Code lifecycle hook manifests
+  const AGY_HOOK_EVENTS = new Set(['SessionStart', 'PreToolUse', 'PostToolUse', 'PreInvocation', 'PostInvocation', 'Stop']);
+  const agyHooksPath = path.join(rootDir, 'hooks.json');
+  assert(errors, fs.existsSync(agyHooksPath), 'Missing root hooks.json for Antigravity plugin');
+  if (fs.existsSync(agyHooksPath)) {
+    const agyHooks = checkJson('hooks.json');
+    if (agyHooks) {
+      for (const [hookName, cfg] of Object.entries(agyHooks)) {
+        assert(errors, cfg && typeof cfg === 'object', `hooks.json entry "${hookName}" must be an object`);
+        for (const [ev, list] of Object.entries(cfg || {})) {
+          if (ev === 'enabled') {
+            assert(errors, typeof list === 'boolean', `hooks.json "${hookName}.enabled" must be boolean`);
+            continue;
+          }
+          assert(errors, AGY_HOOK_EVENTS.has(ev), `hooks.json "${hookName}" has unsupported event "${ev}"`);
+          assert(errors, Array.isArray(list), `hooks.json "${hookName}.${ev}" must be an array`);
+          for (const group of Array.isArray(list) ? list : []) {
+            const handlers = group.hooks || [group];
+            for (const handler of handlers) {
+              if (typeof handler.command === 'string') {
+                const match = handler.command.match(/\.\/([^\s"']+\.mjs)/);
+                if (match) {
+                  assert(
+                    errors,
+                    fs.existsSync(path.join(rootDir, match[1])),
+                    `hooks.json references missing script: ${match[1]}`,
+                  );
+                }
+              }
+            }
+          }
+        }
+      }
+      checks.push('Validated Antigravity hooks.json');
+    }
+  }
+
+  const claudeHooksPath = path.join(rootDir, 'hooks', 'hooks.json');
+  assert(errors, fs.existsSync(claudeHooksPath), 'Missing hooks/hooks.json for Claude Code plugin');
+  if (fs.existsSync(claudeHooksPath)) {
+    const claudeHooks = checkJson('hooks/hooks.json');
+    if (claudeHooks) {
+      assert(errors, claudeHooks.hooks && typeof claudeHooks.hooks === 'object', 'hooks/hooks.json requires hooks object');
+      for (const groups of Object.values(claudeHooks.hooks || {})) {
+        assert(errors, Array.isArray(groups), 'hooks/hooks.json event entries must be arrays');
+        for (const group of Array.isArray(groups) ? groups : []) {
+          for (const handler of group.hooks || []) {
+            if (typeof handler.command === 'string') {
+              const match = handler.command.match(/\$\{CLAUDE_PLUGIN_ROOT\}\/([^\s"']+\.mjs)/);
+              if (match) {
+                assert(
+                  errors,
+                  fs.existsSync(path.join(rootDir, match[1])),
+                  `hooks/hooks.json references missing script: ${match[1]}`,
+                );
+              }
+            }
+          }
+        }
+      }
+      checks.push('Validated Claude Code hooks/hooks.json');
+    }
+  }
 
   // Validate skills-index.json freshness
   const indexPath = path.join(rootDir, 'skills-index.json');

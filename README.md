@@ -2,7 +2,7 @@
   <img src="./assets/logo.svg" alt="UI/UX Agent Skills logo" width="96" height="96" />
   <h1>UI/UX Agent Skills</h1>
   <p>
-    <strong>Universal UI/UX Design Skills, Rules &amp; Plugin for AI Coding Agents</strong><br />
+    <strong>Universal UI/UX Design Skills, Rules, Tools &amp; Plugin for AI Coding Agents</strong><br />
     Works out of the box with <strong>Claude Code</strong>, <strong>Cursor</strong>, <strong>OpenAI Codex</strong>, <strong>Google Antigravity</strong>, <strong>Gemini CLI</strong>, <strong>GitHub Copilot</strong>, <strong>Windsurf</strong> &amp; <code>skills.sh</code>.
   </p>
 
@@ -15,9 +15,10 @@
   </p>
 
   <p>
-    <a href="https://kaivian.github.io/ui-ux-agent-skills/"><strong>Live Marketplace &amp; Docs</strong></a> &middot;
+    <a href="https://kaivian.github.io/ui-ux-agent-skills/"><strong>Live Marketplace, Craft Lab &amp; Docs</strong></a> &middot;
     <a href="#quick-install"><strong>Quick Install</strong></a> &middot;
     <a href="#skills-catalog"><strong>Skills Catalog</strong></a> &middot;
+    <a href="#cli-tooling-and-advisory-hooks"><strong>CLI &amp; Hooks</strong></a> &middot;
     <a href="#marketplace-publishing"><strong>Marketplace Guide</strong></a>
   </p>
 </div>
@@ -26,9 +27,9 @@
 
 ## Why `ui-ux-agent-skills`?
 
-AI coding assistants write functional components quickly—yet often default to raw hex colors, missing loading/empty/error states, broken keyboard focus rings, clickable `<div>` soup, and layout-thrashing animations.
+AI coding assistants write functional components quickly—yet often default to raw hex colors, missing loading/empty/error states, broken keyboard focus rings, clickable `<div>` soup, tight diacritics clipping, AI scroll hijacking, and layout-thrashing animations.
 
-**`ui-ux-agent-skills`** packages battle-tested **UI/UX design systems, WCAG 2.2 accessibility engineering, Nielsen UX heuristic audits, responsive CSS Grid/Container Query patterns, reduced-motion micro-interactions, and 9-state component architecture** into a single **zero-dependency, cross-agent plugin** following the open [`agentskills.io`](https://agentskills.io) standard.
+**`ui-ux-agent-skills`** packages **11 UI/UX engineering skills, 12 slash commands, 4 specialist subagents, zero-dependency verification tools, and advisory lifecycle hooks** into a single **cross-agent plugin** following the open [`agentskills.io`](https://agentskills.io) standard.
 
 ---
 
@@ -49,24 +50,31 @@ npx skills add Kaivian/ui-ux-agent-skills
 /plugin install ui-ux-agent-skills@ui-ux-agent-skills
 ```
 
-### Option 3: Built-in zero-dependency CLI from GitHub
-
-The commands below fetch the CLI from GitHub. A local checkout also works with `node /path/to/ui-ux-agent-skills/bin/cli.mjs install --agent claude` from the consuming project. The bare npm package name requires a published registry release.
+### Option 3: Built-in zero-dependency CLI v2 from GitHub
 
 ```bash
-# Install for all supported agents in the current workspace
+# Install all 11 skills + native adapters for every supported agent in the current workspace
 npx github:Kaivian/ui-ux-agent-skills install --agent all
 
-# Or target a specific agent
-npx github:Kaivian/ui-ux-agent-skills install --agent cursor
-npx github:Kaivian/ui-ux-agent-skills install --agent codex
+# Install a targeted skill subset for a specific agent
+npx github:Kaivian/ui-ux-agent-skills install --agent cursor --skill ui-design-system,a11y-wcag-audit
+
+# Other target agents
 npx github:Kaivian/ui-ux-agent-skills install --agent claude
+npx github:Kaivian/ui-ux-agent-skills install --agent codex
 npx github:Kaivian/ui-ux-agent-skills install --agent antigravity --scope user
+npx github:Kaivian/ui-ux-agent-skills install --agent gemini
 npx github:Kaivian/ui-ux-agent-skills install --agent copilot
 npx github:Kaivian/ui-ux-agent-skills install --agent windsurf
 ```
 
-Run `install --dry-run` to preview destinations and differing files. The CLI checks for conflicts before copying. If a bundled file differs, it lists the path and exits with code 1. For an upgrade, review the differences and use `--force` with the intended agent to replace bundled files. Existing project-owned AGENTS.md and GEMINI.md take precedence. Use `doctor --agent claude --scope project` to compare installed files with this bundle. An explicit `--target` sets the root directory for the selected scope.
+Manage, verify, and uninstall cleanly:
+
+```bash
+npx github:Kaivian/ui-ux-agent-skills doctor --agent claude --scope project --verbose
+npx github:Kaivian/ui-ux-agent-skills install --dry-run
+npx github:Kaivian/ui-ux-agent-skills uninstall --agent claude --scope project
+```
 
 ### Option 4: Gemini CLI Extension
 
@@ -75,8 +83,6 @@ gemini extensions install https://github.com/Kaivian/ui-ux-agent-skills
 ```
 
 ### Option 5: One-Line Shell Installers (No Clone Required)
-
-With Node.js 20 or later these wrappers run the full CLI. On older systems they copy the skills directly. Use the CLI for plugin bundles, slash commands, conflict previews and installation diagnostics.
 
 **macOS / Linux (Bash):**
 
@@ -94,105 +100,88 @@ irm https://raw.githubusercontent.com/Kaivian/ui-ux-agent-skills/main/install.ps
 
 ## Cross-Agent Compatibility Matrix
 
-| Agent / Runtime | Native Manifest Included | Skills Path | Rules / Context | Subagents & Commands |
+| Agent / Runtime | Native Manifest Included | Skills Path | Rules / Context | Subagents, Commands & Hooks |
 | :--- | :--- | :--- | :--- | :--- |
-| **Claude Code** | `.claude-plugin/marketplace.json` & `plugin.json` | `skills/*/SKILL.md` | `AGENTS.md` | `agents/*.md`, `commands/*.md` |
+| **Claude Code** | `.claude-plugin/marketplace.json` & `plugin.json` | `skills/*/SKILL.md` | `AGENTS.md` | `agents/*.md`, `commands/*.md`, `hooks/hooks.json` |
 | **Cursor** | `.cursor-plugin/marketplace.json` & `plugin.json` | `skills/*/SKILL.md` | `.cursor/rules/*.mdc` | `agents/*.md`, `commands/*.md` |
 | **OpenAI Codex** | `.agents/plugins/marketplace.json` & `.codex-plugin/plugin.json` | `.agents/skills/*/SKILL.md` | `AGENTS.md` | Native progressive disclosure |
-| **Google Antigravity** | `plugin.json` | `skills/*/SKILL.md` | `rules/AGENTS.md` | `agents/*.md` |
-| **Gemini CLI** | `gemini-extension.json` | `skills/*/SKILL.md` | `GEMINI.md` | Context + skills |
-| **GitHub Copilot** | `skills-index.json` + CLI installer | `.github/skills/*/SKILL.md` | `.github/instructions/*.md` | Scoped instructions |
-| **Windsurf** | `skills-index.json` + CLI installer | `.windsurf/skills/*/SKILL.md` | `.windsurf/rules/*.md` | Scoped rules |
+| **Google Antigravity** | `plugin.json` | `skills/*/SKILL.md` | `rules/AGENTS.md` | `agents/*.md`, `hooks.json` |
+| **Gemini CLI** | `gemini-extension.json` | `skills/*/SKILL.md` | `GEMINI.md` | Generated `commands/*.toml` |
+| **GitHub Copilot** | `skills-index.json` + CLI installer | `.github/skills/*/SKILL.md` | `.github/instructions/*.md` | Generated `.github/prompts/*.prompt.md` & `.github/agents/*.agent.md` |
+| **Windsurf** | `skills-index.json` + CLI installer | `.windsurf/skills/*/SKILL.md` | `.windsurf/rules/*.md` | Generated `.windsurf/workflows/*.md` |
 | **`skills.sh`** | `SKILL.md` standard + `skills-index.json` | `skills/*/SKILL.md` | Progressive disclosure | Works via `npx skills add` |
 
 ---
 
 ## Skills Catalog
 
-Every skill uses **progressive disclosure**: agents load only `name` and `description` (~100 tokens) until needed, then read `SKILL.md` and deep-dive `references/*.md` on demand.
+Every skill uses **progressive disclosure**: agents load only `name` and `description` (~100 tokens) until needed, then read `SKILL.md`, `references/*.md`, and executable `scripts/*.mjs` on demand.
 
-| Skill | Category | What It Teaches the Agent | Deep Reference |
+| Skill | Category | What It Teaches the Agent | Deep Reference & Tooling |
 | :--- | :--- | :--- | :--- |
-| [`ui-design-system`](./skills/ui-design-system/SKILL.md) | `design-system` | Semantic color pairs, theme preference and scope, typography and spacing | [Tokens and scales](./skills/ui-design-system/references/tokens-and-scales.md), [Theme management](./skills/ui-design-system/references/theme-management.md) |
-| [`ux-audit-heuristics`](./skills/ux-audit-heuristics/SKILL.md) | `ux-audit` | Task-based friction reviews, product choices, drop-off diagnosis and `P0`–`P3` findings | [Heuristic checklist](./skills/ux-audit-heuristics/references/nielsen-and-cognitive-checklist.md), [Product decisions and behavioral evidence](./skills/ux-audit-heuristics/references/product-decisions.md) |
-| [`data-table-design`](./skills/data-table-design/SKILL.md) | `data-views` | Row comparison, sortable tables, bulk selection and dashboard drill-down | [Table interactions](./skills/data-table-design/references/table-interactions.md), [Metrics and drill-down](./skills/data-table-design/references/analytical-screens.md) |
-| [`a11y-wcag-audit`](./skills/a11y-wcag-audit/SKILL.md) | `accessibility` | WCAG 2.2 AA/AAA, landmarks, WAI-ARIA widgets, focus trapping, `4.5:1` contrast, `24px`/`44px` targets | [`wcag-2-2-checklist.md`](./skills/a11y-wcag-audit/references/wcag-2-2-checklist.md) |
-| [`responsive-layout-craft`](./skills/responsive-layout-craft/SKILL.md) | `layout` | Mobile-first CSS Grid/Subgrid, `@container` queries, `100dvh`, safe-area insets, RTL logical CSS, CLS guards | [`layout-patterns.md`](./skills/responsive-layout-craft/references/layout-patterns.md) |
-| [`micro-interactions-motion`](./skills/micro-interactions-motion/SKILL.md) | `motion` | CSS-first page and component transitions, async feedback, interruption and reduced motion | [Transition lifecycles](./skills/micro-interactions-motion/references/transition-lifecycles.md), [CSS recipes](./skills/micro-interactions-motion/references/motion-curves.md) |
-| [`ui-component-architecture`](./skills/ui-component-architecture/SKILL.md) | `components` | Card layout, concentric corners, component APIs, interaction states and form UX | [Composition](./skills/ui-component-architecture/references/composing-components.md), [Code boundaries](./skills/ui-component-architecture/references/component-boundaries.md), [States](./skills/ui-component-architecture/references/component-states.md) |
+| [`ui-design-system`](./skills/ui-design-system/SKILL.md) | `design-system` | Semantic color pairs, `light-dark()`, W3C DTCG tokens, APCA & WCAG contrast, SVG iconography | [Tokens & scales](./skills/ui-design-system/references/tokens-and-scales.md), [DTCG handoff](./skills/ui-design-system/references/dtcg-and-handoff.md), [Theme management](./skills/ui-design-system/references/theme-management.md), [`check-contrast.mjs`](./skills/ui-design-system/scripts/check-contrast.mjs), [`generate-tokens.mjs`](./skills/ui-design-system/scripts/generate-tokens.mjs) |
+| [`ui-component-architecture`](./skills/ui-component-architecture/SKILL.md) | `components` | Card layout, concentric corners, component boundaries, 9-state matrix, native `<dialog>`, toast queues | [Composition](./skills/ui-component-architecture/references/composing-components.md), [Boundaries](./skills/ui-component-architecture/references/component-boundaries.md), [States](./skills/ui-component-architecture/references/component-states.md), [Feedback](./skills/ui-component-architecture/references/feedback-and-recovery.md) |
+| [`responsive-layout-craft`](./skills/responsive-layout-craft/SKILL.md) | `layout` | Mobile-first CSS Grid/Subgrid, Bento grids, `@container` / `cqi`, `100dvh`/`100svh`, RTL logical CSS | [`layout-patterns.md`](./skills/responsive-layout-craft/references/layout-patterns.md) |
+| [`data-table-design`](./skills/data-table-design/SKILL.md) | `data-views` | Row comparison, sticky header/column tables, scoped bulk selection, Okabe-Ito charts & drill-down | [Table interactions](./skills/data-table-design/references/table-interactions.md), [Analytical screens](./skills/data-table-design/references/analytical-screens.md) |
+| [`forms-and-flows`](./skills/forms-and-flows/SKILL.md) | `forms` | Multi-step wizards, autosave & unsaved guards, validation timing, uploads, comboboxes, passkeys | [Multi-step wizards](./skills/forms-and-flows/references/multi-step-wizards.md), [Complex inputs](./skills/forms-and-flows/references/complex-inputs.md) |
+| [`navigation-ia-search`](./skills/navigation-ia-search/SKILL.md) | `navigation` | App shells, breadcrumbs, `Cmd/Ctrl+K` command palettes, URL-synced filters, stale abort guards | [Navigation shells](./skills/navigation-ia-search/references/navigation-shells.md), [Search & command palette](./skills/navigation-ia-search/references/search-and-command-palette.md) |
+| [`a11y-wcag-audit`](./skills/a11y-wcag-audit/SKILL.md) | `accessibility` | WCAG 2.2 AA/AAA, full ARIA widget contracts, focus occlusion (2.4.11), `24px`/`44px` targets | [`wcag-2-2-checklist.md`](./skills/a11y-wcag-audit/references/wcag-2-2-checklist.md), [`static-a11y-lint.mjs`](./skills/a11y-wcag-audit/scripts/static-a11y-lint.mjs) |
+| [`micro-interactions-motion`](./skills/micro-interactions-motion/SKILL.md) | `motion` | CSS-first transitions, `linear()` springs, `interpolate-size`, interruption, reduced motion | [Transition lifecycles](./skills/micro-interactions-motion/references/transition-lifecycles.md), [CSS recipes](./skills/micro-interactions-motion/references/motion-curves.md), [Collection insertion](./skills/micro-interactions-motion/references/collection-insertion.md) |
+| [`ux-writing-i18n`](./skills/ux-writing-i18n/SKILL.md) | `ux-writing` | Actionable microcopy, `+40%` expansion, Vietnamese/Thai diacritic headroom, `<bdi>`, `Intl.*` | [Microcopy & tone](./skills/ux-writing-i18n/references/microcopy-and-tone.md), [Localization & BiDi](./skills/ux-writing-i18n/references/i18n-and-bidi.md) |
+| [`ai-interface-patterns`](./skills/ai-interface-patterns/SKILL.md) | `ai-patterns` | Streaming UX, user scroll sovereignty, tool disclosures, safe approvals, throttled `aria-live` | [Streaming & controls](./skills/ai-interface-patterns/references/streaming-and-controls.md), [Agentic trust & a11y](./skills/ai-interface-patterns/references/agentic-trust-and-a11y.md) |
+| [`ux-audit-heuristics`](./skills/ux-audit-heuristics/SKILL.md) | `ux-audit` | Task-based friction reviews, checkout & drop-off diagnosis, `P0`–`P3` findings & live browser metrics | [Heuristic checklist](./skills/ux-audit-heuristics/references/nielsen-and-cognitive-checklist.md), [Product decisions](./skills/ux-audit-heuristics/references/product-decisions.md), [Browser evidence](./skills/ux-audit-heuristics/references/browser-evidence.md), [`browser-evidence.mjs`](./skills/ux-audit-heuristics/scripts/browser-evidence.mjs) |
 
 ### Bundled Specialist Subagents & Slash Commands
 
-- **Subagents (`agents/`)**: [`ui-architect`](./agents/ui-architect.md), [`ux-auditor`](./agents/ux-auditor.md), [`a11y-specialist`](./agents/a11y-specialist.md)
-- **Commands (`commands/`)**: `/ui-audit`, `/design-system`, `/compose-component`, `/responsive-layout`, `/motion-design`, `/a11y-check`, `/ux-review`, [`/design-table`](./commands/design-table.md)
+- **Subagents (`agents/`)**: [`ui-architect`](./agents/ui-architect.md), [`ux-auditor`](./agents/ux-auditor.md), [`a11y-specialist`](./agents/a11y-specialist.md), [`ux-content-i18n`](./agents/ux-content-i18n.md)
+- **Commands (`commands/`)**: `/ui-audit`, `/design-system`, `/compose-component`, `/responsive-layout`, `/design-table`, `/design-form`, `/design-nav`, `/motion-design`, `/a11y-check`, `/ux-review`, `/ux-copy`, `/ai-ux`
 
-For example, ask `/ui-audit /invoices — apply the overdue filter using only the keyboard at 375px`. The command uses the available browser, records steps and evidence, and returns findings tied to the route and task. The optional [Playwright recorder and example](./skills/ux-audit-heuristics/references/browser-evidence.md) use an existing project test session. With only source files available, the report identifies outstanding browser checks.
-
-For a copy review, the supplied labels may be enough. For a focus bug, a trace of the affected step on the current build may be enough. The audit recipe records measurements and captures images on failure or at a selected visual step. A request for a wider audit or a full screenshot sequence sets the scope.
-
-See the [subscription checkout walkthrough](./qa/checkout-review/review.md) for an example of a shopper changing their mind and returning to compare plans.
-
-### Implementation references
-
-The guides link to source files and browser tests for decisions that are easy to miss in a screenshot.
-
-| Code studied | Behavior to reproduce | Skill guide |
-| --- | --- | --- |
-| HeroUI and TanStack Table | Type in an editable cell, sort tied values, and select a page with a locked row. | [Table interactions](./skills/data-table-design/references/table-interactions.md) |
-| HeroUI and Radix Primitives | Close and reopen a layered overlay during its exit. Check focus, backdrop and final opacity. | [Transition lifecycles](./skills/micro-interactions-motion/references/transition-lifecycles.md) |
-| Microsoft Fluent UI | Distinguish a mixed checkbox from a disabled or focused checkbox in forced colors. | [Semantic tokens and system colors](./skills/ui-design-system/references/tokens-and-scales.md) |
-| D3 Shape | Plot a zero and a missing interval, then compare the chart with the detail records. | [Analytical screens](./skills/data-table-design/references/analytical-screens.md) |
+See the [subscription checkout walkthrough](./qa/checkout-review/review.md) for a real-world behavioral UX review example.
 
 ---
 
-## Repository Architecture
+## CLI Tooling and Advisory Hooks
 
-```text
-ui-ux-agent-skills/
-├── plugin.json                         # Google Antigravity plugin manifest
-├── .claude-plugin/
-│   ├── marketplace.json                # Claude Code marketplace catalog
-│   └── plugin.json                     # Claude Code plugin manifest
-├── .cursor-plugin/
-│   ├── marketplace.json                # Cursor marketplace catalog
-│   └── plugin.json                     # Cursor plugin manifest
-├── .cursor/rules/                      # Cursor .mdc rules
-├── .agents/plugins/marketplace.json    # OpenAI Codex & .agents marketplace
-├── .codex-plugin/plugin.json           # OpenAI Codex compatibility manifest
-├── gemini-extension.json               # Gemini CLI extension manifest
-├── AGENTS.md / GEMINI.md / rules/      # Cross-agent base instructions
-├── skills/<skill-name>/                # Single source of truth (SKILL.md + references/)
-├── agents/ & commands/                 # Reusable subagents & slash commands
-├── bin/cli.mjs                         # Zero-dependency cross-agent CLI installer
-├── install.sh & install.ps1            # One-line POSIX & PowerShell installers
-├── scripts/                            # Indexer, validator, site builder, release packager
-└── .github/workflows/                  # CI matrix, GitHub Pages, Release automation
+Run zero-dependency checks directly via the CLI:
+
+```bash
+# Static accessibility & CSS hygiene lint (clickable divs, missing alt, raw hex, 100vh, outline: none)
+npx github:Kaivian/ui-ux-agent-skills lint ./src --strict
+
+# Measure WCAG 2.2 AA & APCA Lc contrast across Light & Dark CSS custom property themes
+npx github:Kaivian/ui-ux-agent-skills contrast ./src/tokens.css
+
+# Generate WCAG-verified OKLCH semantic tokens (CSS light-dark(), Tailwind v4, W3C DTCG JSON)
+npx github:Kaivian/ui-ux-agent-skills tokens --brand-hue 225 --format all
 ```
+
+### Advisory Lifecycle Hooks
+
+Both **Google Antigravity** ([`hooks.json`](./hooks.json), shipped with `"enabled": false` for explicit opt-in) and **Claude Code** ([`hooks/hooks.json`](./hooks/hooks.json)) wire [`scripts/hooks/ui-ux-guard.mjs`](./scripts/hooks/ui-ux-guard.mjs) to run fast non-blocking static UI/UX checks whenever frontend files (`.tsx`, `.jsx`, `.vue`, `.svelte`, `.astro`, `.html`, `.css`, `.scss`, `.less`) are created or edited.
 
 ---
 
 ## Marketplace Publishing
 
-This repository is structured for automated distribution across every major agent ecosystem:
-
-1. **GitHub Pages Static Marketplace**: Automatically built and deployed on every push to `main` via [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) (`https://kaivian.github.io/ui-ux-agent-skills/`).
-2. **`skills.sh` Registry**: Public GitHub repositories with valid `skills/*/SKILL.md` frontmatter are immediately installable via `npx skills add Kaivian/ui-ux-agent-skills`.
-3. **Claude Code / Cursor / Antigravity / Codex Marketplaces**: Ready for direct submission or team marketplace indexing using the native manifests at root, `.claude-plugin/`, `.cursor-plugin/`, and `.agents/plugins/`.
-4. **npm Registry (`ui-ux-agent-skills`)**: Add an `NPM_TOKEN` repository secret in GitHub Settings &rarr; Secrets and Variables &rarr; Actions, then push a `v*` tag (`git tag v1.0.0 && git push --tags`) to auto-publish via [`.github/workflows/release.yml`](./.github/workflows/release.yml) with npm provenance alongside downloadable per-agent GitHub Release tarballs.
+1. **GitHub Pages Static Marketplace, Reader & Craft Lab**: Automatically built and deployed on every push to `main` via [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) (`https://kaivian.github.io/ui-ux-agent-skills/`). Includes searchable cards, dedicated in-site skill & reference reader pages (`skills/<slug>.html`), and an interactive **UI/UX Craft Lab**.
+2. **`skills.sh` Registry**: Installable via `npx skills add Kaivian/ui-ux-agent-skills`.
+3. **Claude Code / Cursor / Antigravity / Codex / Gemini Marketplaces**: Native manifests at root, `.claude-plugin/`, `.cursor-plugin/`, `.agents/plugins/`, and `gemini-extension.json`.
+4. **npm Registry (`ui-ux-agent-skills`)**: Push a `v*` tag to trigger [`.github/workflows/release.yml`](./.github/workflows/release.yml) publishing provenance packages alongside 8 per-agent release tarballs + `SHA256SUMS.txt`.
 
 ---
 
-## Local Validation & Testing
+## Local Validation, Evals & Testing
 
 Requires **Node.js >= 20** (zero `npm install` needed):
 
 ```bash
-npm run dev           # Build and preview the site locally (default: http://localhost:7100)
-npm run validate      # Validate all 9 manifests, SKILL.md frontmatters, relative links & rules
+npm run dev           # Build and preview site + docs reader + Craft Lab locally (http://127.0.0.1:7100)
+npm run validate      # Validate manifests, hooks, frontmatter, anchors, zero-emoji, LF endings & index parity
 npm run check:index   # Verify skills-index.json matches repository contents
-npm test              # Run unit + cross-agent CLI installation tests
-npm run build:site    # Generate static SEO marketplace site in site-dist/
-npm run package       # Build per-agent release tarballs + SHA256SUMS.txt in dist/
+npm test              # Run unit, CLI v2, hook, eval harness, and live browser site QA tests
+node evals/run-evals.mjs # Run the 10-fixture UI/UX defect detection benchmark
+npm run build:site    # Generate static SEO site + skill reader pages in site-dist/
+npm run package       # Build all 8 per-agent release tarballs + SHA256SUMS.txt in dist/
 ```
 
 ---

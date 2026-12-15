@@ -6,7 +6,7 @@ metadata:
   display-name: Tables & data screens
   summary: Design tables and dashboards for comparison, bulk actions and drill-down.
   author: Kaivian
-  version: "1.2.0"
+  version: "2.0.0"
   category: data-views
   tags: data-tables, data-grids, dashboards, sorting, filters, bulk-actions
 ---

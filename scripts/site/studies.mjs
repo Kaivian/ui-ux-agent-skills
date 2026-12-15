@@ -92,13 +92,69 @@ function auditStudy() {
   </g>`;
 }
 
+function formsStudy() {
+  return `<g transform="matrix(.98 .2 -.4 .82 0 0)" stroke="#4c3e68" stroke-width="2">
+    <rect x="-106" y="-92" width="212" height="184" rx="11" fill="#7f6da3"/>
+    <rect x="-100" y="-100" width="212" height="184" rx="11" fill="#eae4f7"/>
+    <circle cx="-64" cy="-68" r="10" fill="#6b5696"/><circle cx="-18" cy="-68" r="10" fill="#b9aed6"/><circle cx="28" cy="-68" r="10" fill="#b9aed6"/>
+    <path d="M-54 -68h26M-8 -68h26" stroke="#7c68a6"/>
+    <rect x="-74" y="-36" width="158" height="26" rx="5" fill="#ffffff"/>
+    <rect x="-74" y="4" width="158" height="26" rx="5" fill="#ffffff"/>
+    <rect x="-74" y="46" width="84" height="24" rx="6" fill="#6b5696"/>
+  </g>`;
+}
+
+function navigationStudy() {
+  return `<g transform="matrix(.98 .18 -.38 .86 0 0)" stroke="#2c5350" stroke-width="2">
+    <rect x="-116" y="-92" width="232" height="184" rx="11" fill="#5e8c87"/>
+    <rect x="-110" y="-100" width="232" height="184" rx="11" fill="#d8efec"/>
+    <rect x="-92" y="-82" width="56" height="148" rx="6" fill="#9bc7c1"/>
+    <rect x="-80" y="-64" width="32" height="10" rx="3" fill="#2c5350"/>
+    <rect x="-80" y="-44" width="32" height="10" rx="3" fill="#5e8c87"/>
+    <rect x="-80" y="-24" width="32" height="10" rx="3" fill="#5e8c87"/>
+    <rect x="-22" y="-82" width="126" height="28" rx="6" fill="#ffffff"/>
+    <rect x="-22" y="-40" width="126" height="106" rx="6" fill="#bce0db"/>
+  </g>`;
+}
+
+function uxWritingStudy() {
+  return `<g transform="matrix(.99 .16 -.35 .88 0 0)" stroke="#6a3e28" stroke-width="2">
+    <rect x="-112" y="-86" width="224" height="172" rx="12" fill="#b36d4b"/>
+    <rect x="-106" y="-94" width="224" height="172" rx="12" fill="#fae5d8"/>
+    <rect x="-82" y="-66" width="108" height="18" rx="4" fill="#d98c68"/>
+    <path d="M-82 -30h168M-82 -10h140M-82 10h152" stroke="#854f34" stroke-width="5" stroke-linecap="round"/>
+    <rect x="-82" y="32" width="76" height="24" rx="6" fill="#854f34"/>
+  </g>`;
+}
+
+function aiPatternsStudy() {
+  return `<g transform="matrix(.98 .19 -.39 .84 0 0)" stroke="#334c6b" stroke-width="2">
+    <rect x="-110" y="-92" width="220" height="184" rx="12" fill="#5c7fa6"/>
+    <rect x="-104" y="-100" width="220" height="184" rx="12" fill="#dde9f7"/>
+    <rect x="-78" y="-76" width="132" height="38" rx="8" fill="#ffffff"/>
+    <rect x="-42" y="-24" width="140" height="58" rx="8" fill="#adc6e4"/>
+    <path d="M-24 -4h96M-24 12h74" stroke="#334c6b" stroke-width="4" stroke-linecap="round"/>
+    <rect x="-78" y="48" width="176" height="22" rx="6" fill="#6f93bc"/>
+  </g>`;
+}
+
+function defaultStudy() {
+  return `<g transform="matrix(.98 .2 -.4 .82 0 0)" stroke="#3e4959" stroke-width="2">
+    <rect x="-108" y="-86" width="216" height="172" rx="12" fill="#8898ae"/>
+    <rect x="-102" y="-94" width="216" height="172" rx="12" fill="#dce6f2"/>
+    <rect x="-78" y="-68" width="168" height="32" rx="6" fill="#adc0d6"/>
+    <rect x="-78" y="-20" width="96" height="72" rx="6" fill="#c3d3e6"/>
+    <rect x="30" y="-20" width="60" height="72" rx="6" fill="#9fb4ce"/>
+  </g>`;
+}
+
 const drawings = {
   'design-system': radialStudy, components: componentStudy, layout: layoutStudy,
   accessibility: accessibilityStudy, motion: motionStudy, 'ux-audit': auditStudy, 'data-views': dataTableStudy,
+  forms: formsStudy, navigation: navigationStudy, 'ux-writing': uxWritingStudy, 'ai-patterns': aiPatternsStudy,
 };
 
 export function studySvg(category) {
-  const draw = drawings[category];
-  if (!draw) throw new Error(`Missing skill illustration for ${category}`);
+  const draw = drawings[category] || defaultStudy;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -148 400 296">${draw()}</svg>\n`;
 }

@@ -13,6 +13,10 @@ This repository provides a cross-agent UI/UX engineering toolkit compatible with
 | `responsive-layout-craft` | Mobile-first CSS Grid/Subgrid, Container Queries (`@container`), `clamp()` typography, safe-area insets, RTL logical CSS. |
 | `micro-interactions-motion` | CSS-first page and component transitions, interruption, async feedback, reduced motion and performance checks. |
 | `ui-component-architecture` | Card anatomy, inset corner geometry, component boundaries and slots, interaction states and form validation. |
+| `forms-and-flows` | Multi-step wizards, autosave/unsaved guards, validation timing, and complex inputs (uploads, comboboxes, OTP/passkeys). |
+| `navigation-ia-search` | App navigation shells, breadcrumbs, `Cmd/Ctrl+K` command palettes, URL-synced search, and stale-request cancellation. |
+| `ux-writing-i18n` | Actionable microcopy, `+40%` text expansion, stacked diacritics, `<bdi>` BiDi isolation, and `Intl.*` formatting. |
+| `ai-interface-patterns` | Streaming UIs, user scroll sovereignty, tool transparency, safe approvals, and throttled `aria-live` updates. |
 
 ## Core Guardrails for All Frontend Work
 

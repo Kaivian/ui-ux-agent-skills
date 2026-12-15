@@ -28,3 +28,12 @@ For a rejected form with errors across sections, focus an error summary on submi
 | Measurable work | Use labeled progress based on actual units, such as “Uploading 3 of 8 files.” For an unknown total, show the operation name and an indeterminate state. |
 
 Compare loading and loaded views at the same narrow and wide container sizes, with long titles and optional media. If a desktop thumbnail disappears on mobile, its placeholder must disappear at the same breakpoint. If the final shape still cannot be predicted, switch to local status. Let fast results render directly. Keep decorative skeletons out of the accessibility tree and tab order, expose one meaningful loading status, and clear busy state on success, empty or error. Under reduced motion, static placeholders or progress text carry the same meaning.
+
+## Latency Thresholds for Feedback Timing
+
+| Expected Duration | User Perception | Recommended Feedback |
+| :--- | :--- | :--- |
+| `< 150ms` | Feels instantaneous | Render result directly without a spinner or skeleton flash. |
+| `150ms – 300ms` | Subtle threshold | Disable duplicate submit and hold visual indicator (`150ms` delay before showing spinner) so fast responses stay flicker-free. |
+| `300ms – 10s` | Noticeable wait | Show layout-matched skeleton or inline busy indicator (`aria-busy="true"`) keeping button width fixed. |
+| `> 10s` | Long operation | Show determinate progress (`3 of 8 files`, percentage, or named stage), provide **Cancel**, and support navigating away / resuming cleanly. |

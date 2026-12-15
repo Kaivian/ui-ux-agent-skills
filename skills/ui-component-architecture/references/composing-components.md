@@ -105,3 +105,32 @@ With a 16px root font, this gives a 20px outer radius and a 4px inset (1px borde
 | Tabs and inset tracks | Give the track one inset surface and the selected item a contrasting fill or indicator. Keep selection distinct from keyboard focus. For many sections, allow local scrolling that brings the active tab into view. |
 
 Check the assembly with one optional slot removed, a wrapped action label, keyboard focus on the edge control and a long record next to a short one. Changing the outer radius, border width or spacing scale should preserve the intended relationships.
+
+## Native `<dialog>`, Segmented Control & Toast Queue
+
+### Native `<dialog>` Modal & Drawer Pattern
+Prefer `<dialog>.showModal()` for modal tasks so top-layer stacking, `Esc` dismissal, background inertness, and focus restoration work natively. Pair `@starting-style` (guarded by `prefers-reduced-motion`) with `overscroll-behavior: contain` on the scrollable dialog body so scrolling inside the modal never leaks to the page behind it.
+
+```css
+dialog.panel {
+  margin: auto;
+  max-inline-size: min(32rem, calc(100vw - 2rem));
+  max-block-size: min(85dvh, 42rem);
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  color: var(--fg-primary);
+  overscroll-behavior: contain;
+}
+dialog.panel::backdrop { background: var(--bg-scrim, rgb(0 0 0 / 50%)); }
+```
+
+### Segmented Control vs. Tabs
+- Use **Tabs** (`role="tablist"`) when switching between full content panels (`tabpanel`).
+- Use a **Segmented Control** (`role="radiogroup"` + native radio inputs, or `<button aria-pressed>` group for view filters) when toggling a display mode or filter (e.g., `Monthly` vs. `Annual`, `List` vs. `Grid`) within the same view. Give the shared outer track `--radius-md` and `--space-1` padding, and compute the active pill radius as `calc(var(--radius-md) - var(--space-1))`.
+
+### Toast Queue Architecture
+- Cap simultaneous visible toasts (typically `<= 3`) and deduplicate repeated status alerts by action key.
+- Pause auto-dismiss timers on pointer hover (`pointerenter`) and keyboard focus (`focusin`), and never dismiss critical errors or unique Undo actions before the user can reach them (or keep recovery available in the affected panel).
+- Announce routine confirmations once via a persistent `role="status"` (`aria-live="polite"`) container rather than moving focus into the toast.

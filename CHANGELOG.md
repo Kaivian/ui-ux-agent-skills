@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [2.0.0] - 2026-12-15
+
+### Added
+- **4 New UI/UX Skills & Commands**:
+  - `forms-and-flows` (`/design-form`) — multi-step wizards, autosave & unsaved guards, validation timing, complex inputs, and WCAG 3.3.7/3.3.8 auth.
+  - `navigation-ia-search` (`/design-nav`) — responsive navigation shells, breadcrumbs, `Cmd/Ctrl+K` command palettes, URL filter sync, and `AbortController` cancellation.
+  - `ux-writing-i18n` (`/ux-copy`) — actionable microcopy, `+40%` expansion budgets, stacked diacritic headroom (Vietnamese/Thai), `<bdi>` BiDi isolation, and `Intl.*` formatting.
+  - `ai-interface-patterns` (`/ai-ux`) — streaming scroll sovereignty, Stop/Regenerate controls, tool transparency, approval gates, and milestone-throttled `aria-live`.
+- **4th Specialist Subagent**: `agents/ux-content-i18n.md` for microcopy clarity and global script resilience.
+- **Zero-Dependency Executable Tooling**:
+  - `skills/ui-design-system/scripts/check-contrast.mjs` (WCAG 2.2 + APCA Lc Light/Dark CSS contrast verifier).
+  - `skills/ui-design-system/scripts/generate-tokens.mjs` (WCAG-verified OKLCH token generator for CSS `light-dark()`, Tailwind v4, and W3C DTCG JSON).
+  - `skills/a11y-wcag-audit/scripts/static-a11y-lint.mjs` (static markup/CSS accessibility & hygiene linter).
+  - `skills/ux-audit-heuristics/scripts/browser-evidence.mjs` v2 (composited background contrast, WCAG 2.4.11 focus occlusion detection, WCAG 2.5.8 target spacing audit, and `formatAuditMarkdown()`).
+- **Advisory Lifecycle Hooks**: `hooks.json` (Antigravity) and `hooks/hooks.json` (Claude Code) backed by `scripts/hooks/ui-ux-guard.mjs`.
+- **Cross-Agent Command & Agent Adapters**: Native command/prompt/workflow generation for Gemini CLI (`.toml`), GitHub Copilot (`.prompt.md`, `.agent.md`), and Windsurf (`workflows/*.md`), plus 8 platform release tarballs.
+- **CLI v2 (`bin/cli.mjs`)**: Added `uninstall`, `--skill`, `doctor --verbose`, `lint`, `contrast`, and `tokens`.
+- **Interactive Site Reader, Craft Lab & Eval Harness**: In-site Markdown reader pages (`skills/<slug>.html`), interactive LTR/RTL/Motion/Table/Card specimen lab, cross-platform `tests/site-qa.test.mjs`, and 10-fixture `evals/` benchmark.
+
+### Fixed & Improved
+- Resolved `pwsh` fallback in Windows installation tests, CRLF drift in `.agents/plugins/marketplace.json`, literal YAML block preservation in `frontmatter.mjs`, and `data-table-design` cross-agent rule sync.
+- Refactored `scripts/site/*` to eliminate hardcoded hexes outside `:root`, fix WCAG 2.5.3 Label in Name on `#copy`, bind custom select `<label for>` triggers, convert physical CSS to logical properties, and adapt card plates for dark mode.
+- Deepened all 7 existing skill references (full WCAG 2.2 AA & ARIA widget contracts, DTCG handoff, Bento grids, sticky table wrappers, Okabe-Ito charts, `linear()` springs, native `<dialog>`, and toast queue architecture).
+
 ## [1.2.0] - 2026-12-09
 
 - Add the `data-table-design` skill and `/design-table` command for work queues, accessible tables and analytical dashboards.

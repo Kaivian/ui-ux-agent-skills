@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { getRepoRoot, readJson } from './lib/frontmatter.mjs';
+import { buildAgentAdapters } from './lib/adapters.mjs';
 
 function copyTree(src, dest) {
   if (!fs.existsSync(src)) return;
@@ -43,18 +44,22 @@ export function packageReleases(rootDir = getRepoRoot(import.meta.url)) {
   const bundles = {
     antigravity: [
       'plugin.json',
+      'hooks.json',
       'assets',
       'rules',
       'skills',
       'agents',
+      'scripts/hooks',
       'README.md',
       'LICENSE',
     ],
     'claude-code': [
       '.claude-plugin',
+      'hooks',
       'skills',
       'agents',
       'commands',
+      'scripts/hooks',
       'AGENTS.md',
       'README.md',
       'LICENSE',
@@ -77,9 +82,28 @@ export function packageReleases(rootDir = getRepoRoot(import.meta.url)) {
       'README.md',
       'LICENSE',
     ],
+    gemini: [
+      'gemini-extension.json',
+      'GEMINI.md',
+      'skills',
+      'README.md',
+      'LICENSE',
+    ],
+    copilot: [
+      'skills',
+      'README.md',
+      'LICENSE',
+    ],
+    windsurf: [
+      'skills',
+      'README.md',
+      'LICENSE',
+    ],
     universal: [
       'package.json',
       'plugin.json',
+      'hooks.json',
+      'hooks',
       '.claude-plugin',
       '.cursor-plugin',
       '.cursor',
@@ -103,12 +127,29 @@ export function packageReleases(rootDir = getRepoRoot(import.meta.url)) {
     ],
   };
 
+  const adapters = buildAgentAdapters(rootDir);
   const artifacts = [];
   for (const [bundleName, items] of Object.entries(bundles)) {
     const folderName = `${pkg.name}-${bundleName}-v${version}`;
     const bundleStage = path.join(stageRoot, folderName);
     for (const item of items) {
       copyTree(path.join(rootDir, item), path.join(bundleStage, item));
+    }
+
+    const writeAdapterFile = (relDest, content) => {
+      const dest = path.join(bundleStage, relDest);
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.writeFileSync(dest, content);
+    };
+    if (bundleName === 'gemini') {
+      for (const cmd of adapters.geminiCommands) writeAdapterFile(cmd.relDest, cmd.content);
+    } else if (bundleName === 'copilot') {
+      writeAdapterFile(path.join('.github', 'instructions', `${pkg.name}.instructions.md`), adapters.copilotInstructions);
+      for (const p of adapters.copilotPrompts) writeAdapterFile(path.join('.github', p.relDest), p.content);
+      for (const a of adapters.copilotAgents) writeAdapterFile(path.join('.github', a.relDest), a.content);
+    } else if (bundleName === 'windsurf') {
+      copyTree(path.join(rootDir, 'rules', 'AGENTS.md'), path.join(bundleStage, '.windsurf', 'rules', `${pkg.name}.md`));
+      for (const w of adapters.windsurfWorkflows) writeAdapterFile(path.join('.windsurf', w.relDest), w.content);
     }
 
     const archiveName = `${folderName}.tar.gz`;

@@ -1,0 +1,8 @@
+.shell {
+  min-height: 100vh;
+  background: #f4f5f7;
+  transition: all 250ms ease;
+}
+.shell button:focus {
+  outline: none;
+}

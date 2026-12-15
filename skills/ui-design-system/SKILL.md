@@ -6,7 +6,7 @@ metadata:
   display-name: Design systems
   summary: Build semantic themes, type scales and a consistent SVG icon vocabulary.
   author: Kaivian
-  version: "1.2.0"
+  version: "2.0.0"
   category: design-system
   tags: design-tokens, color-palette, typography, theme-management, dark-mode
 ---
@@ -48,9 +48,11 @@ Create disciplined, multi-theme design token architectures before authoring indi
    - Choose dark surface and foreground pairs deliberately. Use subtle edge highlights, tonal separation, and restrained shadows to convey elevation on a dark canvas.
    - Adjust brand accents and their foreground pairs based on measured contrast in the rendered theme.
 
-5. **Implementation Targets**
+5. **Implementation Targets & Automation**
    - Use the [semantic palette and scales](./references/tokens-and-scales.md) to define paired colors for actual surfaces and states. The optional utility mapping is for projects already using Tailwind.
    - For preference precedence, persistence, first paint, scoped overrides and portaled overlays, use [Managing theme preference and scope](./references/theme-management.md).
+   - For W3C Design Tokens JSON handoff and APCA vs. WCAG contrast tuning, see [DTCG handoff and contrast](./references/dtcg-and-handoff.md).
+   - Run the zero-dependency scripts inside this skill directory to scaffold contrast-safe tokens (`node ./scripts/generate-tokens.mjs`) or verify rendered CSS pairs (`node ./scripts/check-contrast.mjs path/to/tokens.css`).
 
 ## Verification Checklist
 

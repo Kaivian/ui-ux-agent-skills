@@ -18,5 +18,18 @@ Decide what the icon identifies. A toolbar glyph expresses an action, a status m
 
 - Check glyphs at their rendered size. Try 16px in a dense row, 20px in a standard button and 24px in navigation. Keep the clickable area sized for the input method. Give unlike logos a shared bounding box, preserve aspect ratio and compare optical size beside the label.
 - Inherit `currentColor` for functional glyphs. Preserve authored fills and strokes in multicolor brand art. Give the slot a stable inline and block size so a spinner or selected indicator can replace the glyph without moving the label.
-- Keep the accessible name on the interactive element. Hide a decorative SVG from assistive technology when the adjacent text already conveys its meaning. If a logo is the link's only content, name the link for its destination.
+- Keep the accessible name on the interactive element. Hide a decorative SVG from assistive technology (`aria-hidden="true" focusable="false"`) when the adjacent text already conveys its meaning. If a logo is the link's only content, name the link for its destination.
 - Prefer assets already shipped with the product. Bundle only the glyphs used by the view, preserve asset credits and applicable brand treatments, and keep essential controls usable while artwork loads.
+
+## RTL Mirroring & SVG Sprite Reuse
+
+- **Directional vs. Non-directional Icons**: Mirror directional icons (arrows, chevrons, back/forward, sidebar toggle, reply, undo/redo) in RTL locales, while keeping symmetric or physical-world glyphs (checkmarks, clocks, search magnifier, locks, brand logos) unmirrored.
+
+```css
+:dir(rtl) .icon--directional {
+  transform: scaleX(-1);
+}
+```
+
+- **Local SVG Sprite Pattern**: For repeated UI icons across rows or cards, define icons once inside a hidden `<svg hidden aria-hidden="true"><symbol id="icon-..." viewBox="0 0 24 24">...</symbol></svg>` and reference them via `<svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-..." /></svg>` so DOM size stays minimal and `currentColor` inheritance still works.
+- **Optical Stroke Alignment**: When pairing stroke icons with medium/bold labels (`500–600`), keep `vector-effect: non-scaling-stroke` if icons scale across `16px` and `24px` containers so lines never appear muddy at small sizes.

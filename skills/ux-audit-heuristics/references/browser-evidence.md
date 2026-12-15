@@ -46,3 +46,9 @@ Start with the `on-failure` setting above. Each step records the route, viewport
 Each run writes its own evidence directory. Link the report or relevant image and quote the decisive value. Record the active filter in the step label when it affects reproduction. For contrast on a transparent background, trace the composited surface. A failing assertion saves the available evidence and propagates the failure.
 
 For a narrow card, compare document and viewport widths and inspect the card's bounding box. For a failed save, exercise a controlled rejected response, check the draft and persistent recovery action, and capture their state. For tabs, trace Tab into the group, arrows within it and Tab out. Repeat the affected case after the fix. A screenshot alone cannot establish screen-reader announcements or WCAG conformance.
+
+## Automated Contrast, Focus Occlusion & Target Checks (v2)
+
+- Each step automatically computes `compositedBackground` (blending translucent ancestors) and `contrastRatio` on `focus` and `target`, plus `focus.focusObscured` (`occluded`, `partial`, `coveredBy`) for WCAG 2.4.11 sticky-chrome occlusion detection.
+- Pass `auditChecks: true` to `recordAudit()` (or call `inspectPageAccessibility(page)` directly) to include document landmarks, heading hierarchy, unnamed interactive controls, and WCAG 2.5.8 undersized targets (`< 24x24 CSS px` violating the spacing exception).
+- Pass the parsed `evidence.json` report to `formatAuditMarkdown(report)` to render a concise Markdown verification summary.

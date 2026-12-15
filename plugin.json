@@ -1,8 +1,8 @@
 {
   "name": "ui-ux-agent-skills",
   "displayName": "UI/UX Agent Skills",
-  "version": "1.2.0",
-  "description": "UI/UX skills for semantic themes, responsive components, data tables and dashboards, accessible feedback, CSS motion and usability reviews.",
+  "version": "2.0.0",
+  "description": "UI/UX skills for semantic themes, responsive components, forms, navigation, tables, i18n, AI UX, accessibility, CSS motion and usability reviews.",
   "author": {
     "name": "Kaivian",
     "url": "https://github.com/Kaivian"
@@ -11,8 +11,8 @@
   "repository": "https://github.com/Kaivian/ui-ux-agent-skills",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Build a responsive card with theme tokens, local SVG icons and accessible recovery states.",
-    "Audit a user flow for keyboard access, content hierarchy and actionable feedback.",
-    "Design CSS-first motion for inserting a record, including reduced motion and a filtered result."
+    "Design a multi-step checkout wizard with semantic light/dark tokens, SVG icons, draft recovery and WCAG 2.2 AA validation.",
+    "Audit an AI streaming chat and data table route for scroll sovereignty, keyboard access, Vietnamese/RTL layout safety and P0-P3 fixes.",
+    "Run static UI/UX lint and contrast verification across our frontend stylesheet, then scaffold accessible OKLCH tokens."
   ]
 }

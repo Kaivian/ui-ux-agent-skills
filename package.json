@@ -1,8 +1,8 @@
 {
   "name": "ui-ux-agent-skills",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "UI/UX skills for semantic themes, responsive components, data tables and dashboards, accessible feedback, CSS motion and usability reviews.",
+  "description": "UI/UX skills for semantic themes, responsive components, forms, navigation, tables, i18n, AI UX, accessibility, CSS motion and usability reviews.",
   "bin": {
     "ui-ux-agent-skills": "./bin/cli.mjs"
   },
@@ -11,6 +11,8 @@
     "agents/",
     "bin/",
     "commands/",
+    "hooks/",
+    "hooks.json",
     "rules/",
     "scripts/",
     "skills/",

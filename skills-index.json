@@ -2,8 +2,8 @@
   "$schema": "https://agentskills.io/schemas/skills-index-v1.json",
   "name": "ui-ux-agent-skills",
   "displayName": "UI/UX Agent Skills",
-  "version": "1.2.0",
-  "description": "UI/UX skills for semantic themes, responsive components, data tables and dashboards, accessible feedback, CSS motion and usability reviews.",
+  "version": "2.0.0",
+  "description": "UI/UX skills for semantic themes, responsive components, forms, navigation, tables, i18n, AI UX, accessibility, CSS motion and usability reviews.",
   "homepage": "https://kaivian.github.io/ui-ux-agent-skills/",
   "repository": "https://github.com/Kaivian/ui-ux-agent-skills.git",
   "license": "MIT",
@@ -69,12 +69,37 @@
         "aria",
         "keyboard-navigation"
       ],
-      "version": "1.2.0",
+      "version": "2.0.0",
       "author": "Kaivian",
       "path": "skills/a11y-wcag-audit/SKILL.md",
       "trigger": "/a11y-wcag-audit",
       "references": [
         "skills/a11y-wcag-audit/references/wcag-2-2-checklist.md"
+      ]
+    },
+    {
+      "id": "ai-interface-patterns",
+      "name": "ai-interface-patterns",
+      "displayName": "AI & streaming UX",
+      "summary": "Build predictable streaming UIs with user scroll control, tool transparency, and safe approvals.",
+      "description": "Design resilient, accessible AI and streaming user interfaces, covering token streaming, user scroll sovereignty, stop/regenerate controls, tool-call transparency, human-in-the-loop approvals, citations, and throttled aria-live announcements. Use when building chat UIs, copilots, inline AI actions, or agentic workflows.",
+      "license": "MIT",
+      "category": "ai-patterns",
+      "tags": [
+        "ai-ux",
+        "streaming",
+        "chat-ui",
+        "human-in-the-loop",
+        "aria-live",
+        "accessibility"
+      ],
+      "version": "2.0.0",
+      "author": "Kaivian",
+      "path": "skills/ai-interface-patterns/SKILL.md",
+      "trigger": "/ai-interface-patterns",
+      "references": [
+        "skills/ai-interface-patterns/references/agentic-trust-and-a11y.md",
+        "skills/ai-interface-patterns/references/streaming-and-controls.md"
       ]
     },
     {
@@ -93,13 +118,38 @@
         "filters",
         "bulk-actions"
       ],
-      "version": "1.2.0",
+      "version": "2.0.0",
       "author": "Kaivian",
       "path": "skills/data-table-design/SKILL.md",
       "trigger": "/data-table-design",
       "references": [
         "skills/data-table-design/references/analytical-screens.md",
         "skills/data-table-design/references/table-interactions.md"
+      ]
+    },
+    {
+      "id": "forms-and-flows",
+      "name": "forms-and-flows",
+      "displayName": "Forms & flows",
+      "summary": "Engineer clear multi-step flows, resilient validation, and accessible complex inputs.",
+      "description": "Design accessible single-page forms, multi-step wizards, and complex inputs (date pickers, masked fields, file dropzones, searchable comboboxes, OTP/passkeys). Use when creating onboarding, checkout, settings workflows, or fixing validation timing, draft recovery, and form conversion friction.",
+      "license": "MIT",
+      "category": "forms",
+      "tags": [
+        "forms",
+        "wizards",
+        "validation",
+        "file-upload",
+        "combobox",
+        "authentication"
+      ],
+      "version": "2.0.0",
+      "author": "Kaivian",
+      "path": "skills/forms-and-flows/SKILL.md",
+      "trigger": "/forms-and-flows",
+      "references": [
+        "skills/forms-and-flows/references/complex-inputs.md",
+        "skills/forms-and-flows/references/multi-step-wizards.md"
       ]
     },
     {
@@ -117,7 +167,7 @@
         "performance",
         "reduced-motion"
       ],
-      "version": "1.2.0",
+      "version": "2.0.0",
       "author": "Kaivian",
       "path": "skills/micro-interactions-motion/SKILL.md",
       "trigger": "/micro-interactions-motion",
@@ -125,6 +175,30 @@
         "skills/micro-interactions-motion/references/collection-insertion.md",
         "skills/micro-interactions-motion/references/motion-curves.md",
         "skills/micro-interactions-motion/references/transition-lifecycles.md"
+      ]
+    },
+    {
+      "id": "navigation-ia-search",
+      "name": "navigation-ia-search",
+      "displayName": "Navigation & search",
+      "summary": "Structure intuitive app shells, breadcrumbs, command palettes, and URL-backed search.",
+      "description": "Architect information architecture, responsive app navigation shells, breadcrumbs, command palettes (Cmd/Ctrl+K), faceted search, and URL-synchronized filter state. Use when organizing multi-page products, fixing lost context on navigation, or building search and filter experiences.",
+      "license": "MIT",
+      "category": "navigation",
+      "tags": [
+        "navigation",
+        "information-architecture",
+        "command-palette",
+        "search",
+        "url-state"
+      ],
+      "version": "2.0.0",
+      "author": "Kaivian",
+      "path": "skills/navigation-ia-search/SKILL.md",
+      "trigger": "/navigation-ia-search",
+      "references": [
+        "skills/navigation-ia-search/references/navigation-shells.md",
+        "skills/navigation-ia-search/references/search-and-command-palette.md"
       ]
     },
     {
@@ -142,7 +216,7 @@
         "rtl-support",
         "mobile-first"
       ],
-      "version": "1.2.0",
+      "version": "2.0.0",
       "author": "Kaivian",
       "path": "skills/responsive-layout-craft/SKILL.md",
       "trigger": "/responsive-layout-craft",
@@ -165,7 +239,7 @@
         "frontend-craft",
         "design-engineering"
       ],
-      "version": "1.2.0",
+      "version": "2.0.0",
       "author": "Kaivian",
       "path": "skills/ui-component-architecture/SKILL.md",
       "trigger": "/ui-component-architecture",
@@ -191,11 +265,12 @@
         "theme-management",
         "dark-mode"
       ],
-      "version": "1.2.0",
+      "version": "2.0.0",
       "author": "Kaivian",
       "path": "skills/ui-design-system/SKILL.md",
       "trigger": "/ui-design-system",
       "references": [
+        "skills/ui-design-system/references/dtcg-and-handoff.md",
         "skills/ui-design-system/references/iconography.md",
         "skills/ui-design-system/references/theme-management.md",
         "skills/ui-design-system/references/tokens-and-scales.md"
@@ -216,7 +291,7 @@
         "cognitive-load",
         "conversion"
       ],
-      "version": "1.2.0",
+      "version": "2.0.0",
       "author": "Kaivian",
       "path": "skills/ux-audit-heuristics/SKILL.md",
       "trigger": "/ux-audit-heuristics",
@@ -224,6 +299,31 @@
         "skills/ux-audit-heuristics/references/browser-evidence.md",
         "skills/ux-audit-heuristics/references/nielsen-and-cognitive-checklist.md",
         "skills/ux-audit-heuristics/references/product-decisions.md"
+      ]
+    },
+    {
+      "id": "ux-writing-i18n",
+      "name": "ux-writing-i18n",
+      "displayName": "UX writing & i18n",
+      "summary": "Write clear action-oriented microcopy and build layouts safe for global scripts and RTL.",
+      "description": "Craft clear, actionable UI microcopy and engineer layouts that survive localization, text expansion, stacked diacritics (Vietnamese, Thai), CJK scripts, and RTL bidirectional text. Use when writing CTAs, confirmations, empty/error states, or preparing interfaces for multi-language deployment.",
+      "license": "MIT",
+      "category": "ux-writing",
+      "tags": [
+        "ux-writing",
+        "microcopy",
+        "i18n",
+        "l10n",
+        "rtl",
+        "typography"
+      ],
+      "version": "2.0.0",
+      "author": "Kaivian",
+      "path": "skills/ux-writing-i18n/SKILL.md",
+      "trigger": "/ux-writing-i18n",
+      "references": [
+        "skills/ux-writing-i18n/references/i18n-and-bidi.md",
+        "skills/ux-writing-i18n/references/microcopy-and-tone.md"
       ]
     }
   ],
@@ -245,6 +345,12 @@
       "name": "ux-auditor",
       "description": "Principal UX evaluator applying Nielsen's 10 usability heuristics, cognitive laws, and flow-friction analysis with P0-P3 prioritization.",
       "path": "agents/ux-auditor.md"
+    },
+    {
+      "id": "ux-content-i18n",
+      "name": "ux-content-i18n",
+      "description": "UX writing and localization specialist for actionable microcopy, error recovery messaging, Vietnamese/CJK/Thai typography safety, and RTL/BiDi UI verification.",
+      "path": "agents/ux-content-i18n.md"
     }
   ],
   "commands": [
@@ -255,10 +361,28 @@
       "path": "commands/a11y-check.md"
     },
     {
+      "id": "ai-ux",
+      "command": "/ai-ux",
+      "description": "Design streaming AI UIs with user scroll control, stop/retry controls, tool-step disclosure, safe approvals, and throttled aria-live updates.",
+      "path": "commands/ai-ux.md"
+    },
+    {
       "id": "compose-component",
       "command": "/compose-component",
       "description": "Compose a component from semantic slots, responsive geometry and actionable interaction states.",
       "path": "commands/compose-component.md"
+    },
+    {
+      "id": "design-form",
+      "command": "/design-form",
+      "description": "Design an accessible single-page form, multi-step wizard, or complex input flow with resilient validation and recovery.",
+      "path": "commands/design-form.md"
+    },
+    {
+      "id": "design-nav",
+      "command": "/design-nav",
+      "description": "Structure app navigation, breadcrumbs, command palettes (Cmd/Ctrl+K), and URL-synced faceted search.",
+      "path": "commands/design-nav.md"
     },
     {
       "id": "design-system",
@@ -291,6 +415,12 @@
       "path": "commands/ui-audit.md"
     },
     {
+      "id": "ux-copy",
+      "command": "/ux-copy",
+      "description": "Write actionable UI microcopy and verify localization safety for text expansion, stacked diacritics, CJK, and RTL/BiDi layouts.",
+      "path": "commands/ux-copy.md"
+    },
+    {
       "id": "ux-review",
       "command": "/ux-review",
       "description": "Review task clarity, feedback and recovery, then prioritize usability fixes by user impact.",
@@ -310,7 +440,9 @@
           "**/*.jsx",
           "**/*.vue",
           "**/*.svelte",
-          "**/*.html"
+          "**/*.html",
+          "**/*.astro",
+          "**/*.mdx"
         ],
         "alwaysApply": false,
         "path": ".cursor/rules/accessibility-wcag.mdc"
@@ -325,7 +457,10 @@
           "**/*.jsx",
           "**/*.vue",
           "**/*.svelte",
-          "**/*.html"
+          "**/*.html",
+          "**/*.astro",
+          "**/*.mdx",
+          "**/*.less"
         ],
         "alwaysApply": false,
         "path": ".cursor/rules/ui-ux-craft.mdc"

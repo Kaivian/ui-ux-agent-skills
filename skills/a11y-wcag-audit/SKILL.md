@@ -6,7 +6,7 @@ metadata:
   display-name: Accessibility audits
   summary: Check focus, contrast, keyboard paths and accessible names against WCAG 2.2.
   author: Kaivian
-  version: "1.2.0"
+  version: "2.0.0"
   category: accessibility
   tags: accessibility, wcag-2-2, a11y, aria, keyboard-navigation
 ---
@@ -39,8 +39,9 @@ Accessibility is an engineering requirement, not an optional coat of paint. Favo
    - Announce dynamic async status updates (`toast`, search counts, validation summaries) via `aria-live="polite"` (or `role="alert"` / `aria-live="assertive"` for urgent errors).
    - Respect `@media (prefers-reduced-motion: reduce)` across all transitions and animations.
 
-5. **Deep Checklist**
-   - Verify widget-specific ARIA states (`combobox`, `tabs`, `dialog`, `menu`, `accordion`, `table`) against [wcag-2-2-checklist.md](./references/wcag-2-2-checklist.md).
+5. **Deep Checklist & Static Lint**
+   - Verify widget-specific ARIA states (`combobox`, `tabs`, `dialog`, `menu`, `listbox`, `tooltip`, `accordion`, `table`) against [wcag-2-2-checklist.md](./references/wcag-2-2-checklist.md).
+   - Run the zero-dependency static scanner (`node ./scripts/static-a11y-lint.mjs <target>` inside this skill directory) to catch missing `alt`, `<button>` without `type`, clickable `<div>`s, skipped headings, suppressed focus outlines, and UI emoji.
 
 ## Composed Controls and Icon Slots
 

@@ -45,6 +45,41 @@ export function listFiles(dirPath, ext) {
     .sort((a, b) => a.localeCompare(b));
 }
 
+function splitInlineArray(inner) {
+  const items = [];
+  let current = '';
+  let quote = null;
+  for (let i = 0; i < inner.length; i += 1) {
+    const ch = inner[i];
+    if (quote) {
+      if (ch === '\\' && quote === '"' && i + 1 < inner.length) {
+        current += ch + inner[i + 1];
+        i += 1;
+        continue;
+      }
+      if (ch === quote) {
+        if (quote === "'" && inner[i + 1] === "'") {
+          current += "''";
+          i += 1;
+          continue;
+        }
+        quote = null;
+      }
+      current += ch;
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+      current += ch;
+    } else if (ch === ',') {
+      if (current.trim()) items.push(current.trim());
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  if (current.trim()) items.push(current.trim());
+  return items;
+}
+
 function parseScalar(rawValue) {
   const trimmed = rawValue.trim();
   if (trimmed === 'true') return true;
@@ -60,7 +95,7 @@ function parseScalar(rawValue) {
   if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
     const inner = trimmed.slice(1, -1).trim();
     if (!inner) return [];
-    return inner.split(',').map((item) => parseScalar(item));
+    return splitInlineArray(inner).map((item) => parseScalar(item));
   }
   return trimmed;
 }
@@ -122,17 +157,32 @@ export function parseFrontmatter(markdown) {
     const rest = trimmed.slice(colonIndex + 1).trim();
 
     if (rest === '>-' || rest === '|' || rest === '>' || rest === '|-') {
+      const isLiteral = rest.startsWith('|');
       const blockLines = [];
+      let blockIndent = null;
       let j = i + 1;
       while (j < lines.length) {
         const next = lines[j];
         const nextIndent = next.length - next.trimStart().length;
         if (next.trim() && nextIndent <= indent) break;
-        blockLines.push(next.trim());
+        if (next.trim() && blockIndent === null) blockIndent = nextIndent;
+        if (!next.trim()) {
+          blockLines.push('');
+        } else {
+          blockLines.push(next.slice(Math.min(nextIndent, blockIndent ?? nextIndent)));
+        }
         j += 1;
       }
+      while (blockLines.length && blockLines[blockLines.length - 1] === '') {
+        blockLines.pop();
+      }
       i = j - 1;
-      parent.container[key] = blockLines.filter(Boolean).join(' ');
+      if (isLiteral) {
+        const joined = blockLines.join('\n');
+        parent.container[key] = rest === '|' && joined ? `${joined}\n` : joined;
+      } else {
+        parent.container[key] = blockLines.map((lineText) => lineText.trim()).filter(Boolean).join(' ');
+      }
       continue;
     }
 

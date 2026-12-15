@@ -2,6 +2,11 @@ const glyphs = {
   'design-system': '<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16Z" fill="currentColor" stroke="none"/>',
   components: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18m-11 0v11"/>',
   layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m0-10h12"/>',
+  'data-views': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/>',
+  forms: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5M8 17h3"/>',
+  navigation: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5 9h2M5 13h2"/>',
+  'ux-writing': '<path d="M4 6h16M4 12h12M4 18h8"/>',
+  'ai-patterns': '<path d="M12 3v4M12 17v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M3 12h4M17 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>',
   accessibility: '<circle cx="12" cy="5" r="2"/><path d="m4 9 8 2 8-2m-8 2v3m0 0-4 7m4-7 4 7"/>',
   motion: '<path d="m3 16 5-8m1 8 5-8m1 8 5-8"/>',
   'ux-audit': '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6m-14-11 2 2 4-4"/>',
@@ -37,7 +42,19 @@ const agentLabels = {
   windsurf: 'Windsurf',
 };
 
-const catalogOrder = ['design-system', 'components', 'layout', 'data-views', 'accessibility', 'motion', 'ux-audit'];
+const catalogOrder = [
+  'design-system',
+  'components',
+  'layout',
+  'data-views',
+  'forms',
+  'navigation',
+  'accessibility',
+  'motion',
+  'ux-writing',
+  'ai-patterns',
+  'ux-audit',
+];
 const ordinal = value => String(value).padStart(2, '0');
 const studyPath = skill => `./studies/${escapeHtml(skill.category)}.svg`;
 
@@ -52,7 +69,10 @@ function renderCard(skill, source) {
       <div class="card-body">
         <h3><a class="skill-link" href="${source}/${e(skill.path)}"><span>${e(skill.displayName)}</span>${icon('external')}</a></h3>
         <p>${e(skill.summary)}</p>
-        <code class="skill-trigger">${e(skill.trigger)}</code>
+        <div class="card-meta">
+          <code class="skill-trigger">${e(skill.trigger)}</code>
+          <a class="read-guide-link" href="./skills/${e(skill.id)}.html">Read guide${icon('arrow')}</a>
+        </div>
       </div>
       <details class="skill-details">
         <summary><span>${icon('book')}${skill.references.length} reference ${skill.references.length === 1 ? 'guide' : 'guides'}</span>${icon('chevron', 'chevron')}</summary>
@@ -103,7 +123,7 @@ function renderInstall(options, repo) {
           </div>
           <div class="code-panel">
             <pre id="install-cmd" tabindex="0"><code>${e(options[0].cmd)}</code></pre>
-            <button class="copy-button" id="copy" type="button" aria-label="Copy install command" hidden>${icon('copy')}<span id="copy-label">Copy</span></button>
+            <button class="copy-button" id="copy" type="button" hidden>${icon('copy')}<span id="copy-label">Copy</span><span class="sr-only"> install command</span></button>
           </div>
           <p class="copy-status" id="copy-status" role="status"></p>
           <noscript><details><summary>Commands for each agent</summary>${options.slice(1).map(option => `<p>${e(option.label)}</p><pre><code>${e(option.cmd)}</code></pre>`).join('')}</details></noscript>
@@ -122,12 +142,131 @@ function renderResources(title, id, glyph, items, source) {
   </section>`;
 }
 
+function renderCraftLab() {
+  return `<section class="shell section lab-section" id="lab" aria-labelledby="lab-title">
+    <div class="section-heading">
+      <h2 id="lab-title">UI/UX Craft Lab</h2>
+      <p>Exercise theme contrast, directionality, concentric geometry, loading states, and accessible sorting directly in the browser.</p>
+    </div>
+    <div class="lab-toolbar" role="group" aria-label="Specimen controls">
+      <div class="segmented-group" role="group" aria-label="Reading direction">
+        <button type="button" class="seg-btn" id="lab-dir-ltr" aria-pressed="true">LTR layout</button>
+        <button type="button" class="seg-btn" id="lab-dir-rtl" aria-pressed="false">RTL layout</button>
+      </div>
+      <button type="button" class="button button--secondary" id="lab-motion-toggle" aria-pressed="false">Simulate reduced motion</button>
+      <p class="lab-contrast-pill">WCAG AA verified pairs <span aria-hidden="true">/</span> 16:1 text <span aria-hidden="true">/</span> 4.4:1 control</p>
+    </div>
+    <div class="lab-grid" id="lab-stage" dir="ltr">
+      <article class="lab-card" aria-labelledby="lab-card-title">
+        <div class="lab-card__details">
+          <h3 id="lab-card-title">Invoice INV-2048</h3>
+          <p class="lab-card__meta">$480.00 due <time datetime="2027-01-15">15 Jan 2027</time></p>
+          <p class="lab-card__note">Concentric inset footer aligns bottom corners automatically across LTR and RTL.</p>
+        </div>
+        <div class="lab-card__footer">
+          <button type="button" class="lab-action" id="lab-action" data-state="idle">
+            <span id="lab-action-label">Save draft</span>
+          </button>
+        </div>
+        <p class="lab-status sr-only" id="lab-action-status" role="status"></p>
+      </article>
+      <div class="lab-table-card">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Sample invoice balances">
+          <table class="lab-table" id="lab-table">
+            <caption>Overdue invoices (sortable)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Invoice</th>
+                <th scope="col" aria-sort="descending"><button type="button" class="sort-btn" id="lab-sort-balance" data-sort-key="amount">Balance (USD)</button></th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-amount="1240"><th scope="row">INV-0072</th><td class="num">1,240.00</td><td>Overdue 12d</td></tr>
+              <tr data-amount="680"><th scope="row">INV-0084</th><td class="num">680.00</td><td>Overdue 5d</td></tr>
+              <tr data-amount="310"><th scope="row">INV-0091</th><td class="num">310.00</td><td>Due today</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lab-table-status" id="lab-table-status" role="status">Sorted by Balance (USD), descending.</p>
+      </div>
+    </div>
+  </section>`;
+}
+
+export function renderSkillPage(index, skill, skillHtml, referenceSections, repository) {
+  const e = escapeHtml;
+  const repo = e(repository);
+  const source = repo + '/blob/main';
+  const nav = '<a href="../index.html#skills">Skill library</a><a href="../index.html#lab">Craft lab</a><a href="../index.html#install">Install</a><a href="../index.html#commands">Reference</a>';
+  return `<a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="${e(index.displayName)} home"><img src="../logo.svg" width="34" height="34" alt="" /><span>UI/UX Agent Skills</span></a>
+      <nav class="desktop-nav" aria-label="Primary">${nav}</nav>
+      <div class="header-actions">
+        <div class="theme-control" hidden>
+          <span class="sr-only" id="theme-choice-label">Appearance</span>
+          <select id="theme-choice" aria-label="Appearance" hidden><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+        </div>
+        <a class="header-repo" href="${source}/${e(skill.path)}">Source on GitHub${icon('external')}</a>
+        <details class="mobile-nav">
+          <summary aria-label="Navigation menu">${icon('menu')}</summary>
+          <nav aria-label="Mobile navigation">${nav}<a href="${source}/${e(skill.path)}">Source on GitHub${icon('external')}</a></nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="shell section doc-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Catalog</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li aria-current="page">${e(skill.displayName)}</li>
+      </ol>
+    </nav>
+    <div class="doc-header">
+      <p class="release-line"><span class="release-dot" aria-hidden="true"></span><code>${e(skill.trigger)}</code><span class="version">${e(skill.category)}</span></p>
+      <div class="doc-actions">
+        <a class="button button--secondary" href="../index.html#skills">${icon('arrow', 'reverse')}Back to catalog</a>
+        <a class="button button--primary" href="${source}/${e(skill.path)}">Open SKILL.md${icon('external')}</a>
+      </div>
+    </div>
+    <div class="doc-layout">
+      <article class="doc-article">
+        ${skillHtml}
+        ${referenceSections.map(ref => `<section class="doc-ref" id="${e(ref.anchorId)}" aria-labelledby="${e(ref.anchorId)}-title">
+          <div class="doc-ref__bar">
+            <h2 id="${e(ref.anchorId)}-title">Reference: ${e(ref.title)}</h2>
+            <a class="text-link" href="${source}/${e(ref.path)}">View source${icon('external')}</a>
+          </div>
+          ${ref.html}
+        </section>`).join('')}
+      </article>
+      <aside class="doc-aside" aria-label="Skill metadata">
+        <h2>Skill details</h2>
+        <dl class="doc-meta">
+          <dt>Trigger</dt><dd><code>${e(skill.trigger)}</code></dd>
+          <dt>Topics</dt><dd>${skill.tags.map(e).join(', ')}</dd>
+          <dt>References</dt>
+          <dd><ul>${referenceSections.map(ref => `<li><a href="#${e(ref.anchorId)}">${e(ref.title)}</a></li>`).join('')}</ul></dd>
+        </dl>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner">
+    <div><a class="brand" href="../index.html"><img src="../logo.svg" width="34" height="34" alt="" />UI/UX Agent Skills</a>
+      <p>Maintained by <a href="${e(index.author.url)}">${e(index.author.name)}</a></p></div>
+    <nav aria-label="Project resources"><a href="../skills-index.json">Skill index</a><a href="../marketplace.json">Marketplace JSON</a><a href="${repo}/blob/main/LICENSE">${e(index.license)} license</a><a href="#main">Back to top${icon('arrow', 'up')}</a></nav>
+  </div></footer>`;
+}
+
 export function renderPage(index, installOptions, repository) {
   const e = escapeHtml;
   const repo = e(repository);
   const source = repo + '/blob/main';
   const skills = [...index.skills].sort((a, b) => catalogOrder.indexOf(a.category) - catalogOrder.indexOf(b.category));
-  const nav = '<a href="#skills">Skill library</a><a href="#workflow">Workflow</a><a href="#install">Install</a><a href="#commands">Reference</a>';
+  const nav = '<a href="#skills">Skill library</a><a href="#workflow">Workflow</a><a href="#lab">Craft lab</a><a href="#install">Install</a><a href="#commands">Reference</a>';
   const agents = index.supportedAgents.filter(id => id !== 'skills-sh');
   return `<a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
@@ -171,7 +310,7 @@ export function renderPage(index, installOptions, repository) {
         <div class="field"><label class="sr-only" for="skill-search">Search skills</label>
           <div class="search-control">${icon('search')}<input type="search" id="skill-search" placeholder="Search skills, topics, or references…" autocomplete="off" /></div></div>
         <div class="field"><label class="sr-only" for="category-filter" id="category-filter-label">Discipline</label>
-          <select id="category-filter"><option value="">All disciplines</option>${index.skills.map(skill => `<option value="${e(skill.category)}">${e(skill.displayName)}</option>`).join('')}</select></div>
+          <select id="category-filter"><option value="">All disciplines</option>${skills.map(skill => `<option value="${e(skill.category)}">${e(skill.displayName)}</option>`).join('')}</select></div>
         <span id="count" class="sr-only" role="status">${skills.length} skills</span>
       </div>
       <div class="skill-grid">${skills.map(skill => renderCard(skill, source)).join('')}</div>
@@ -188,6 +327,8 @@ export function renderPage(index, installOptions, repository) {
         <li><h3>Test the keyboard path</h3><p>Tab through the panel. Check where focus lands after a save or a validation error.</p><a href="${source}/commands/a11y-check.md"><code>/a11y-check</code>${icon('arrow')}</a></li>
       </ol>
     </div></section>
+
+    ${renderCraftLab()}
 
     ${renderInstall(installOptions, repo)}
 

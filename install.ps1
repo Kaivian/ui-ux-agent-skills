@@ -57,13 +57,16 @@ try {
   foreach ($Item in $Targets) {
     switch ($Item.Trim().ToLowerInvariant()) {
       "antigravity" {
-        $Sub = if ($Scope -eq "user") { ".gemini\config\skills" } else { ".agents\skills" }
+        $Sub = if ($Scope -eq "user") { ".gemini\config\plugins\ui-ux-agent-skills\skills" } else { ".agents\skills" }
         Copy-SkillsTo (Join-Path $BaseDir $Sub)
       }
       "codex"       { Copy-SkillsTo (Join-Path $BaseDir ".agents\skills") }
       "claude"      { Copy-SkillsTo (Join-Path $BaseDir ".claude\skills") }
       "cursor"      { Copy-SkillsTo (Join-Path $BaseDir ".cursor\skills") }
-      "gemini"      { Copy-SkillsTo (Join-Path $BaseDir ".gemini\skills") }
+      "gemini"      {
+        $Sub = if ($Scope -eq "user") { ".gemini\extensions\ui-ux-agent-skills\skills" } else { ".gemini\skills" }
+        Copy-SkillsTo (Join-Path $BaseDir $Sub)
+      }
       "copilot"     {
         $Sub = if ($Scope -eq "user") { ".copilot\skills" } else { ".github\skills" }
         Copy-SkillsTo (Join-Path $BaseDir $Sub)

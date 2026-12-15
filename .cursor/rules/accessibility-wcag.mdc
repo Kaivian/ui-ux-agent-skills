@@ -6,6 +6,8 @@ globs:
   - "**/*.vue"
   - "**/*.svelte"
   - "**/*.html"
+  - "**/*.astro"
+  - "**/*.mdx"
 alwaysApply: false
 ---
 

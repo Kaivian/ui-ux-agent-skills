@@ -216,9 +216,9 @@ export async function recordAudit(page, { task, outputDir, screenshots = 'all', 
         reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
       })));
       const focus = page.locator(':focus').last();
-      entry.focus = await focus.count() ? await focus.evaluate((el, flag) => describeElement(el, flag), true) : null;
+      entry.focus = await focus.count() ? await focus.evaluate(describeElement, true) : null;
       if (target) {
-        entry.target = await target.count() === 1 ? await target.evaluate((el) => describeElement(el, false)) : null;
+        entry.target = await target.count() === 1 ? await target.evaluate(describeElement, false) : null;
       }
     } catch (error) {
       entry.captureError = String(error.message ?? error);

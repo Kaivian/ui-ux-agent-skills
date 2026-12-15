@@ -13,7 +13,7 @@ import {
 } from '../skills/ui-design-system/scripts/check-contrast.mjs';
 import { generateTokenPack } from '../skills/ui-design-system/scripts/generate-tokens.mjs';
 import { lintDirectory, lintFile } from '../skills/a11y-wcag-audit/scripts/static-a11y-lint.mjs';
-import { formatAuditMarkdown } from '../skills/ux-audit-heuristics/scripts/browser-evidence.mjs';
+import { formatAuditMarkdown, recordAudit } from '../skills/ux-audit-heuristics/scripts/browser-evidence.mjs';
 import { buildSite } from '../scripts/build-site.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -129,6 +129,61 @@ test('formatAuditMarkdown highlights overflow, focus occlusion, and contrast war
   assert.match(md, /WCAG 2\.4\.11/);
   assert.match(md, /low contrast 2\.1:1/);
   assert.match(md, /Unnamed controls: 1/);
+});
+
+test('recordAudit serializes self-contained browser evaluation functions without Node closure leaks', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'uiux-rec-'));
+  try {
+    const fakeEl = {
+      localName: 'button',
+      id: 'save-btn',
+      parentElement: null,
+      nodeType: 1,
+      getAttribute: () => null,
+      getBoundingClientRect: () => ({ x: 10, y: 10, left: 10, top: 10, right: 110, bottom: 54, width: 100, height: 44 }),
+      contains: (other) => other === fakeEl,
+    };
+    const fakeGlobals = {
+      location: { pathname: '/test' },
+      innerWidth: 1280,
+      innerHeight: 720,
+      document: {
+        documentElement: { clientWidth: 1280, scrollWidth: 1280 },
+        elementsFromPoint: () => [fakeEl],
+      },
+      matchMedia: () => ({ matches: false }),
+      getComputedStyle: () => ({ fontSize: '16px', fontWeight: '600', color: 'rgb(23, 32, 46)', backgroundColor: 'rgb(255, 255, 255)' }),
+    };
+    const evalIsolated = (fn, ...args) => {
+      const argNames = Object.keys(fakeGlobals);
+      const argVals = Object.values(fakeGlobals);
+      const compiled = new Function(...argNames, `return (${fn.toString()})`);
+      return compiled(...argVals)(...args);
+    };
+    const fakeLocator = {
+      last: () => fakeLocator,
+      count: async () => 1,
+      evaluate: async (fn, arg) => evalIsolated(fn, fakeEl, arg),
+    };
+    const fakePage = {
+      evaluate: async (fn) => evalIsolated(fn),
+      locator: () => fakeLocator,
+      screenshot: async ({ path: out }) => fs.writeFileSync(out, 'png'),
+    };
+    const reportPath = await recordAudit(
+      fakePage,
+      { task: 'Isolated eval check', outputDir: dir, screenshots: 'on-failure' },
+      async (step) => {
+        await step('Check focus', async () => {}, fakeLocator);
+      },
+    );
+    const data = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+    assert.equal(data.steps[0].focus.id, 'save-btn');
+    assert.equal(data.steps[0].focus.focusObscured.occluded, false);
+    assert.ok(data.steps[0].target.contrastRatio > 15);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('static-a11y-lint CLI exits non-zero when errors exist in a directory', () => {

@@ -543,6 +543,26 @@ export function validateRepository(rootDir = getRepoRoot(import.meta.url)) {
     }
   }
 
+  // Validate MCP server manifests (Antigravity mcp_config.json & Claude/Cursor .mcp.json)
+  for (const mcpRel of ['mcp_config.json', '.mcp.json']) {
+    const mcpPath = path.join(rootDir, mcpRel);
+    assert(errors, fs.existsSync(mcpPath), `Missing ${mcpRel}`);
+    if (fs.existsSync(mcpPath)) {
+      const mcp = checkJson(mcpRel);
+      if (mcp) {
+        const server = mcp.mcpServers?.['ui-ux-agent-skills'];
+        assert(errors, Boolean(server && typeof server.command === 'string' && Array.isArray(server.args)),
+          `${mcpRel} must define mcpServers["ui-ux-agent-skills"] with command and args[]`);
+        const argTarget = (server?.args || []).find((a) => String(a).endsWith('.mjs'));
+        if (argTarget) {
+          const relTarget = String(argTarget).replace(/^\$\{CLAUDE_PLUGIN_ROOT\}\//, '').replace(/^\.\//, '');
+          assert(errors, fs.existsSync(path.join(rootDir, relTarget)), `${mcpRel} references missing script: ${relTarget}`);
+        }
+      }
+    }
+  }
+  checks.push('Validated MCP server manifests (mcp_config.json & .mcp.json)');
+
   // Validate skills-index.json freshness
   const indexPath = path.join(rootDir, 'skills-index.json');
   if (!fs.existsSync(indexPath)) {

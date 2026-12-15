@@ -6,7 +6,7 @@ metadata:
   display-name: Design systems
   summary: Build semantic themes, type scales and a consistent SVG icon vocabulary.
   author: Kaivian
-  version: "2.0.0"
+  version: "2.1.0"
   category: design-system
   tags: design-tokens, color-palette, typography, theme-management, dark-mode
 ---

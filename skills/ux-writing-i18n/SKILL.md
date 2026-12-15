@@ -6,7 +6,7 @@ metadata:
   display-name: UX writing & i18n
   summary: Write clear action-oriented microcopy and build layouts safe for global scripts and RTL.
   author: Kaivian
-  version: "2.0.0"
+  version: "2.1.0"
   category: ux-writing
   tags: ux-writing, microcopy, i18n, l10n, rtl, typography
 ---

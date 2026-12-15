@@ -160,6 +160,24 @@ test('CLI installer deploys user-scoped Antigravity & Gemini bundles cleanly', (
       fs.existsSync(
         path.join(
           tmpHome,
+          '.gemini/config/plugins/ui-ux-agent-skills/mcp_config.json',
+        ),
+      ),
+      true,
+    );
+    assert.equal(
+      fs.existsSync(
+        path.join(
+          tmpHome,
+          '.gemini/config/plugins/ui-ux-agent-skills/bin/mcp.mjs',
+        ),
+      ),
+      true,
+    );
+    assert.equal(
+      fs.existsSync(
+        path.join(
+          tmpHome,
           '.gemini/extensions/ui-ux-agent-skills/gemini-extension.json',
         ),
       ),

@@ -63,10 +63,10 @@ test('ui-ux-guard hook CLI handles Claude Code PostToolUse and malformed stdin g
 
 test('buildAgentAdapters generates Gemini TOML, Copilot prompt/agent, and Windsurf workflow parity', () => {
   const adapters = buildAgentAdapters(ROOT);
-  assert.equal(adapters.geminiCommands.length, 12);
-  assert.equal(adapters.copilotPrompts.length, 12);
+  assert.equal(adapters.geminiCommands.length, 13);
+  assert.equal(adapters.copilotPrompts.length, 13);
   assert.equal(adapters.copilotAgents.length, 4);
-  assert.equal(adapters.windsurfWorkflows.length, 12);
+  assert.equal(adapters.windsurfWorkflows.length, 13);
   const toml = adapters.geminiCommands.find((c) => c.relDest.endsWith('ai-ux.toml')).content.toString('utf8');
   assert.match(toml, /^description = /);
   assert.match(toml, /prompt = """/);

@@ -168,6 +168,8 @@ async function openBrowserDriver(baseUrl) {
     };
   }
 
+  if (typeof globalThis.WebSocket !== 'function') return null;
+
   const chromePath = findChromeExecutable();
   if (!chromePath) return null;
 
@@ -187,24 +189,32 @@ async function openBrowserDriver(baseUrl) {
     { stdio: ['ignore', 'ignore', 'pipe'] },
   );
 
-  const wsUrl = await new Promise((resolve, reject) => {
-    let buffer = '';
-    const timer = setTimeout(() => reject(new Error('Chrome DevTools startup timed out')), 15000);
-    chrome.stderr.on('data', (chunk) => {
-      buffer += chunk.toString();
-      const match = buffer.match(/DevTools listening on (ws:\/\/[^\s]+)/);
-      if (match) {
+  let cdp;
+  try {
+    const wsUrl = await new Promise((resolve, reject) => {
+      let buffer = '';
+      const timer = setTimeout(() => reject(new Error('Chrome DevTools startup timed out')), 15000);
+      chrome.stderr.on('data', (chunk) => {
+        buffer += chunk.toString();
+        const match = buffer.match(/DevTools listening on (ws:\/\/[^\s]+)/);
+        if (match) {
+          clearTimeout(timer);
+          resolve(match[1]);
+        }
+      });
+      chrome.once('exit', (code) => {
         clearTimeout(timer);
-        resolve(match[1]);
-      }
+        reject(new Error(`Chrome exited early: ${code}`));
+      });
     });
-    chrome.once('exit', (code) => {
-      clearTimeout(timer);
-      reject(new Error(`Chrome exited early: ${code}`));
-    });
-  });
 
-  const cdp = new CDPClient(wsUrl);
+    cdp = new CDPClient(wsUrl);
+  } catch (err) {
+    try { cdp?.close(); } catch {}
+    try { chrome.kill(); } catch {}
+    try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 }); } catch {}
+    throw err;
+  }
   const errors = [];
   const badResponses = [];
   let sessionId;
@@ -593,6 +603,20 @@ test('catalog site passes tokenization, a11y, contrast, responsive, and RTL chec
   await driver.click('#lab-action');
   await sleep(420);
   assert.equal(await driver.evaluate(`document.querySelector('#lab-action').dataset.state`), 'success');
+
+  await driver.click('#lab-brand-hue-inc');
+  const hueState = await driver.evaluate(`({
+    hueOut: document.querySelector('#lab-brand-hue-out').textContent,
+    badges: document.querySelectorAll('#lab-contrast-summary .contrast-badge').length,
+    cssCode: document.querySelector('#lab-token-output code').textContent,
+  })`);
+  assert.equal(hueState.hueOut, '240 deg');
+  assert.equal(hueState.badges, 3);
+  assert.match(hueState.cssCode, /light-dark\(/);
+  await driver.click('#lab-fmt-dtcg');
+  const dtcgOut = await driver.evaluate(`document.querySelector('#lab-token-output code').textContent`);
+  assert.equal(JSON.parse(dtcgOut).color.light['bg-canvas'].$type, 'color');
+  await driver.click('#lab-fmt-css');
 
   await driver.goto(server.url + 'skills/ui-design-system.html');
   const docMetrics = await driver.evaluate(`(() => {

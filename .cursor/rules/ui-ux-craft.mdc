@@ -25,4 +25,5 @@ Load only the skill section relevant to the change. Reuse current evidence and s
 - Prefer CSS opacity or transform for transitions. Check interruption, reduced motion and input responsiveness on route and component changes.
 - For data tables and dashboards (`data-table-design`), keep row identities, `tabular-nums`, scoped selection, and metric drill-downs intact.
 - For forms, navigation, i18n, and AI streaming (`forms-and-flows`, `navigation-ia-search`, `ux-writing-i18n`, `ai-interface-patterns`), preserve drafts on error, keep URL filter state in sync, protect stacked diacritics from tight line-height clipping, yield AI auto-scroll on upward scroll, and throttle `aria-live` announcements.
+- For design-to-code handoff (`design-to-code-handoff`), translate Figma variables and Auto Layout into semantic tokens and fluid CSS (`min-inline-size: 0`, `gap`) while completing loading, empty, error, focus, RTL, and 320px states.
 - Avoid generic decorative bloat (unmotivated neon gradients, crowded multi-badge cards, unlabeled icon grids); prioritize clarity, spacing rhythm, and contrast.

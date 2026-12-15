@@ -13,6 +13,7 @@ import {
 import { lintDirectory } from '../skills/a11y-wcag-audit/scripts/static-a11y-lint.mjs';
 import { analyzeCssTokens } from '../skills/ui-design-system/scripts/check-contrast.mjs';
 import { generateTokenPack } from '../skills/ui-design-system/scripts/generate-tokens.mjs';
+import { startMcpServer } from './mcp.mjs';
 
 const PLUGIN_ID = 'ui-ux-agent-skills';
 
@@ -77,6 +78,9 @@ function targetFiles(agent, scope, baseDir, repoRoot, selectedSkills) {
       if (user) {
         include('plugin.json', path.join(root, 'plugin.json'));
         include('hooks.json', path.join(root, 'hooks.json'));
+        include('mcp_config.json', path.join(root, 'mcp_config.json'));
+        include('bin/mcp.mjs', path.join(root, 'bin', 'mcp.mjs'));
+        include('scripts/lib/frontmatter.mjs', path.join(root, 'scripts', 'lib', 'frontmatter.mjs'));
         include('scripts/hooks/ui-ux-guard.mjs', path.join(root, 'scripts', 'hooks', 'ui-ux-guard.mjs'));
         include('assets/logo.svg', path.join(root, 'assets/logo.svg'));
       }
@@ -346,6 +350,7 @@ Usage:
   ${pkg.name} lint [path] [--json] [--strict]
   ${pkg.name} contrast <css-file> [--pair fg:bg:min] [--json]
   ${pkg.name} tokens [--brand-hue 0..360] [--neutral-hue 0..360] [--format css|tailwind|dtcg|all]
+  ${pkg.name} mcp
 
 Options:
   --agent, -a <list>   Target agent(s): all, ${SUPPORTED_AGENTS.join(', ')} (default: all)
@@ -509,6 +514,10 @@ function main() {
     }
     if (opts.command === 'tokens') {
       runTokensCommand(opts.rawArgs);
+      return;
+    }
+    if (opts.command === 'mcp') {
+      startMcpServer(repoRoot);
       return;
     }
     if (opts.command === 'doctor') {

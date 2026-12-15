@@ -2,7 +2,7 @@
   "$schema": "https://agentskills.io/schemas/skills-index-v1.json",
   "name": "ui-ux-agent-skills",
   "displayName": "UI/UX Agent Skills",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "UI/UX skills for semantic themes, responsive components, forms, navigation, tables, i18n, AI UX, accessibility, CSS motion and usability reviews.",
   "homepage": "https://kaivian.github.io/ui-ux-agent-skills/",
   "repository": "https://github.com/Kaivian/ui-ux-agent-skills.git",
@@ -69,7 +69,7 @@
         "aria",
         "keyboard-navigation"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": "Kaivian",
       "path": "skills/a11y-wcag-audit/SKILL.md",
       "trigger": "/a11y-wcag-audit",
@@ -93,7 +93,7 @@
         "aria-live",
         "accessibility"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": "Kaivian",
       "path": "skills/ai-interface-patterns/SKILL.md",
       "trigger": "/ai-interface-patterns",
@@ -118,13 +118,38 @@
         "filters",
         "bulk-actions"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": "Kaivian",
       "path": "skills/data-table-design/SKILL.md",
       "trigger": "/data-table-design",
       "references": [
         "skills/data-table-design/references/analytical-screens.md",
         "skills/data-table-design/references/table-interactions.md"
+      ]
+    },
+    {
+      "id": "design-to-code-handoff",
+      "name": "design-to-code-handoff",
+      "displayName": "Design-to-code handoff",
+      "summary": "Map design variables, Auto Layout, and variants into resilient production UI code.",
+      "description": "Translate Figma designs, design mockups, and component specs into tokenized, responsive, accessible production code. Use when converting Figma frames, variables, Auto Layout, or static mockups into CSS/React/Vue/Svelte components without copying brittle pixels or missing interactive edge states.",
+      "license": "MIT",
+      "category": "handoff",
+      "tags": [
+        "design-to-code",
+        "figma",
+        "handoff",
+        "auto-layout",
+        "variables",
+        "tokens"
+      ],
+      "version": "2.1.0",
+      "author": "Kaivian",
+      "path": "skills/design-to-code-handoff/SKILL.md",
+      "trigger": "/design-to-code-handoff",
+      "references": [
+        "skills/design-to-code-handoff/references/figma-and-tokens-handoff.md",
+        "skills/design-to-code-handoff/references/missing-states-checklist.md"
       ]
     },
     {
@@ -143,7 +168,7 @@
         "combobox",
         "authentication"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": "Kaivian",
       "path": "skills/forms-and-flows/SKILL.md",
       "trigger": "/forms-and-flows",
@@ -167,7 +192,7 @@
         "performance",
         "reduced-motion"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": "Kaivian",
       "path": "skills/micro-interactions-motion/SKILL.md",
       "trigger": "/micro-interactions-motion",
@@ -192,7 +217,7 @@
         "search",
         "url-state"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": "Kaivian",
       "path": "skills/navigation-ia-search/SKILL.md",
       "trigger": "/navigation-ia-search",
@@ -216,7 +241,7 @@
         "rtl-support",
         "mobile-first"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": "Kaivian",
       "path": "skills/responsive-layout-craft/SKILL.md",
       "trigger": "/responsive-layout-craft",
@@ -239,7 +264,7 @@
         "frontend-craft",
         "design-engineering"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": "Kaivian",
       "path": "skills/ui-component-architecture/SKILL.md",
       "trigger": "/ui-component-architecture",
@@ -247,7 +272,8 @@
         "skills/ui-component-architecture/references/component-boundaries.md",
         "skills/ui-component-architecture/references/component-states.md",
         "skills/ui-component-architecture/references/composing-components.md",
-        "skills/ui-component-architecture/references/feedback-and-recovery.md"
+        "skills/ui-component-architecture/references/feedback-and-recovery.md",
+        "skills/ui-component-architecture/references/framework-recipes.md"
       ]
     },
     {
@@ -265,7 +291,7 @@
         "theme-management",
         "dark-mode"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": "Kaivian",
       "path": "skills/ui-design-system/SKILL.md",
       "trigger": "/ui-design-system",
@@ -291,7 +317,7 @@
         "cognitive-load",
         "conversion"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": "Kaivian",
       "path": "skills/ux-audit-heuristics/SKILL.md",
       "trigger": "/ux-audit-heuristics",
@@ -317,7 +343,7 @@
         "rtl",
         "typography"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": "Kaivian",
       "path": "skills/ux-writing-i18n/SKILL.md",
       "trigger": "/ux-writing-i18n",
@@ -377,6 +403,12 @@
       "command": "/design-form",
       "description": "Design an accessible single-page form, multi-step wizard, or complex input flow with resilient validation and recovery.",
       "path": "commands/design-form.md"
+    },
+    {
+      "id": "design-handoff",
+      "command": "/design-handoff",
+      "description": "Translate a design spec, Figma frame, or static mockup into tokenized, responsive, accessible production code.",
+      "path": "commands/design-handoff.md"
     },
     {
       "id": "design-nav",

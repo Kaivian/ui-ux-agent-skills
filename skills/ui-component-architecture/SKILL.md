@@ -6,7 +6,7 @@ metadata:
   display-name: Component architecture
   summary: Compose cards, fields and actions with clear boundaries and useful feedback.
   author: Kaivian
-  version: "2.0.0"
+  version: "2.1.0"
   category: components
   tags: components, form-ux, edge-states, frontend-craft, design-engineering
 ---
@@ -34,6 +34,7 @@ Build components that feel intentionally crafted by a senior design engineer—r
    - Avoid mega-components with 25 boolean flags (`hasLeftIcon`, `showSubtitleBadge`, `footerVariant`).
    - Use named slots when the caller supplies markup. Use a finite variant when the same structure changes emphasis or density. Keep feature copy, permissions and mutations with the feature that owns them.
    - Forward native attributes, accessible names, events and focus references to the actual control. Work through the [component boundaries example](./references/component-boundaries.md) when factoring repeated UI or deciding which layer owns state and styling.
+   - For React/Next.js, Vue/Nuxt, and Svelte 5 attribute-forwarding, slot, and theme-portal specifics, see [Framework companion recipes](./references/framework-recipes.md).
 
 3. **High-Craft Form UX**
    - Keep each question and its label visible together when text wraps or the keyboard opens. Decide who needs to answer it and what the service does with the answer. For example, ask for a delivery phone number only on the fulfillment path that uses it, and explain its use there. Jarrett and Teinaki's workshop calls this inventory a question protocol. [Creating truly accessible forms, SDinGov 2024](https://www.effortmark.co.uk/workshop-accessible-forms-sdingov24/)

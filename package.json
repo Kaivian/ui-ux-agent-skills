@@ -1,10 +1,11 @@
 {
   "name": "ui-ux-agent-skills",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "module",
   "description": "UI/UX skills for semantic themes, responsive components, forms, navigation, tables, i18n, AI UX, accessibility, CSS motion and usability reviews.",
   "bin": {
-    "ui-ux-agent-skills": "./bin/cli.mjs"
+    "ui-ux-agent-skills": "./bin/cli.mjs",
+    "ui-ux-agent-skills-mcp": "./bin/mcp.mjs"
   },
   "files": [
     "assets/",
@@ -13,6 +14,8 @@
     "commands/",
     "hooks/",
     "hooks.json",
+    "mcp_config.json",
+    ".mcp.json",
     "rules/",
     "scripts/",
     "skills/",

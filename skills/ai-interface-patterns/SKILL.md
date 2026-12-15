@@ -6,7 +6,7 @@ metadata:
   display-name: AI & streaming UX
   summary: Build predictable streaming UIs with user scroll control, tool transparency, and safe approvals.
   author: Kaivian
-  version: "2.0.0"
+  version: "2.1.0"
   category: ai-patterns
   tags: ai-ux, streaming, chat-ui, human-in-the-loop, aria-live, accessibility
 ---

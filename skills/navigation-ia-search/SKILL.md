@@ -6,7 +6,7 @@ metadata:
   display-name: Navigation & search
   summary: Structure intuitive app shells, breadcrumbs, command palettes, and URL-backed search.
   author: Kaivian
-  version: "2.0.0"
+  version: "2.1.0"
   category: navigation
   tags: navigation, information-architecture, command-palette, search, url-state
 ---

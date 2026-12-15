@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [2.1.0] - 2026-12-15
+
+### Added
+- **Zero-Dependency Local MCP Server**: Added [`bin/mcp.mjs`](bin/mcp.mjs), [`mcp_config.json`](mcp_config.json), [`.mcp.json`](.mcp.json), and `ui-ux-agent-skills mcp` CLI command exposing `uiux_list_skills`, `uiux_get_skill`, `uiux_lint_ui`, `uiux_check_contrast`, `uiux_generate_tokens`, and `uiux://skills/*` resources over stdio.
+- **12th Skill & Command (`design-to-code-handoff` / `/design-handoff`)**: Covers translating Figma variables, Auto Layout frames, SVG exports, and 12 missing runtime states into production code.
+- **Framework Companion Recipes**: Added React/Next.js App Router, Vue/Nuxt, and Svelte 5 component patterns under `skills/ui-component-architecture/references/framework-recipes.md`.
+- **Live OKLCH Token & Contrast Playground**: Added interactive Brand Hue / Neutral Hue / Chroma sliders with WCAG 2.5.7 steppers, live WCAG + APCA Lc badges, and one-click CSS / Tailwind v4 / W3C DTCG JSON export in the Craft Lab.
+
+### Fixed & Improved
+- **Faster & Leak-Free GitHub CI/CD**: Fixed a Node 20 hang caused by spawning headless Chrome without checking `globalThis.WebSocket`, added `concurrency` cancellation, split `fast-checks` from a leaner 4-cell `test-matrix`, cached Playwright/Codex/Chromium tools, and added `timeout-minutes` + Pages path filtering.
+
 ## [2.0.0] - 2026-12-15
 
 ### Added

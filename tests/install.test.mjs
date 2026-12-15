@@ -28,8 +28,8 @@ function runCli(...args) {
 test('regressions in either Codex marketplace field fail validation', t => {
   const dir = scratch(t);
   for (const entry of ['.agents', '.claude-plugin', '.cursor-plugin', '.codex-plugin', '.cursor',
-    'agents', 'commands', 'hooks', 'hooks.json', 'rules', 'scripts', 'skills', 'skills-index.json',
-    'assets', 'package.json', 'plugin.json', 'gemini-extension.json', 'AGENTS.md', 'GEMINI.md']) {
+    'agents', 'bin', 'commands', 'hooks', 'hooks.json', 'mcp_config.json', '.mcp.json', 'rules', 'scripts', 'skills',
+    'skills-index.json', 'assets', 'package.json', 'plugin.json', 'gemini-extension.json', 'AGENTS.md', 'GEMINI.md']) {
     fs.cpSync(path.join(root, entry), path.join(dir, entry), { recursive: true });
   }
   const manifest = path.join(dir, '.agents/plugins/marketplace.json');

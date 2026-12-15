@@ -15,3 +15,4 @@ Use actual SVG assets for authored icons. Never use emoji in interface copy, fee
 9. **Navigation and search (`navigation-ia-search`)** — Use real `<a href>` links with `aria-current`, sync filters to the URL, and abort stale search requests cleanly.
 10. **UX writing and i18n (`ux-writing-i18n`)** — Write Verb + Object copy, tolerate `+40%` text expansion and Vietnamese/CJK/Thai line-height, and isolate mixed-direction tokens with `<bdi>`.
 11. **AI and streaming UX (`ai-interface-patterns`)** — Yield auto-scroll immediately when users scroll up, retain partial output on Stop, gate sensitive tools behind approvals, and throttle `aria-live` milestones.
+12. **Design-to-code handoff (`design-to-code-handoff`)** — Map Figma variables and Auto Layout into semantic tokens and fluid CSS rather than raw pixels, and implement missing runtime states.

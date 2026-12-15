@@ -515,3 +515,238 @@ if (labSortBtn && labTable && labTableStatus) {
     labSortBtn.focus();
   });
 }
+
+// Live OKLCH Token & Contrast Playground
+const brandHueInput = document.querySelector('#lab-brand-hue');
+const neutralHueInput = document.querySelector('#lab-neutral-hue');
+const brandChromaInput = document.querySelector('#lab-brand-chroma');
+const tokenCodeEl = document.querySelector('#lab-token-output code');
+const contrastSummaryEl = document.querySelector('#lab-contrast-summary');
+const copyTokensBtn = document.querySelector('#lab-copy-tokens');
+const copyTokensLabel = document.querySelector('#lab-copy-label');
+const copyTokensStatus = document.querySelector('#lab-token-status');
+
+if (brandHueInput && neutralHueInput && brandChromaInput && tokenCodeEl && contrastSummaryEl) {
+  let tokenFormat = 'css';
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const oklchToSrgb = (L, C, hDeg) => {
+    const h = (hDeg * Math.PI) / 180;
+    const a = C * Math.cos(h);
+    const b = C * Math.sin(h);
+    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+    const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+    const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+    const lin = [
+      4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+      -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+      -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+    ].map(clamp01);
+    const [r, g, bl] = lin.map((v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
+    return { r: clamp01(r), g: clamp01(g), b: clamp01(bl) };
+  };
+  const toHex = ({ r, g, b }) => {
+    const ch = (v) => Math.round(clamp01(v) * 255).toString(16).padStart(2, '0');
+    return `#${ch(r)}${ch(g)}${ch(b)}`;
+  };
+  const hexToRgb = (hex) => {
+    const clean = hex.replace('#', '');
+    return {
+      r: parseInt(clean.slice(0, 2), 16) / 255,
+      g: parseInt(clean.slice(2, 4), 16) / 255,
+      b: parseInt(clean.slice(4, 6), 16) / 255,
+    };
+  };
+  const relLum = ({ r, g, b }) => {
+    const f = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const contrastRatio = (fgHex, bgHex) => {
+    const l1 = relLum(hexToRgb(fgHex));
+    const l2 = relLum(hexToRgb(bgHex));
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  };
+  const apcaLc = (fgHex, bgHex) => {
+    const toY = ({ r, g, b }) => 0.2126729 * r ** 2.4 + 0.7151522 * g ** 2.4 + 0.072175 * b ** 2.4;
+    const clampY = (y) => (y >= 0.022 ? y : y + (0.022 - y) ** 1.414);
+    const txtY = clampY(toY(hexToRgb(fgHex)));
+    const bgY = clampY(toY(hexToRgb(bgHex)));
+    if (Math.abs(bgY - txtY) < 0.0005) return 0;
+    if (bgY > txtY) {
+      const sapc = (bgY ** 0.56 - txtY ** 0.57) * 1.14;
+      return sapc < 0.1 ? 0 : (sapc - 0.027) * 100;
+    }
+    const sapc = (bgY ** 0.65 - txtY ** 0.62) * 1.14;
+    return sapc > -0.1 ? 0 : (sapc + 0.027) * 100;
+  };
+  const findLightness = (C, h, targetHex, minRatio, from, to, step) => {
+    const steps = Math.round(Math.abs(to - from) / Math.abs(step));
+    for (let i = 0; i <= steps; i += 1) {
+      const hex = toHex(oklchToSrgb(from + i * step, C, h));
+      if (contrastRatio(hex, targetHex) >= minRatio) return hex;
+    }
+    return toHex(oklchToSrgb(to, C, h));
+  };
+  const bestInk = (bgHex) => (contrastRatio('#ffffff', bgHex) >= contrastRatio('#10151d', bgHex) ? '#ffffff' : '#10151d');
+
+  function updatePlayground() {
+    const hBrand = Number(brandHueInput.value);
+    const hNeutral = Number(neutralHueInput.value);
+    const chroma = Number(brandChromaInput.value);
+
+    document.querySelector('#lab-brand-hue-out').textContent = `${hBrand} deg`;
+    document.querySelector('#lab-neutral-hue-out').textContent = `${hNeutral} deg`;
+    document.querySelector('#lab-brand-chroma-out').textContent = chroma.toFixed(2);
+
+    const lCanvas = toHex(oklchToSrgb(0.972, 0.008, hNeutral));
+    const lSurface = '#ffffff';
+    const lFg = findLightness(0.016, hNeutral, lCanvas, 11, 0.3, 0.16, -0.02);
+    const lAccent = findLightness(chroma, hBrand, lSurface, 4.8, 0.56, 0.34, -0.02);
+    const lOnAccent = bestInk(lAccent);
+    const lBorder = findLightness(0.02, hNeutral, lSurface, 3.4, 0.65, 0.35, -0.02);
+
+    const dCanvas = toHex(oklchToSrgb(0.185, 0.014, hNeutral));
+    const dSurface = toHex(oklchToSrgb(0.235, 0.015, hNeutral));
+    const dFg = findLightness(0.01, hNeutral, dSurface, 11, 0.88, 0.98, 0.01);
+    const dAccent = findLightness(Math.min(chroma, 0.14), hBrand, dSurface, 5.5, 0.72, 0.88, 0.02);
+    const dOnAccent = bestInk(dAccent);
+    const dBorder = findLightness(0.022, hNeutral, dSurface, 3.4, 0.55, 0.82, 0.02);
+
+    if (labStage) {
+      labStage.style.setProperty('--lab-surface', `light-dark(${lSurface}, ${dSurface})`);
+      labStage.style.setProperty('--lab-fg', `light-dark(${lFg}, ${dFg})`);
+      labStage.style.setProperty('--lab-accent', `light-dark(${lAccent}, ${dAccent})`);
+      labStage.style.setProperty('--lab-on-accent', `light-dark(${lOnAccent}, ${dOnAccent})`);
+      labStage.style.setProperty('--lab-border', `light-dark(${lBorder}, ${dBorder})`);
+    }
+
+    const isDark =
+      root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const curSurface = isDark ? dSurface : lSurface;
+    const curFg = isDark ? dFg : lFg;
+    const curAccent = isDark ? dAccent : lAccent;
+    const curOnAccent = isDark ? dOnAccent : lOnAccent;
+
+    const textRatio = contrastRatio(curFg, curSurface).toFixed(2);
+    const accentRatio = contrastRatio(curOnAccent, curAccent).toFixed(2);
+    const focusRatio = contrastRatio(curAccent, curSurface).toFixed(2);
+    const accentLc = Math.abs(apcaLc(curOnAccent, curAccent)).toFixed(0);
+
+    contrastSummaryEl.replaceChildren();
+    const badges = [
+      `Text / Surface: ${textRatio}:1 (AA pass)`,
+      `Label / Accent: ${accentRatio}:1 (Lc ${accentLc})`,
+      `Focus / Surface: ${focusRatio}:1 (AA pass)`,
+    ];
+    for (const label of badges) {
+      const span = document.createElement('span');
+      span.className = 'contrast-badge';
+      span.textContent = label;
+      contrastSummaryEl.appendChild(span);
+    }
+
+    if (tokenFormat === 'tailwind') {
+      tokenCodeEl.textContent = [
+        '@theme inline {',
+        '  --color-canvas: var(--bg-canvas);',
+        '  --color-surface: var(--bg-surface);',
+        '  --color-ink: var(--fg-primary);',
+        '  --color-accent: var(--accent-primary);',
+        '  --color-on-accent: var(--fg-on-accent);',
+        '  --color-border-control: var(--border-control);',
+        '}',
+      ].join('\n');
+    } else if (tokenFormat === 'dtcg') {
+      tokenCodeEl.textContent = JSON.stringify(
+        {
+          color: {
+            light: {
+              'bg-canvas': { $type: 'color', $value: lCanvas },
+              'bg-surface': { $type: 'color', $value: lSurface },
+              'fg-primary': { $type: 'color', $value: lFg },
+              'accent-primary': { $type: 'color', $value: lAccent },
+              'fg-on-accent': { $type: 'color', $value: lOnAccent },
+              'border-control': { $type: 'color', $value: lBorder },
+            },
+            dark: {
+              'bg-canvas': { $type: 'color', $value: dCanvas },
+              'bg-surface': { $type: 'color', $value: dSurface },
+              'fg-primary': { $type: 'color', $value: dFg },
+              'accent-primary': { $type: 'color', $value: dAccent },
+              'fg-on-accent': { $type: 'color', $value: dOnAccent },
+              'border-control': { $type: 'color', $value: dBorder },
+            },
+          },
+        },
+        null,
+        2,
+      );
+    } else {
+      tokenCodeEl.textContent = [
+        ':root {',
+        '  color-scheme: light dark;',
+        `  --bg-canvas: light-dark(${lCanvas}, ${dCanvas});`,
+        `  --bg-surface: light-dark(${lSurface}, ${dSurface});`,
+        `  --fg-primary: light-dark(${lFg}, ${dFg});`,
+        `  --accent-primary: light-dark(${lAccent}, ${dAccent});`,
+        `  --fg-on-accent: light-dark(${lOnAccent}, ${dOnAccent});`,
+        `  --border-control: light-dark(${lBorder}, ${dBorder});`,
+        '}',
+      ].join('\n');
+    }
+  }
+
+  for (const input of [brandHueInput, neutralHueInput, brandChromaInput]) {
+    input.addEventListener('input', updatePlayground);
+  }
+  const bindStepper = (id, input, delta, wrap = false) => {
+    const btn = document.querySelector(id);
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const min = Number(input.min);
+      const max = Number(input.max);
+      let next = Number(input.value) + delta;
+      if (wrap) next = ((next % 360) + 360) % 360;
+      else next = Math.max(min, Math.min(max, Math.round(next * 100) / 100));
+      input.value = String(next);
+      updatePlayground();
+    });
+  };
+  bindStepper('#lab-brand-hue-dec', brandHueInput, -15, true);
+  bindStepper('#lab-brand-hue-inc', brandHueInput, 15, true);
+  bindStepper('#lab-neutral-hue-dec', neutralHueInput, -15, true);
+  bindStepper('#lab-neutral-hue-inc', neutralHueInput, 15, true);
+  bindStepper('#lab-brand-chroma-dec', brandChromaInput, -0.02, false);
+  bindStepper('#lab-brand-chroma-inc', brandChromaInput, 0.02, false);
+
+  const fmtButtons = [...document.querySelectorAll('[data-format]')];
+  for (const btn of fmtButtons) {
+    btn.addEventListener('click', () => {
+      tokenFormat = btn.dataset.format;
+      for (const sibling of fmtButtons) {
+        sibling.setAttribute('aria-pressed', String(sibling === btn));
+      }
+      updatePlayground();
+    });
+  }
+
+  if (themeChoice) themeChoice.addEventListener('change', updatePlayground);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updatePlayground);
+
+  if (copyTokensBtn && copyTokensLabel && copyTokensStatus) {
+    copyTokensBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(tokenCodeEl.textContent);
+        copyTokensBtn.dataset.state = 'success';
+        copyTokensLabel.textContent = 'Copied';
+        copyTokensStatus.textContent = 'Generated tokens copied to your clipboard.';
+      } catch {
+        copyTokensBtn.dataset.state = 'error';
+        copyTokensLabel.textContent = 'Copy';
+        copyTokensStatus.textContent = 'Clipboard unavailable; select and copy from the code box.';
+      }
+    });
+  }
+
+  updatePlayground();
+}

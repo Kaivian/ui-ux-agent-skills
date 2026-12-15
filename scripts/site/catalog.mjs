@@ -7,6 +7,7 @@ const glyphs = {
   navigation: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5 9h2M5 13h2"/>',
   'ux-writing': '<path d="M4 6h16M4 12h12M4 18h8"/>',
   'ai-patterns': '<path d="M12 3v4M12 17v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M3 12h4M17 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>',
+  handoff: '<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M10 12h4"/>',
   accessibility: '<circle cx="12" cy="5" r="2"/><path d="m4 9 8 2 8-2m-8 2v3m0 0-4 7m4-7 4 7"/>',
   motion: '<path d="m3 16 5-8m1 8 5-8m1 8 5-8"/>',
   'ux-audit': '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6m-14-11 2 2 4-4"/>',
@@ -53,6 +54,7 @@ const catalogOrder = [
   'motion',
   'ux-writing',
   'ai-patterns',
+  'handoff',
   'ux-audit',
 ];
 const ordinal = value => String(value).padStart(2, '0');
@@ -189,6 +191,62 @@ function renderCraftLab() {
           </table>
         </div>
         <p class="lab-table-status" id="lab-table-status" role="status">Sorted by Balance (USD), descending.</p>
+      </div>
+    </div>
+    <div class="lab-token-studio" aria-labelledby="lab-studio-title">
+      <div class="lab-studio__head">
+        <div>
+          <h3 id="lab-studio-title">OKLCH Token &amp; Contrast Playground</h3>
+          <p>Tune brand hue, neutral tint, and chroma to generate WCAG AA-verified light and dark tokens live.</p>
+        </div>
+        <div class="segmented-group" role="group" aria-label="Token output format">
+          <button type="button" class="seg-btn" id="lab-fmt-css" data-format="css" aria-pressed="true">CSS</button>
+          <button type="button" class="seg-btn" id="lab-fmt-tailwind" data-format="tailwind" aria-pressed="false">Tailwind v4</button>
+          <button type="button" class="seg-btn" id="lab-fmt-dtcg" data-format="dtcg" aria-pressed="false">DTCG JSON</button>
+        </div>
+      </div>
+      <div class="lab-sliders">
+        <div class="slider-control">
+          <div class="slider-label-row">
+            <label for="lab-brand-hue">Brand hue</label>
+            <output for="lab-brand-hue" id="lab-brand-hue-out">225 deg</output>
+          </div>
+          <div class="slider-input-row">
+            <button type="button" class="stepper-btn" id="lab-brand-hue-dec" aria-label="Decrease brand hue by 15 degrees">-</button>
+            <input type="range" id="lab-brand-hue" min="0" max="360" step="1" value="225" />
+            <button type="button" class="stepper-btn" id="lab-brand-hue-inc" aria-label="Increase brand hue by 15 degrees">+</button>
+          </div>
+        </div>
+        <div class="slider-control">
+          <div class="slider-label-row">
+            <label for="lab-neutral-hue">Neutral tint hue</label>
+            <output for="lab-neutral-hue" id="lab-neutral-hue-out">225 deg</output>
+          </div>
+          <div class="slider-input-row">
+            <button type="button" class="stepper-btn" id="lab-neutral-hue-dec" aria-label="Decrease neutral hue by 15 degrees">-</button>
+            <input type="range" id="lab-neutral-hue" min="0" max="360" step="1" value="225" />
+            <button type="button" class="stepper-btn" id="lab-neutral-hue-inc" aria-label="Increase neutral hue by 15 degrees">+</button>
+          </div>
+        </div>
+        <div class="slider-control">
+          <div class="slider-label-row">
+            <label for="lab-brand-chroma">Brand chroma</label>
+            <output for="lab-brand-chroma" id="lab-brand-chroma-out">0.16</output>
+          </div>
+          <div class="slider-input-row">
+            <button type="button" class="stepper-btn" id="lab-brand-chroma-dec" aria-label="Decrease brand chroma by 0.02">-</button>
+            <input type="range" id="lab-brand-chroma" min="0.04" max="0.24" step="0.01" value="0.16" />
+            <button type="button" class="stepper-btn" id="lab-brand-chroma-inc" aria-label="Increase brand chroma by 0.02">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="lab-contrast-bar" id="lab-contrast-summary" aria-live="polite"></div>
+      <div class="lab-output-wrap">
+        <pre class="doc-code lab-token-code" id="lab-token-output" tabindex="0"><code></code></pre>
+        <div class="lab-output-actions">
+          <button type="button" class="copy-button lab-copy-btn" id="lab-copy-tokens" data-state="idle">${icon('copy')}<span id="lab-copy-label">Copy</span><span class="sr-only"> generated tokens</span></button>
+          <p class="lab-token-status" id="lab-token-status" role="status"></p>
+        </div>
       </div>
     </div>
   </section>`;

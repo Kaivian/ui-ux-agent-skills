@@ -6,7 +6,7 @@ metadata:
   display-name: Forms & flows
   summary: Engineer clear multi-step flows, resilient validation, and accessible complex inputs.
   author: Kaivian
-  version: "2.0.0"
+  version: "2.1.0"
   category: forms
   tags: forms, wizards, validation, file-upload, combobox, authentication
 ---

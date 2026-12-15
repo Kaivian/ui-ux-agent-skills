@@ -9,33 +9,77 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  validate-and-test:
+  fast-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Validate manifests, skills, hooks, rules, and links
+        run: npm run validate
+      - name: Check skills-index.json freshness
+        run: npm run check:index
+      - name: Run UI/UX defect eval harness
+        run: node evals/run-evals.mjs
+      - name: Lint and check contrast on site assets
+        run: |
+          node bin/cli.mjs lint scripts/site --strict
+          node bin/cli.mjs contrast scripts/site/style.css
+      - name: Build static Marketplace site
+        run: npm run build:site
+
+  test-matrix:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        node: ['20', '22']
+        include:
+          - os: ubuntu-latest
+            node: '20'
+            browser: false
+          - os: ubuntu-latest
+            node: '22'
+            browser: true
+          - os: windows-latest
+            node: '22'
+            browser: false
+          - os: macos-latest
+            node: '22'
+            browser: false
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
-      - name: Validate manifests, skills, rules, and links
-        run: npm run validate
-      - name: Check skills-index.json freshness
-        run: npm run check:index
+      - name: Cache native marketplace and browser test tools
+        if: matrix.browser == true
+        id: cache-tools
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/uiux-test-tools
+            ~/.cache/ms-playwright
+          key: uiux-tools-${{ runner.os }}-v1-pw1.62.0-codex0.174.0-alpha.17
       - name: Install native marketplace and browser test tools
-        if: matrix.os == 'ubuntu-latest' && matrix.node == '22'
+        if: matrix.browser == true
         shell: bash
         run: |
-          tools_dir="$RUNNER_TEMP/uiux-test-tools"
-          npm install --prefix "$tools_dir" --no-save playwright@1.62.0 @openai/codex@0.174.0-alpha.17
-          "$tools_dir/node_modules/.bin/playwright" install --with-deps chromium
+          tools_dir="$HOME/.cache/uiux-test-tools"
+          if [ "${{ steps.cache-tools.outputs.cache-hit }}" != "true" ]; then
+            mkdir -p "$tools_dir"
+            npm install --prefix "$tools_dir" --no-save playwright@1.62.0 @openai/codex@0.174.0-alpha.17
+            "$tools_dir/node_modules/.bin/playwright" install chromium
+          fi
+          "$tools_dir/node_modules/.bin/playwright" install-deps chromium
           echo "$tools_dir/node_modules/.bin" >> "$GITHUB_PATH"
           echo "UIUX_PLAYWRIGHT_MODULE=$tools_dir/node_modules/playwright" >> "$GITHUB_ENV"
-      - name: Run unit and CLI installation tests
+      - name: Run unit, CLI, MCP, hook, eval, and browser QA tests
         run: npm test
-      - name: Build static Marketplace site
-        run: npm run build:site

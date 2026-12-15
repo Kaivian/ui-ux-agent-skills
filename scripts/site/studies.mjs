@@ -138,6 +138,20 @@ function aiPatternsStudy() {
   </g>`;
 }
 
+function handoffStudy() {
+  return `<g transform="matrix(.98 .18 -.38 .85 0 0)" stroke="#2b4f41" stroke-width="2">
+    <rect x="-118" y="-86" width="112" height="172" rx="10" fill="#70a38e"/>
+    <rect x="-112" y="-94" width="112" height="172" rx="10" fill="#dcf2e9"/>
+    <rect x="-92" y="-70" width="72" height="44" rx="5" fill="#9fd1bd"/>
+    <path d="M-92 -4h72M-92 14h52M-92 42h44" stroke="#2b4f41" stroke-width="4" stroke-linecap="round"/>
+    <path d="M6 -8h22m-8-8 8 8-8 8" fill="none" stroke="#2b4f41" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="36" y="-86" width="90" height="172" rx="10" fill="#5b8b78"/>
+    <rect x="42" y="-94" width="90" height="172" rx="10" fill="#ffffff"/>
+    <path d="M58 -60h56M58 -36h44M58 -12h52" stroke="#2b4f41" stroke-width="4" stroke-linecap="round"/>
+    <rect x="58" y="20" width="56" height="28" rx="5" fill="#70a38e"/>
+  </g>`;
+}
+
 function defaultStudy() {
   return `<g transform="matrix(.98 .2 -.4 .82 0 0)" stroke="#3e4959" stroke-width="2">
     <rect x="-108" y="-86" width="216" height="172" rx="12" fill="#8898ae"/>
@@ -152,6 +166,7 @@ const drawings = {
   'design-system': radialStudy, components: componentStudy, layout: layoutStudy,
   accessibility: accessibilityStudy, motion: motionStudy, 'ux-audit': auditStudy, 'data-views': dataTableStudy,
   forms: formsStudy, navigation: navigationStudy, 'ux-writing': uxWritingStudy, 'ai-patterns': aiPatternsStudy,
+  handoff: handoffStudy,
 };
 
 export function studySvg(category) {

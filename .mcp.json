@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ui-ux-agent-skills": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/bin/mcp.mjs"]
+    }
+  }
+}

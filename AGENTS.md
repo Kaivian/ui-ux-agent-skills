@@ -17,6 +17,7 @@ This repository provides a cross-agent UI/UX engineering toolkit compatible with
 | `navigation-ia-search` | App navigation shells, breadcrumbs, `Cmd/Ctrl+K` command palettes, URL-synced search, and stale-request cancellation. |
 | `ux-writing-i18n` | Actionable microcopy, `+40%` text expansion, stacked diacritics, `<bdi>` BiDi isolation, and `Intl.*` formatting. |
 | `ai-interface-patterns` | Streaming UIs, user scroll sovereignty, tool transparency, safe approvals, and throttled `aria-live` updates. |
+| `design-to-code-handoff` | Mapping Figma variables, Auto Layout, and static mockups to semantic tokens, intrinsic CSS, and complete edge states. |
 
 ## Core Guardrails for All Frontend Work
 

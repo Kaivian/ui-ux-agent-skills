@@ -26,6 +26,7 @@ const glyphs = {
   command: '<path d="m8 9-3 3 3 3m8-6 3 3-3 3m-2-9-4 12"/>',
   agent: '<rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M8 12h.01M16 12h.01M9 16h6"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
+  cube: '<path d="m12 2 8 4.6v9.8L12 21l-8-4.6V6.6L12 2Zm0 19v-9.6m0 0L4 6.6m8 4.8 8-4.8"/>',
 };
 
 export function icon(name, className = '') {
@@ -43,7 +44,7 @@ const agentLabels = {
   windsurf: 'Windsurf',
 };
 
-const catalogOrder = [
+export const catalogOrder = [
   'design-system',
   'components',
   'layout',
@@ -57,15 +58,17 @@ const catalogOrder = [
   'handoff',
   'ux-audit',
 ];
+
 const ordinal = value => String(value).padStart(2, '0');
 const studyPath = skill => `./studies/${escapeHtml(skill.category)}.svg`;
 
-function renderCard(skill, source) {
+function renderCard(skill, source, idx) {
   const e = escapeHtml;
   const search = [skill.name, skill.displayName, skill.description, skill.summary, ...skill.tags, ...skill.references].join(' ');
   return `<div class="skill-slot" data-category="${e(skill.category)}" data-search="${e(search.toLowerCase())}">
     <article class="skill-card">
       <div class="card-plate plate" aria-hidden="true">
+        <span class="plate-index">${ordinal(idx + 1)}</span>
         <img src="${studyPath(skill)}" width="400" height="296" loading="lazy" alt="" />
       </div>
       <div class="card-body">
@@ -90,13 +93,13 @@ function renderCard(skill, source) {
 
 function renderAtlas(skills, source) {
   const first = skills[0];
-  return `<figure class="hero-figure" aria-label="Skill atlas">
+  return `<figure class="hero-figure" id="hero-atelier" aria-label="Skill atlas">
     <div class="atlas-stage">
       <div class="atlas-bar"><span>${icon('layers')}Skill atlas</span><span id="atlas-count">01 / ${ordinal(skills.length)}</span></div>
       <img id="atlas-image" src="${studyPath(first)}" width="400" height="296" alt="" fetchpriority="high" />
       <span class="registration reg-start" aria-hidden="true"></span><span class="registration reg-end" aria-hidden="true"></span>
     </div>
-    <figcaption>
+    <figcaption class="atlas-caption">
       <a id="atlas-link" href="${source}/${escapeHtml(first.path)}"><span id="atlas-title">${escapeHtml(first.displayName)}</span>${icon('external')}</a>
       <div class="atlas-controls" hidden>
         <button type="button" id="atlas-prev" aria-label="Previous skill">${icon('arrow', 'reverse')}</button>
@@ -147,8 +150,10 @@ function renderResources(title, id, glyph, items, source) {
 function renderCraftLab() {
   return `<section class="shell section lab-section" id="lab" aria-labelledby="lab-title">
     <div class="section-heading">
-      <h2 id="lab-title">UI/UX Craft Lab</h2>
-      <p>Exercise theme contrast, directionality, concentric geometry, loading states, and accessible sorting directly in the browser.</p>
+      <div>
+        <h2 id="lab-title">UI/UX Craft Lab</h2>
+        <p>Exercise theme contrast, directionality, concentric geometry, loading states, and accessible sorting directly in the browser.</p>
+      </div>
     </div>
     <div class="lab-toolbar" role="group" aria-label="Specimen controls">
       <div class="segmented-group" role="group" aria-label="Reading direction">
@@ -252,12 +257,14 @@ function renderCraftLab() {
   </section>`;
 }
 
-export function renderSkillPage(index, skill, skillHtml, referenceSections, repository) {
+export function renderSkillPage(index, skill, skillHtml, referenceSections, repository, neighbors = {}) {
   const e = escapeHtml;
   const repo = e(repository);
   const source = repo + '/blob/main';
   const nav = '<a href="../index.html#skills">Skill library</a><a href="../index.html#lab">Craft lab</a><a href="../index.html#install">Install</a><a href="../index.html#commands">Reference</a>';
-  return `<a class="skip-link" href="#main">Skip to content</a>
+  const { prev, next } = neighbors;
+  return `<div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="../index.html" aria-label="${e(index.displayName)} home"><img src="../logo.svg" width="34" height="34" alt="" /><span>UI/UX Agent Skills</span></a>
@@ -278,15 +285,19 @@ export function renderSkillPage(index, skill, skillHtml, referenceSections, repo
   <main id="main" class="shell section doc-shell">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <ol>
-        <li><a href="../index.html">Catalog</a></li>
+        <li><a href="../index.html">Showroom</a></li>
         <li><a href="../index.html#skills">Skills</a></li>
         <li aria-current="page">${e(skill.displayName)}</li>
       </ol>
     </nav>
     <div class="doc-header">
-      <p class="release-line"><span class="release-dot" aria-hidden="true"></span><code>${e(skill.trigger)}</code><span class="version">${e(skill.category)}</span></p>
+      <div class="doc-header__meta">
+        <p class="release-line"><span class="release-dot" aria-hidden="true"></span><code>${e(skill.trigger)}</code><span class="version">${e(skill.category)}</span></p>
+        <p class="doc-header__summary">${e(skill.summary)}</p>
+      </div>
       <div class="doc-actions">
-        <a class="button button--secondary" href="../index.html#skills">${icon('arrow', 'reverse')}Back to catalog</a>
+        <button type="button" class="button button--secondary doc-copy-trigger" data-trigger="${e(skill.trigger)}">${icon('copy')}<span>Copy trigger</span></button>
+        <a class="button button--secondary" href="../index.html#skills">${icon('arrow', 'reverse')}All skills</a>
         <a class="button button--primary" href="${source}/${e(skill.path)}">Open SKILL.md${icon('external')}</a>
       </div>
     </div>
@@ -300,11 +311,19 @@ export function renderSkillPage(index, skill, skillHtml, referenceSections, repo
           </div>
           ${ref.html}
         </section>`).join('')}
+        ${(prev || next) ? `<nav class="doc-pager" aria-label="Adjacent skills">
+          ${prev ? `<a class="doc-pager__link doc-pager__prev" href="./${e(prev.id)}.html"><span class="doc-pager__eyebrow">${icon('arrow', 'reverse')}Previous discipline</span><strong>${e(prev.displayName)}</strong></a>` : '<span></span>'}
+          ${next ? `<a class="doc-pager__link doc-pager__next" href="./${e(next.id)}.html"><span class="doc-pager__eyebrow">Next discipline${icon('arrow')}</span><strong>${e(next.displayName)}</strong></a>` : ''}
+        </nav>` : ''}
       </article>
       <aside class="doc-aside" aria-label="Skill metadata">
-        <h2>Skill details</h2>
+        <div class="doc-aside__plate plate" data-category="${e(skill.category)}" aria-hidden="true">
+          <img src="../studies/${e(skill.category)}.svg" width="400" height="296" alt="" />
+        </div>
+        <h2>Skill dossier</h2>
         <dl class="doc-meta">
           <dt>Trigger</dt><dd><code>${e(skill.trigger)}</code></dd>
+          <dt>Category</dt><dd>${e(skill.category)}</dd>
           <dt>Topics</dt><dd>${skill.tags.map(e).join(', ')}</dd>
           <dt>References</dt>
           <dd><ul>${referenceSections.map(ref => `<li><a href="#${e(ref.anchorId)}">${e(ref.title)}</a></li>`).join('')}</ul></dd>
@@ -324,9 +343,10 @@ export function renderPage(index, installOptions, repository) {
   const repo = e(repository);
   const source = repo + '/blob/main';
   const skills = [...index.skills].sort((a, b) => catalogOrder.indexOf(a.category) - catalogOrder.indexOf(b.category));
-  const nav = '<a href="#skills">Skill library</a><a href="#workflow">Workflow</a><a href="#lab">Craft lab</a><a href="#install">Install</a><a href="#commands">Reference</a>';
+  const nav = '<a href="#skills">Skill library</a><a href="#workflow">Workflow</a><a href="#lab">Craft lab</a><a href="#ecosystem">Ecosystem</a><a href="#install">Install</a><a href="#commands">Reference</a>';
   const agents = index.supportedAgents.filter(id => id !== 'skills-sh');
-  return `<a class="skip-link" href="#main">Skip to content</a>
+  return `<div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="./" aria-label="${e(index.displayName)} home"><img src="./logo.svg" width="34" height="34" alt="" /><span>UI/UX Agent Skills</span></a>
@@ -345,25 +365,27 @@ export function renderPage(index, installOptions, repository) {
     </div>
   </header>
   <main id="main">
-    <section class="shell hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="release-line"><span class="release-dot" aria-hidden="true"></span>Open-source toolkit<span class="version">v${e(index.version)}</span></p>
-        <h1 id="hero-title">Design skills<br><em>for AI agents.</em></h1>
-        <p class="hero-intro">Build responsive layouts, design data tables, and review accessibility and user flows with your coding agent.</p>
-        <div class="hero-actions">
-          <a class="button button--primary" href="#skills">Explore skills${icon('arrow')}</a>
-          <a class="button button--secondary" href="#install">${icon('terminal')}Install toolkit</a>
+    <section class="hero-band" aria-labelledby="hero-title">
+      <div class="shell hero">
+        <div class="hero-copy">
+          <p class="release-line"><span class="release-dot" aria-hidden="true"></span>Open-source toolkit<span class="version">v${e(index.version)}</span></p>
+          <h1 id="hero-title">Design skills<br><em>for AI agents.</em></h1>
+          <p class="hero-intro">Build responsive layouts, design data tables, and review accessibility and user flows with your coding agent.</p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="#skills">Explore skills${icon('arrow')}</a>
+            <a class="button button--secondary" href="#install">${icon('terminal')}Install toolkit</a>
+          </div>
         </div>
+        ${renderAtlas(skills, source)}
       </div>
-      ${renderAtlas(skills, source)}
     </section>
     <div class="compat-strip"><div class="shell compat-inner">
       <p>Works with</p><ul aria-label="Supported coding agents">${agents.map(id => `<li>${e(agentLabels[id] || id)}</li>`).join('')}</ul>
     </div></div>
 
     <section class="shell section skills-section" id="skills" aria-labelledby="skills-title">
-      <div class="section-heading"><h2 id="skills-title">Skill library<span class="section-count" aria-hidden="true">${ordinal(skills.length)}</span></h2>
-        <p>Browse by discipline or search for a topic inside a skill.</p></div>
+      <div class="section-heading"><div><h2 id="skills-title">Skill library<span class="section-count" aria-hidden="true">${ordinal(skills.length)}</span></h2>
+        <p>Browse by discipline or search for a topic inside a skill.</p></div></div>
       <div class="filter-panel" hidden>
         <div class="field"><label class="sr-only" for="skill-search">Search skills</label>
           <div class="search-control">${icon('search')}<input type="search" id="skill-search" placeholder="Search skills, topics, or references…" autocomplete="off" /></div></div>
@@ -371,7 +393,7 @@ export function renderPage(index, installOptions, repository) {
           <select id="category-filter"><option value="">All disciplines</option>${skills.map(skill => `<option value="${e(skill.category)}">${e(skill.displayName)}</option>`).join('')}</select></div>
         <span id="count" class="sr-only" role="status">${skills.length} skills</span>
       </div>
-      <div class="skill-grid">${skills.map(skill => renderCard(skill, source)).join('')}</div>
+      <div class="skill-grid">${skills.map((skill, idx) => renderCard(skill, source, idx)).join('')}</div>
       <div class="empty-state" id="empty" hidden>${icon('search')}<h3>No matching skills</h3>
         <p>Try a broader search or clear your filters.</p><button class="button button--secondary" id="reset" type="button">${icon('reset')}Clear filters</button></div>
     </section>
@@ -388,10 +410,16 @@ export function renderPage(index, installOptions, repository) {
 
     ${renderCraftLab()}
 
+    <section class="ecosystem-section" id="ecosystem" aria-labelledby="ecosystem-title">
+      <div class="shell section">
+        <div class="section-heading"><div><h2 id="ecosystem-title">Plugins, MCP &amp; Guardrails</h2><p>Native manifests for 8 coding agents, 5 local MCP tools, advisory lifecycle hooks, and a 10-fixture benchmark.</p></div></div>
+      </div>
+    </section>
+
     ${renderInstall(installOptions, repo)}
 
-    <section class="shell section" id="commands" aria-labelledby="resources-title">
-      <div class="section-heading"><h2 id="resources-title">Command reference</h2><p>Open a command or specialist profile to read its instructions on GitHub.</p></div>
+    <section class="shell section reference-section" id="commands" aria-labelledby="resources-title">
+      <div class="section-heading"><div><h2 id="resources-title">Command reference</h2><p>Open a command or specialist profile to read its instructions on GitHub.</p></div></div>
       <div class="resource-grid">${renderResources('Slash commands', 'commands-title', 'command', index.commands, source)}
         ${renderResources('Specialist agents', 'agents-title', 'agent', index.agents, source)}</div>
     </section>

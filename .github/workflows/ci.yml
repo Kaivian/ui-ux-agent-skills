@@ -22,18 +22,27 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: website/package-lock.json
+      - name: Install showroom web dependencies
+        run: npm --prefix website ci
       - name: Validate manifests, skills, hooks, rules, and links
         run: npm run validate
       - name: Check skills-index.json freshness
         run: npm run check:index
+      - name: Typecheck showroom TypeScript
+        run: npm --prefix website run typecheck
       - name: Run UI/UX defect eval harness
         run: node evals/run-evals.mjs
       - name: Lint and check contrast on site assets
         run: |
           node bin/cli.mjs lint scripts/site --strict
+          node bin/cli.mjs lint website/src --strict
           node bin/cli.mjs contrast scripts/site/style.css
       - name: Build static Marketplace site
         run: npm run build:site
+      - name: Lint built static site
+        run: node bin/cli.mjs lint site-dist --strict
 
   test-matrix:
     strategy:
@@ -59,6 +68,10 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
+          cache: 'npm'
+          cache-dependency-path: website/package-lock.json
+      - name: Install showroom web dependencies
+        run: npm --prefix website ci
       - name: Cache native marketplace and browser test tools
         if: matrix.browser == true
         id: cache-tools

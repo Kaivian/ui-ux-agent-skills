@@ -638,7 +638,14 @@ test('catalog site passes tokenization, a11y, contrast, responsive, and RTL chec
   assert.ok(docMetrics.scroll <= docMetrics.client);
   await driver.goto(server.url);
 
-  // 8. Reduced motion check
+  // 8. Command palette & reduced motion check
+  await driver.click('#cmd-palette-trigger');
+  assert.equal(await driver.evaluate(`Boolean(document.querySelector('#cmd-palette')?.open)`), true);
+  await driver.pressKey('Escape');
+  await sleep(250);
+  assert.equal(await driver.evaluate(`Boolean(document.querySelector('#cmd-palette')?.open)`), false);
+  assert.ok(await driver.evaluate(`Boolean(document.querySelector('#hero-atelier'))`));
+
   await driver.setMedia({ scheme: 'light', reducedMotion: 'reduce' });
   const chevronDur = await driver.evaluate(`getComputedStyle(document.querySelector('.skill-details .chevron')).transitionDuration`);
   assert.equal(chevronDur, '0s');

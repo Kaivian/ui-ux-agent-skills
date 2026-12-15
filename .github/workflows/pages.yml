@@ -9,6 +9,7 @@ on:
       - 'commands/**'
       - 'scripts/**'
       - 'assets/**'
+      - 'website/**'
       - 'package.json'
       - 'plugin.json'
       - '.claude-plugin/**'
@@ -34,6 +35,10 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: website/package-lock.json
+      - name: Install showroom web dependencies
+        run: npm --prefix website ci
       - name: Validate repository
         run: npm run validate
       - name: Build static site

@@ -1,24 +1,113 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { getRepoRoot, readJson } from './lib/frontmatter.mjs';
-import { buildIndexData } from './generate-index.mjs';
-
-import { escapeHtml, renderPage, renderSkillPage } from './site/catalog.mjs';
-import { parseFrontmatter } from './lib/frontmatter.mjs';
+import { getRepoRoot, readJson, parseFrontmatter } from './lib/frontmatter.mjs';
+import { catalogOrder, escapeHtml, renderPage, renderSkillPage } from './site/catalog.mjs';
 import { renderMarkdownToHtml } from './lib/markdown.mjs';
 import { studySvg } from './site/studies.mjs';
+import { INSTALL_OPTIONS, syncSiteData } from './sync-site-data.mjs';
+
+function newestMtimeMs(targetPath) {
+  if (!fs.existsSync(targetPath)) return 0;
+  const stat = fs.statSync(targetPath);
+  if (stat.isFile()) return stat.mtimeMs;
+  let newest = stat.mtimeMs;
+  for (const entry of fs.readdirSync(targetPath, { withFileTypes: true })) {
+    if (entry.name === 'node_modules' || entry.name === 'dist') continue;
+    const childMtime = newestMtimeMs(path.join(targetPath, entry.name));
+    if (childMtime > newest) newest = childMtime;
+  }
+  return newest;
+}
+
+function ensureShowroomBundle(rootDir) {
+  const websiteDir = path.join(rootDir, 'website');
+  const viteBin = path.join(websiteDir, 'node_modules', 'vite', 'bin', 'vite.js');
+  if (!fs.existsSync(viteBin)) {
+    return false;
+  }
+
+  const distEntry = path.join(websiteDir, 'dist', 'assets', 'showroom.js');
+  const lockDir = path.join(websiteDir, '.vite-build.lock');
+
+  const isBuildStale = () => {
+    const distMtime = fs.existsSync(distEntry) ? fs.statSync(distEntry).mtimeMs : 0;
+    const srcMtime = Math.max(
+      newestMtimeMs(path.join(websiteDir, 'src')),
+      newestMtimeMs(path.join(websiteDir, 'vite.config.ts')),
+      newestMtimeMs(path.join(websiteDir, 'package.json')),
+    );
+    return process.env.FORCE_VITE_BUILD === '1' || distMtime === 0 || srcMtime > distMtime;
+  };
+
+  if (!isBuildStale()) {
+    return fs.existsSync(distEntry);
+  }
+
+  const sleepBuf = new Int32Array(new SharedArrayBuffer(4));
+  let acquired = false;
+  const startWait = Date.now();
+  while (!acquired) {
+    try {
+      fs.mkdirSync(lockDir);
+      acquired = true;
+    } catch (err) {
+      if (err.code !== 'EEXIST' || Date.now() - startWait > 30000) {
+        break;
+      }
+      Atomics.wait(sleepBuf, 0, 0, 80);
+    }
+  }
+
+  try {
+    if (isBuildStale()) {
+      execFileSync(process.execPath, [viteBin, 'build'], {
+        cwd: websiteDir,
+        stdio: 'inherit',
+      });
+    }
+  } finally {
+    if (acquired) {
+      fs.rmSync(lockDir, { recursive: true, force: true });
+    }
+  }
+
+  return fs.existsSync(distEntry);
+}
+
+const THEME_INIT_SCRIPT = `<script>
+    try {
+      const preference = localStorage.getItem('ui-theme');
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (preference === 'light' || preference === 'dark') {
+        document.documentElement.dataset.theme = preference;
+        if (meta) meta.setAttribute('content', preference);
+      } else if (meta) {
+        meta.setAttribute('content', 'light dark');
+      }
+    } catch { /* System colors apply when storage is unavailable. */ }
+  </script>`;
 
 export function buildSite(rootDir = getRepoRoot(import.meta.url)) {
   const outDir = path.join(rootDir, 'site-dist');
   fs.mkdirSync(outDir, { recursive: true });
 
-  const indexData = buildIndexData(rootDir);
+  const { payload } = syncSiteData(rootDir);
+  const { indexData, siteUrl, repoUrl } = payload;
   const claudeMarketplace = readJson(
     path.join(rootDir, '.claude-plugin', 'marketplace.json'),
   );
-  const siteUrl = indexData.homepage || 'https://kaivian.github.io/ui-ux-agent-skills/';
-  const repoUrl = (indexData.repository || 'https://github.com/Kaivian/ui-ux-agent-skills').replace(/\.git$/, '');
+
+  const hasShowroomBundle = ensureShowroomBundle(rootDir);
+  const outAssetsDir = path.join(outDir, 'assets');
+  fs.rmSync(outAssetsDir, { recursive: true, force: true });
+  if (hasShowroomBundle) {
+    fs.cpSync(path.join(rootDir, 'website', 'dist', 'assets'), outAssetsDir, {
+      recursive: true,
+    });
+  }
+
   for (const asset of ['style.css', 'catalog.js']) {
     fs.copyFileSync(path.join(rootDir, 'scripts', 'site', asset), path.join(outDir, asset));
   }
@@ -83,7 +172,7 @@ ${skillUrls}
     description: indexData.description,
     url: siteUrl,
     codeRepository: repoUrl,
-    programmingLanguage: ['Markdown', 'CSS', 'JavaScript'],
+    programmingLanguage: ['Markdown', 'CSS', 'TypeScript', 'JavaScript'],
     license: 'https://opensource.org/licenses/MIT',
     version: indexData.version,
     author: {
@@ -94,54 +183,20 @@ ${skillUrls}
     keywords: indexData.keywords.join(', '),
   };
 
-  const installTabs = [
-    {
-      id: 'skills-sh',
-      label: 'skills.sh (Universal)',
-      cmd: 'npx skills add Kaivian/ui-ux-agent-skills',
-    },
-    {
-      id: 'claude',
-      label: 'Claude Code',
-      cmd: '/plugin marketplace add Kaivian/ui-ux-agent-skills\n/plugin install ui-ux-agent-skills@ui-ux-agent-skills',
-    },
-    {
-      id: 'cursor',
-      label: 'Cursor',
-      cmd: 'npx github:Kaivian/ui-ux-agent-skills install --agent cursor',
-    },
-    {
-      id: 'codex',
-      label: 'OpenAI Codex',
-      cmd: 'npx github:Kaivian/ui-ux-agent-skills install --agent codex',
-    },
-    {
-      id: 'antigravity',
-      label: 'Antigravity',
-      cmd: 'npx github:Kaivian/ui-ux-agent-skills install --agent antigravity --scope user',
-    },
-    {
-      id: 'gemini',
-      label: 'Gemini CLI',
-      cmd: 'gemini extensions install https://github.com/Kaivian/ui-ux-agent-skills',
-    },
-    { id: 'copilot', label: 'GitHub Copilot', cmd: 'npx github:Kaivian/ui-ux-agent-skills install --agent copilot' },
-    { id: 'windsurf', label: 'Windsurf', cmd: 'npx github:Kaivian/ui-ux-agent-skills install --agent windsurf' },
-    {
-      id: 'all',
-      label: 'All Agents (NPX)',
-      cmd: 'npx github:Kaivian/ui-ux-agent-skills install --agent all',
-    },
-  ];
+  const entryScript = hasShowroomBundle
+    ? '<script type="module" src="./assets/showroom.js"></script>'
+    : '<script src="./catalog.js" defer></script>';
 
   const html = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>${escapeHtml(indexData.displayName)} — Cross-Agent UI/UX Skills &amp; Plugin Marketplace</title>
+  <title>${escapeHtml(indexData.displayName)} — 3D Showroom &amp; Cross-Agent Marketplace</title>
   <meta name="description" content="${escapeHtml(indexData.description)}" />
   <meta name="keywords" content="${escapeHtml(indexData.keywords.join(', '))}" />
+  <meta name="color-scheme" content="light dark" />
+  ${THEME_INIT_SCRIPT}
   <link rel="canonical" href="${escapeHtml(siteUrl)}" />
   <link rel="icon" type="image/svg+xml" href="./logo.svg" />
 
@@ -155,30 +210,27 @@ ${skillUrls}
   <meta name="twitter:description" content="${escapeHtml(indexData.description)}" />
 
   <script type="application/ld+json">${JSON.stringify(structuredData)}</script>
-  <script>
-    try {
-      const preference = localStorage.getItem('ui-theme');
-      if (preference === 'light' || preference === 'dark') {
-        document.documentElement.dataset.theme = preference;
-      }
-    } catch { /* System colors apply when storage is unavailable. */ }
-  </script>
   <link rel="preload" href="./fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./fonts/ibm-plex-mono-regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./style.css" />
-  <script src="./catalog.js" defer></script>
+  ${entryScript}
 </head>
 <body>
-  ${renderPage(indexData, installTabs, repoUrl)}
+  <div id="showroom-root">
+  ${renderPage(indexData, INSTALL_OPTIONS, repoUrl)}
+  </div>
 </body>
 </html>
 `;
 
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
 
+  const orderedSkills = [...indexData.skills].sort(
+    (a, b) => catalogOrder.indexOf(a.category) - catalogOrder.indexOf(b.category),
+  );
   const skillsOutDir = path.join(outDir, 'skills');
   fs.mkdirSync(skillsOutDir, { recursive: true });
-  for (const skill of indexData.skills) {
+  orderedSkills.forEach((skill, idx) => {
     const rawSkill = fs.readFileSync(path.join(rootDir, skill.path), 'utf8');
     const { body } = parseFrontmatter(rawSkill);
     const refMap = new Map(
@@ -220,6 +272,11 @@ ${skillUrls}
       };
     });
 
+    const neighbors = {
+      prev: idx > 0 ? orderedSkills[idx - 1] : null,
+      next: idx < orderedSkills.length - 1 ? orderedSkills[idx + 1] : null,
+    };
+
     const detailHtml = `<!doctype html>
 <html lang="en">
 <head>
@@ -227,35 +284,31 @@ ${skillUrls}
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>${escapeHtml(skill.displayName)} — ${escapeHtml(indexData.displayName)}</title>
   <meta name="description" content="${escapeHtml(skill.description)}" />
+  <meta name="color-scheme" content="light dark" />
+  ${THEME_INIT_SCRIPT}
   <link rel="icon" type="image/svg+xml" href="../logo.svg" />
-  <script>
-    try {
-      const preference = localStorage.getItem('ui-theme');
-      if (preference === 'light' || preference === 'dark') {
-        document.documentElement.dataset.theme = preference;
-      }
-    } catch {}
-  </script>
+  <link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../fonts/ibm-plex-mono-regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../style.css" />
   <script src="../catalog.js" defer></script>
 </head>
 <body>
-  ${renderSkillPage(indexData, skill, skillHtml, referenceSections, repoUrl)}
+  ${renderSkillPage(indexData, skill, skillHtml, referenceSections, repoUrl, neighbors)}
 </body>
 </html>
 `;
     fs.writeFileSync(path.join(skillsOutDir, `${skill.id}.html`), detailHtml, 'utf8');
-  }
+  });
 
-  return { outDir, indexData };
+  return { outDir, indexData, hasShowroomBundle };
 }
 
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
 ) {
-  const { outDir, indexData } = buildSite();
+  const { outDir, indexData, hasShowroomBundle } = buildSite();
   console.log(
-    `Built static Marketplace site (${indexData.skills.length} skills) at ${outDir}`,
+    `Built static Marketplace site (${indexData.skills.length} skills, showroom=${hasShowroomBundle}) at ${outDir}`,
   );
 }

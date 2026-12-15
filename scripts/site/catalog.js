@@ -1,18 +1,61 @@
 const root = document.documentElement;
 const themeChoice = document.querySelector('#theme-choice');
+const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
 
-if (themeChoice) {
-  themeChoice.value = root.dataset.theme || 'system';
-  themeChoice.closest('.theme-control').hidden = false;
-  themeChoice.addEventListener('change', () => {
-    const mode = themeChoice.value;
-    if (mode === 'system') delete root.dataset.theme;
-    else root.dataset.theme = mode;
+function applyThemePreference(mode, persist = true) {
+  if (mode === 'system') {
+    delete root.dataset.theme;
+    if (colorSchemeMeta) colorSchemeMeta.setAttribute('content', 'light dark');
+  } else {
+    root.dataset.theme = mode;
+    if (colorSchemeMeta) colorSchemeMeta.setAttribute('content', mode);
+  }
+  if (persist) {
     try {
       if (mode === 'system') localStorage.removeItem('ui-theme');
       else localStorage.setItem('ui-theme', mode);
     } catch {
       // The selected theme still applies when storage is unavailable.
+    }
+  }
+}
+
+if (themeChoice) {
+  themeChoice.value = root.dataset.theme || 'system';
+  themeChoice.closest('.theme-control').hidden = false;
+  themeChoice.addEventListener('change', () => {
+    applyThemePreference(themeChoice.value, true);
+  });
+  window.addEventListener('storage', (event) => {
+    if (event.key !== 'ui-theme') return;
+    const next = event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : 'system';
+    applyThemePreference(next, false);
+    themeChoice.value = next;
+    themeChoice.dispatchEvent(new Event('change', { bubbles: false }));
+  });
+}
+
+const scrollProgressEl = document.querySelector('.scroll-progress');
+if (scrollProgressEl && !(window.CSS?.supports?.('animation-timeline', 'scroll()'))) {
+  const updateScrollProgress = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = scrollable > 0 ? Math.max(0, Math.min(1, window.scrollY / scrollable)) : 0;
+    scrollProgressEl.style.transform = `scaleX(${ratio})`;
+  };
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+}
+
+const docCopyTrigger = document.querySelector('.doc-copy-trigger');
+if (docCopyTrigger) {
+  const labelSpan = docCopyTrigger.querySelector('span');
+  docCopyTrigger.addEventListener('click', async () => {
+    const trigger = docCopyTrigger.dataset.trigger || '';
+    try {
+      await navigator.clipboard.writeText(trigger);
+      if (labelSpan) labelSpan.textContent = 'Copied trigger';
+    } catch {
+      if (labelSpan) labelSpan.textContent = trigger;
     }
   });
 }

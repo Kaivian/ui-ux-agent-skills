@@ -5,9 +5,12 @@ coverage/
 .tmp/
 qa/chrome-*/
 qa/*.png
+website/dist/
+website/src/generated/
 
 # Node / Python caches
 node_modules/
+website/node_modules/
 __pycache__/
 *.pyc
 .npm/

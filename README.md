@@ -177,16 +177,18 @@ Both **Google Antigravity** ([`hooks.json`](./hooks.json), shipped with `"enable
 
 ## Local Validation, Evals & Testing
 
-Requires **Node.js >= 20** (zero `npm install` needed):
+Core CLI, MCP server, and validation scripts require **Node.js >= 20** with zero root dependencies. To build or develop the interactive 3D Showroom (`website/`), install its frontend dependencies once:
 
 ```bash
-npm run dev           # Build and preview site + docs reader + Craft Lab locally (http://127.0.0.1:7100)
-npm run validate      # Validate manifests, hooks, frontmatter, anchors, zero-emoji, LF endings & index parity
-npm run check:index   # Verify skills-index.json matches repository contents
-npm test              # Run unit, CLI v2, hook, eval harness, and live browser site QA tests
-node evals/run-evals.mjs # Run the 10-fixture UI/UX defect detection benchmark
-npm run build:site    # Generate static SEO site + skill reader pages in site-dist/
-npm run package       # Build all 8 per-agent release tarballs + SHA256SUMS.txt in dist/
+npm --prefix website install   # Install React 19, Three.js, R3F/Drei, Motion & GSAP for the 3D Showroom
+npm run dev                    # Build and preview 3D Showroom + docs reader + Craft Lab (http://127.0.0.1:7100)
+npm --prefix website run dev   # Optional Vite HMR dev mode for frontend editing
+npm run validate               # Validate manifests, hooks, frontmatter, anchors, zero-emoji, LF endings & index parity
+npm run check:index            # Verify skills-index.json matches repository contents
+npm test                       # Run unit, CLI v2, hook, eval harness, and live browser site QA tests
+node evals/run-evals.mjs       # Run the 10-fixture UI/UX defect detection benchmark
+npm run build:site             # Generate static SEO site + 3D Showroom + skill reader pages in site-dist/
+npm run package                # Build all 8 per-agent release tarballs + SHA256SUMS.txt in dist/
 ```
 
 ---

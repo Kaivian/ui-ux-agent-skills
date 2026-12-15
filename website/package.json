@@ -7,7 +7,7 @@
     "sync-data": "node ../scripts/sync-site-data.mjs",
     "dev": "npm run sync-data && vite",
     "build": "npm run sync-data && vite build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "npm run sync-data && tsc --noEmit"
   },
   "dependencies": {
     "@react-three/drei": "^10.0.5",

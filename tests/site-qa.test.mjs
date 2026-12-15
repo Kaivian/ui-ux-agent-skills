@@ -12,6 +12,17 @@ import { buildSite } from '../scripts/build-site.mjs';
 const require = createRequire(import.meta.url);
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+// Poll a page expression until it returns the expected value, so assertions
+// tolerate slow CI runners instead of relying on fixed delays.
+async function waitForValue(driver, expression, expected, timeoutMs = 5000) {
+  const deadline = Date.now() + timeoutMs;
+  let value = await driver.evaluate(expression);
+  while (value !== expected && Date.now() < deadline) {
+    await sleep(50);
+    value = await driver.evaluate(expression);
+  }
+  return value;
+}
 
 const MIME_TYPES = {
   '.css': 'text/css; charset=utf-8',
@@ -430,7 +441,7 @@ test('catalog site passes tokenization, a11y, contrast, responsive, and RTL chec
     navigator.clipboard.writeText = () => new Promise(r => { window.__resolveCopy = r; });
     document.querySelector('#copy').click();
   })()`);
-  await sleep(30);
+  await waitForValue(driver, `document.querySelector('#copy').dataset.state`, 'loading');
   const loadingState = await driver.evaluate(`(() => {
     const btn = document.querySelector('#copy');
     return {
@@ -446,7 +457,7 @@ test('catalog site passes tokenization, a11y, contrast, responsive, and RTL chec
   assert.equal(loadingState.width, copyMetrics.width);
 
   await driver.evaluate(`window.__resolveCopy()`);
-  await sleep(30);
+  await waitForValue(driver, `document.querySelector('#copy').dataset.state`, 'success');
   const successState = await driver.evaluate(`(() => {
     const btn = document.querySelector('#copy');
     return {
@@ -465,7 +476,7 @@ test('catalog site passes tokenization, a11y, contrast, responsive, and RTL chec
     navigator.clipboard.writeText = () => Promise.reject(new Error('denied'));
     document.querySelector('#copy').click();
   })()`);
-  await sleep(30);
+  await waitForValue(driver, `document.querySelector('#copy').dataset.state`, 'error');
   const errorState = await driver.evaluate(`({
     state: document.querySelector('#copy').dataset.state,
     tone: document.querySelector('#copy-status').dataset.tone,
@@ -601,8 +612,7 @@ test('catalog site passes tokenization, a11y, contrast, responsive, and RTL chec
   assert.deepEqual(toggledSort, { sort: 'ascending', firstRow: 'INV-0091', focused: 'lab-sort-balance' });
 
   await driver.click('#lab-action');
-  await sleep(420);
-  assert.equal(await driver.evaluate(`document.querySelector('#lab-action').dataset.state`), 'success');
+  assert.equal(await waitForValue(driver, `document.querySelector('#lab-action').dataset.state`, 'success'), 'success');
 
   await driver.click('#lab-brand-hue-inc');
   const hueState = await driver.evaluate(`({

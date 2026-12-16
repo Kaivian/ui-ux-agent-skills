@@ -75,7 +75,7 @@ jobs:
       - name: Cache native marketplace and browser test tools
         if: matrix.browser == true
         id: cache-tools
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cache/uiux-test-tools

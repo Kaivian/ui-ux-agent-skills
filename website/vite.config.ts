@@ -32,9 +32,16 @@ function showroomAssetsDevPlugin() {
           res.end(fs.readFileSync(path.join(repoRoot, 'scripts', 'site', 'style.css')));
           return;
         }
-        if (rawUrl === '/logo.svg') {
-          res.setHeader('Content-Type', 'image/svg+xml');
-          res.end(fs.readFileSync(path.join(repoRoot, 'assets', 'logo.svg')));
+        const iconTypes: Record<string, string> = {
+          '/logo.svg': 'image/svg+xml',
+          '/favicon.ico': 'image/x-icon',
+          '/favicon-32.png': 'image/png',
+          '/apple-touch-icon.png': 'image/png',
+          '/icon-512.png': 'image/png',
+        };
+        if (iconTypes[rawUrl]) {
+          res.setHeader('Content-Type', iconTypes[rawUrl]);
+          res.end(fs.readFileSync(path.join(repoRoot, 'assets', rawUrl.slice(1))));
           return;
         }
         if (rawUrl === '/skills-index.json') {

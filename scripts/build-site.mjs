@@ -120,10 +120,10 @@ export function buildSite(rootDir = getRepoRoot(import.meta.url)) {
     recursive: true,
   });
 
-  fs.copyFileSync(
-    path.join(rootDir, 'assets', 'logo.svg'),
-    path.join(outDir, 'logo.svg'),
-  );
+  // Repo logo plus raster fallbacks for browsers without SVG favicon support.
+  for (const iconFile of ['logo.svg', 'favicon.ico', 'favicon-32.png', 'apple-touch-icon.png', 'icon-512.png']) {
+    fs.copyFileSync(path.join(rootDir, 'assets', iconFile), path.join(outDir, iconFile));
+  }
   fs.writeFileSync(
     path.join(outDir, 'skills-index.json'),
     `${JSON.stringify(indexData, null, 2)}\n`,
@@ -198,13 +198,15 @@ ${skillUrls}
   <meta name="color-scheme" content="light dark" />
   ${THEME_INIT_SCRIPT}
   <link rel="canonical" href="${escapeHtml(siteUrl)}" />
+  <link rel="icon" href="./favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="${escapeHtml(indexData.displayName)} — Universal UI/UX Agent Plugin" />
   <meta property="og:description" content="${escapeHtml(indexData.description)}" />
   <meta property="og:url" content="${escapeHtml(siteUrl)}" />
-  <meta property="og:image" content="${escapeHtml(siteUrl)}logo.svg" />
+  <meta property="og:image" content="${escapeHtml(siteUrl)}icon-512.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="${escapeHtml(indexData.displayName)}" />
   <meta name="twitter:description" content="${escapeHtml(indexData.description)}" />
@@ -286,7 +288,9 @@ ${skillUrls}
   <meta name="description" content="${escapeHtml(skill.description)}" />
   <meta name="color-scheme" content="light dark" />
   ${THEME_INIT_SCRIPT}
+  <link rel="icon" href="../favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="../logo.svg" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="preload" href="../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../fonts/ibm-plex-mono-regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../style.css" />

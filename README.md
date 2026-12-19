@@ -19,6 +19,8 @@
     <a href="#quick-install"><strong>Quick Install</strong></a> &middot;
     <a href="#skills-catalog"><strong>Skills Catalog</strong></a> &middot;
     <a href="#cli-tooling-and-advisory-hooks"><strong>CLI &amp; Hooks</strong></a> &middot;
+    <a href="https://github.com/Kaivian/ui-ux-agent-skills/discussions"><strong>Discussions</strong></a> &middot;
+    <a href="./CONTRIBUTING.md"><strong>Contribute</strong></a> &middot;
     <a href="#marketplace-publishing"><strong>Marketplace Guide</strong></a>
   </p>
 </div>

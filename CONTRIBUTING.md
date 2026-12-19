@@ -2,6 +2,19 @@
 
 Thank you for helping make AI coding agents better at UI/UX engineering!
 
+## Start here
+
+- Ask a [question](https://github.com/Kaivian/ui-ux-agent-skills/discussions/categories/q-a), share an [idea](https://github.com/Kaivian/ui-ux-agent-skills/discussions/categories/ideas) or [show what you built](https://github.com/Kaivian/ui-ux-agent-skills/discussions/categories/show-and-tell).
+- [Report a bug or propose a skill](https://github.com/Kaivian/ui-ux-agent-skills/issues/new/choose). For sensitive issues, [report a vulnerability privately](https://github.com/Kaivian/ui-ux-agent-skills/security/advisories/new).
+- Browse [good first issues](https://github.com/Kaivian/ui-ux-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or start with a small documentation fix. Follow the [code of conduct](./CODE_OF_CONDUCT.md).
+
+## Send a change
+
+1. Fork the repository, clone your fork and create a branch from the latest `main`.
+2. Make one focused change. Use Node.js 22 and run `npm --prefix website ci` to install the website dependencies.
+3. Run the checks below, push your branch to your fork and open a pull request targeting `Kaivian/ui-ux-agent-skills:main`.
+4. Explain what changed and how you tested it. For visual changes, include before and after screenshots. First-time contributors may need a maintainer to approve the CI run.
+
 ## Repository Design Principles
 
 1. **Zero External Dependencies**: Tooling runs on pure Node.js (`>=20`) so plugin caching across Claude Code, Cursor, Codex, and Antigravity stays fast and dependency-free.

@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question
+    url: https://github.com/Kaivian/ui-ux-agent-skills/discussions/categories/q-a
+    about: Get help installing or using skills with your coding agent.
+  - name: Discuss an idea
+    url: https://github.com/Kaivian/ui-ux-agent-skills/discussions/categories/ideas
+    about: Gather feedback before starting a larger change.
+  - name: Report a vulnerability privately
+    url: https://github.com/Kaivian/ui-ux-agent-skills/security/advisories/new
+    about: Share sensitive details with maintainers in private.

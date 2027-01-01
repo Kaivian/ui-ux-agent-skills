@@ -14,6 +14,8 @@
     <a href="https://agentskills.io"><img src="https://img.shields.io/badge/standard-agentskills.io-6366f1.svg" alt="agentskills.io standard" /></a>
   </p>
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/kaivian-ui-ux-agent-skills-yguhfm?v=b25542f0f8083664ef977ca1cc06ccbe)](https://m8ven.ai/mcp/kaivian-ui-ux-agent-skills-yguhfm?s=readme)
+
   <p>
     <a href="https://kaivian.github.io/ui-ux-agent-skills/"><strong>Live Marketplace, Craft Lab &amp; Docs</strong></a> &middot;
     <a href="#quick-install"><strong>Quick Install</strong></a> &middot;

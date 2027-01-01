@@ -55,6 +55,13 @@ const TOOLS = [
   {
     name: 'uiux_list_skills',
     description: 'List bundled UI/UX agent skills, categories, triggers, and available reference guides.',
+    annotations: {
+      title: 'List UI/UX Skills',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -66,6 +73,13 @@ const TOOLS = [
   {
     name: 'uiux_get_skill',
     description: 'Read a skill SKILL.md or one of its reference markdown guides by slug.',
+    annotations: {
+      title: 'Get UI/UX Skill Guide',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       required: ['skill'],
@@ -78,6 +92,13 @@ const TOOLS = [
   {
     name: 'uiux_lint_ui',
     description: 'Run static accessibility, semantic HTML, and CSS token hygiene checks on a file/directory or inline snippet.',
+    annotations: {
+      title: 'Lint UI Accessibility & CSS',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -90,6 +111,13 @@ const TOOLS = [
   {
     name: 'uiux_check_contrast',
     description: 'Evaluate WCAG 2.2 AA and APCA Lc color contrast for light and dark CSS custom property tokens.',
+    annotations: {
+      title: 'Check WCAG & APCA Contrast',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {
@@ -106,6 +134,13 @@ const TOOLS = [
   {
     name: 'uiux_generate_tokens',
     description: 'Generate WCAG AA/AAA verified OKLCH light/dark semantic tokens for CSS, Tailwind v4, and W3C DTCG JSON.',
+    annotations: {
+      title: 'Generate OKLCH Design Tokens',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       properties: {

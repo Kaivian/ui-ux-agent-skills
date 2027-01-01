@@ -17,6 +17,12 @@ test('MCP server handles initialize, tools/list, all 5 tools, resources, and pat
 
   const toolsList = await handleJsonRpcMessage({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, ROOT);
   assert.equal(toolsList.result.tools.length, 5);
+  for (const tool of toolsList.result.tools) {
+    assert.equal(tool.annotations?.readOnlyHint, true, `${tool.name} missing readOnlyHint: true`);
+    assert.equal(tool.annotations?.destructiveHint, false, `${tool.name} missing destructiveHint: false`);
+    assert.equal(tool.annotations?.idempotentHint, true, `${tool.name} missing idempotentHint: true`);
+    assert.equal(tool.annotations?.openWorldHint, false, `${tool.name} missing openWorldHint: false`);
+  }
 
   const listed = await handleJsonRpcMessage({
     jsonrpc: '2.0',

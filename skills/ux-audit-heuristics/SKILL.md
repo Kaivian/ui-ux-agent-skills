@@ -6,7 +6,7 @@ metadata:
   display-name: UX heuristics
   summary: Trace task failures, interpret drop-off and test whether people can make informed choices.
   author: Kaivian
-  version: "2.2.0"
+  version: "2.2.1"
   category: ux-audit
   tags: ux-audit, heuristics, usability, cognitive-load, conversion
 ---

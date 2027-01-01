@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "ui-ux-agent-skills",
-      "version": "2.2.0",
+      "version": "2.2.1",
       "description": "UI/UX skills for semantic themes, responsive components, data tables and dashboards, accessible feedback, CSS motion and usability reviews.",
       "source": {
         "source": "local",

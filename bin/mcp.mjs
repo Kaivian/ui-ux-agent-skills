@@ -28,7 +28,7 @@ function readPluginVersion(repoRoot) {
       } catch { /* fallback to next manifest */ }
     }
   }
-  return '2.2.0';
+  return '2.2.1';
 }
 
 function loadSkillsCatalog(repoRoot) {

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [2.2.1] - 2027-01-01
+
+### Added
+- **MCP Tool Annotations**: Added explicit `title`, `readOnlyHint`, `destructiveHint`, `idempotentHint`, and `openWorldHint` annotations to all 5 tools in `bin/mcp.mjs`, verified by `tests/mcp.test.mjs`.
+- **M8ven Verified Publisher Badge**: Added the live M8ven Trust Index verification badge to `README.md`.
+
 ## [2.2.0] - 2027-01-01
 
 ### Added

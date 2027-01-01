@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [2.2.0] - 2027-01-01
+
+### Added
+- **3D Showroom & Plugin Ecosystem Site**: Rebuilt the Marketplace site as an interactive 3D Showroom using React 19, Three.js / R3F, Motion, and React Bits with live plugin manifest inspection, MCP tool previews, and eval fixture explorer.
+- **Favicon Fallbacks & Social Preview Assets**: Shipped `.ico`, PNG, and Apple Touch icon fallbacks plus social preview assets for richer link sharing.
+
+### Fixed & Improved
+- **Homepage First Impression & SEO Parity**: Elevated the core inventory (**12 specialized skills, 13 slash commands, 4 specialist agents, and 7+ coding platforms**) into above-the-fold hero cards, headline copy, static SSR HTML, and Open Graph / Twitter metadata.
+- **Streamlined Quick Install**: Simplified `README.md` and the site Install Console to lead with the single recommended `npx skills add Kaivian/ui-ux-agent-skills` route while grouping alternative installation methods in a collapsible `<details>` section.
+- **Community & CI Reliability**: Added Discussions/PR contributor guidance, upgraded `actions/cache` to v6, synced site data before TypeScript checks, and hardened async state polling in live browser QA tests.
+
 ## [2.1.0] - 2026-12-15
 
 ### Added

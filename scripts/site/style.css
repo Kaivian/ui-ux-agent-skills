@@ -355,6 +355,7 @@ summary::-webkit-details-marker { display: none; }
 }
 .release-line {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: .65rem;
   padding: .3rem .75rem;
@@ -368,10 +369,10 @@ summary::-webkit-details-marker { display: none; }
 
 h1 {
   margin-block: clamp(1.2rem, 2.4vw, 1.85rem) 1.15rem;
-  font-size: clamp(3.1rem, 6.8vw, 6.25rem);
+  font-size: clamp(2.45rem, 4.9vw, 4.55rem);
   font-weight: 560;
-  letter-spacing: -.075em;
-  line-height: .97;
+  letter-spacing: -.06em;
+  line-height: 1.02;
 }
 .hero-line { display: block; overflow: hidden; }
 .hero-line__inner { display: block; }
@@ -379,15 +380,16 @@ h1 em {
   color: var(--accent-text);
   font-family: var(--font-editorial);
   font-weight: 400;
-  letter-spacing: -.062em;
+  letter-spacing: -.045em;
   font-style: italic;
 }
 .hero-intro {
   color: var(--fg-secondary);
-  max-inline-size: 42ch;
+  max-inline-size: 50ch;
   font-size: clamp(1rem, 1.3vw, 1.16rem);
   line-height: 1.62;
 }
+.hero-intro strong { color: var(--fg-primary); font-weight: 600; }
 .hero-actions { flex-wrap: wrap; gap: .65rem; margin-block-start: clamp(1.35rem, 2.4vw, 2rem); }
 
 .button { padding: .62rem 1.08rem; font-size: .92rem; min-block-size: 2.9rem; }
@@ -398,15 +400,33 @@ h1 em {
 .hero-metrics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .85rem 1.25rem;
-  margin-block-start: clamp(1.6rem, 3vw, 2.4rem);
-  padding-block-start: 1.25rem;
-  border-block-start: 1px solid var(--border-subtle);
+  gap: .65rem;
+  margin-block: clamp(1.15rem, 2vw, 1.5rem) 0;
 }
-.hero-metric { display: grid; min-inline-size: 0; }
-.hero-metric dd { margin: 0; display: grid; gap: .15rem; min-inline-size: 0; }
-.hero-metric strong { font-size: 1.35rem; font-weight: 650; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.hero-metric span { font-family: var(--font-mono); font-size: .78rem; color: var(--fg-secondary); white-space: nowrap; }
+.hero-metric {
+  display: grid;
+  min-inline-size: 0;
+  padding: .7rem .85rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+.hero-metric dd { margin: 0; display: grid; gap: .2rem; min-inline-size: 0; }
+.hero-metric strong {
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  font-weight: 650;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  color: var(--fg-primary);
+}
+.hero-metric span {
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  line-height: 1.3;
+  color: var(--fg-secondary);
+  white-space: normal;
+}
 
 /* Sculptural 3D Atelier Stage */
 .hero-figure {
@@ -1543,7 +1563,6 @@ dialog::backdrop {
   .filter-panel { grid-template-columns: minmax(12rem, 1fr) 14.5rem; }
 }
 @media (min-width: 60rem) {
-  .hero-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .desktop-nav { display: flex; gap: clamp(.7rem, 1.5vw, 1.65rem); }
   .desktop-nav a { font-size: .87rem; color: var(--fg-secondary); white-space: nowrap; }
   .header-actions { gap: .5rem; }

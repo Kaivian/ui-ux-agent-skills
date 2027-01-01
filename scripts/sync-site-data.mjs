@@ -7,7 +7,7 @@ import { buildIndexData } from './generate-index.mjs';
 export const INSTALL_OPTIONS = [
   {
     id: 'skills-sh',
-    label: 'skills.sh (Universal)',
+    label: 'skills.sh (Recommended)',
     cmd: 'npx skills add Kaivian/ui-ux-agent-skills',
   },
   {

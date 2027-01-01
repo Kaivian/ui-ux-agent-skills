@@ -100,8 +100,8 @@ export function InstallConsoleSection({
         <div className="install-copy">
           <h2 id="install-title">Install the toolkit.</h2>
           <p>
-            Choose your coding agent to get its install command. The zero-dependency CLI &amp; local MCP server work
-            immediately across macOS, Linux, and Windows.
+            Start with the recommended universal command to auto-detect your coding agent, or pick a specific platform
+            below.
           </p>
           <a className="text-link" href={`${repoUrl}#cross-agent-compatibility-matrix`}>
             <span>Agent compatibility</span>
@@ -165,7 +165,7 @@ export function InstallConsoleSection({
                           transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                         />
                       )}
-                      <span className="agent-pill-btn__text">{opt.label.replace(' (Universal)', '')}</span>
+                      <span className="agent-pill-btn__text">{opt.label.replace(' (Recommended)', '')}</span>
                     </button>
                   );
                 })}

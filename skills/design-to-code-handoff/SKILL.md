@@ -6,7 +6,7 @@ metadata:
   display-name: Design-to-code handoff
   summary: Map design variables, Auto Layout, and variants into resilient production UI code.
   author: Kaivian
-  version: "2.1.0"
+  version: "2.2.0"
   category: handoff
   tags: design-to-code, figma, handoff, auto-layout, variables, tokens
 ---

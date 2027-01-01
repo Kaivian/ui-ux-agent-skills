@@ -187,13 +187,17 @@ ${skillUrls}
     ? '<script type="module" src="./assets/showroom.js"></script>'
     : '<script src="./catalog.js" defer></script>';
 
+  const platformCount = indexData.supportedAgents.filter((id) => id !== 'skills-sh').length;
+  const siteTitle = `${indexData.displayName} — ${indexData.skills.length} Skills, ${indexData.commands.length} Commands, ${indexData.agents.length} Agents`;
+  const siteDescription = `${indexData.skills.length} specialized UI/UX skills, ${indexData.commands.length} slash commands, and ${indexData.agents.length} specialist agents across ${platformCount}+ coding platforms including Claude Code, Cursor, OpenAI Codex, Antigravity, Gemini CLI, Copilot, and Windsurf.`;
+
   const html = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>${escapeHtml(indexData.displayName)} — 3D Showroom &amp; Cross-Agent Marketplace</title>
-  <meta name="description" content="${escapeHtml(indexData.description)}" />
+  <title>${escapeHtml(siteTitle)}</title>
+  <meta name="description" content="${escapeHtml(siteDescription)}" />
   <meta name="keywords" content="${escapeHtml(indexData.keywords.join(', '))}" />
   <meta name="color-scheme" content="light dark" />
   ${THEME_INIT_SCRIPT}
@@ -203,13 +207,13 @@ ${skillUrls}
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="${escapeHtml(indexData.displayName)} — Universal UI/UX Agent Plugin" />
-  <meta property="og:description" content="${escapeHtml(indexData.description)}" />
+  <meta property="og:title" content="${escapeHtml(siteTitle)}" />
+  <meta property="og:description" content="${escapeHtml(siteDescription)}" />
   <meta property="og:url" content="${escapeHtml(siteUrl)}" />
   <meta property="og:image" content="${escapeHtml(siteUrl)}icon-512.png" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="${escapeHtml(indexData.displayName)}" />
-  <meta name="twitter:description" content="${escapeHtml(indexData.description)}" />
+  <meta name="twitter:title" content="${escapeHtml(siteTitle)}" />
+  <meta name="twitter:description" content="${escapeHtml(siteDescription)}" />
 
   <script type="application/ld+json">${JSON.stringify(structuredData)}</script>
   <link rel="preload" href="./fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />

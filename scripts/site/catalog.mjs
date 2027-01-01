@@ -116,7 +116,7 @@ function renderInstall(options, repo) {
     <div class="shell section install-layout">
       <div class="install-copy">
         <h2 id="install-title">Install the toolkit.</h2>
-        <p>Choose your coding agent to get its install command. The universal installer can detect supported agents in your project.</p>
+        <p>Start with the recommended universal command to auto-detect your coding agent, or pick a specific platform below.</p>
         <a class="text-link" href="${repo}#cross-agent-compatibility-matrix">Agent compatibility${icon('external')}</a>
       </div>
       <div class="install-console">
@@ -368,9 +368,15 @@ export function renderPage(index, installOptions, repository) {
     <section class="hero-band" aria-labelledby="hero-title">
       <div class="shell hero">
         <div class="hero-copy">
-          <p class="release-line"><span class="release-dot" aria-hidden="true"></span>Open-source toolkit<span class="version">v${e(index.version)}</span></p>
-          <h1 id="hero-title">Design skills<br><em>for AI agents.</em></h1>
-          <p class="hero-intro">Build responsive layouts, design data tables, and review accessibility and user flows with your coding agent.</p>
+          <p class="release-line"><span class="release-dot" aria-hidden="true"></span>Cross-agent UI/UX plugin<span class="version">v${e(index.version)}</span></p>
+          <h1 id="hero-title">${skills.length} UI/UX skills<br><em>for AI coding agents.</em></h1>
+          <p class="hero-intro"><strong>${skills.length} specialized skills, ${index.commands.length} slash commands, and ${index.agents.length} specialist agents</strong> for Claude Code, Cursor, OpenAI Codex, Antigravity, Gemini CLI, Copilot, and Windsurf — with built-in WCAG &amp; APCA contrast checks, a11y linting, and a local MCP server.</p>
+          <dl class="hero-metrics" aria-label="Toolkit inventory">
+            <div class="hero-metric"><dt class="sr-only">Specialized UI/UX skills</dt><dd><strong>${skills.length}</strong><span>Specialized Skills</span></dd></div>
+            <div class="hero-metric"><dt class="sr-only">Slash commands</dt><dd><strong>${index.commands.length}</strong><span>Slash Commands</span></dd></div>
+            <div class="hero-metric"><dt class="sr-only">Specialist agents</dt><dd><strong>${index.agents.length}</strong><span>Specialist Agents</span></dd></div>
+            <div class="hero-metric"><dt class="sr-only">Supported coding platforms</dt><dd><strong>${agents.length}+</strong><span>Coding Platforms</span></dd></div>
+          </dl>
           <div class="hero-actions">
             <a class="button button--primary" href="#skills">Explore skills${icon('arrow')}</a>
             <a class="button button--secondary" href="#install">${icon('terminal')}Install toolkit</a>
@@ -380,7 +386,7 @@ export function renderPage(index, installOptions, repository) {
       </div>
     </section>
     <div class="compat-strip"><div class="shell compat-inner">
-      <p>Works with</p><ul aria-label="Supported coding agents">${agents.map(id => `<li>${e(agentLabels[id] || id)}</li>`).join('')}</ul>
+      <p>${agents.length}+ platforms</p><ul aria-label="Supported coding agents">${agents.map(id => `<li>${e(agentLabels[id] || id)}</li>`).join('')}</ul>
     </div></div>
 
     <section class="shell section skills-section" id="skills" aria-labelledby="skills-title">

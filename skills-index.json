@@ -2,7 +2,7 @@
   "$schema": "https://agentskills.io/schemas/skills-index-v1.json",
   "name": "ui-ux-agent-skills",
   "displayName": "UI/UX Agent Skills",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "UI/UX skills for semantic themes, responsive components, forms, navigation, tables, i18n, AI UX, accessibility, CSS motion and usability reviews.",
   "homepage": "https://kaivian.github.io/ui-ux-agent-skills/",
   "repository": "https://github.com/Kaivian/ui-ux-agent-skills.git",
@@ -69,7 +69,7 @@
         "aria",
         "keyboard-navigation"
       ],
-      "version": "2.1.0",
+      "version": "2.2.0",
       "author": "Kaivian",
       "path": "skills/a11y-wcag-audit/SKILL.md",
       "trigger": "/a11y-wcag-audit",
@@ -93,7 +93,7 @@
         "aria-live",
         "accessibility"
       ],
-      "version": "2.1.0",
+      "version": "2.2.0",
       "author": "Kaivian",
       "path": "skills/ai-interface-patterns/SKILL.md",
       "trigger": "/ai-interface-patterns",
@@ -118,7 +118,7 @@
         "filters",
         "bulk-actions"
       ],
-      "version": "2.1.0",
+      "version": "2.2.0",
       "author": "Kaivian",
       "path": "skills/data-table-design/SKILL.md",
       "trigger": "/data-table-design",
@@ -143,7 +143,7 @@
         "variables",
         "tokens"
       ],
-      "version": "2.1.0",
+      "version": "2.2.0",
       "author": "Kaivian",
       "path": "skills/design-to-code-handoff/SKILL.md",
       "trigger": "/design-to-code-handoff",
@@ -168,7 +168,7 @@
         "combobox",
         "authentication"
       ],
-      "version": "2.1.0",
+      "version": "2.2.0",
       "author": "Kaivian",
       "path": "skills/forms-and-flows/SKILL.md",
       "trigger": "/forms-and-flows",
@@ -192,7 +192,7 @@
         "performance",
         "reduced-motion"
       ],
-      "version": "2.1.0",
+      "version": "2.2.0",
       "author": "Kaivian",
       "path": "skills/micro-interactions-motion/SKILL.md",
       "trigger": "/micro-interactions-motion",
@@ -217,7 +217,7 @@
         "search",
         "url-state"
       ],
-      "version": "2.1.0",
+      "version": "2.2.0",
       "author": "Kaivian",
       "path": "skills/navigation-ia-search/SKILL.md",
       "trigger": "/navigation-ia-search",
@@ -241,7 +241,7 @@
         "rtl-support",
         "mobile-first"
       ],
-      "version": "2.1.0",
+      "version": "2.2.0",
       "author": "Kaivian",
       "path": "skills/responsive-layout-craft/SKILL.md",
       "trigger": "/responsive-layout-craft",
@@ -264,7 +264,7 @@
         "frontend-craft",
         "design-engineering"
       ],
-      "version": "2.1.0",
+      "version": "2.2.0",
       "author": "Kaivian",
       "path": "skills/ui-component-architecture/SKILL.md",
       "trigger": "/ui-component-architecture",
@@ -291,7 +291,7 @@
         "theme-management",
         "dark-mode"
       ],
-      "version": "2.1.0",
+      "version": "2.2.0",
       "author": "Kaivian",
       "path": "skills/ui-design-system/SKILL.md",
       "trigger": "/ui-design-system",
@@ -317,7 +317,7 @@
         "cognitive-load",
         "conversion"
       ],
-      "version": "2.1.0",
+      "version": "2.2.0",
       "author": "Kaivian",
       "path": "skills/ux-audit-heuristics/SKILL.md",
       "trigger": "/ux-audit-heuristics",
@@ -343,7 +343,7 @@
         "rtl",
         "typography"
       ],
-      "version": "2.1.0",
+      "version": "2.2.0",
       "author": "Kaivian",
       "path": "skills/ux-writing-i18n/SKILL.md",
       "trigger": "/ux-writing-i18n",

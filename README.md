@@ -2,7 +2,7 @@
   <img src="./assets/logo.svg" alt="UI/UX Agent Skills logo" width="96" height="96" />
   <h1>UI/UX Agent Skills</h1>
   <p>
-    <strong>Universal UI/UX Design Skills, Rules, Tools &amp; Plugin for AI Coding Agents</strong><br />
+    <strong>12 Specialized UI/UX Skills, 13 Slash Commands &amp; 4 Specialist Agents for AI Coding Agents</strong><br />
     Works out of the box with <strong>Claude Code</strong>, <strong>Cursor</strong>, <strong>OpenAI Codex</strong>, <strong>Google Antigravity</strong>, <strong>Gemini CLI</strong>, <strong>GitHub Copilot</strong>, <strong>Windsurf</strong> &amp; <code>skills.sh</code>.
   </p>
 
@@ -37,22 +37,25 @@ AI coding assistants write functional components quickly—yet often default to 
 
 ## Quick Install
 
-### Option 1: Universal `skills.sh` CLI (Recommended)
-
-Auto-detects Claude Code, Cursor, OpenAI Codex, Antigravity, Gemini CLI, and more:
+Install via **`skills.sh`** (recommended — one command, zero cloning):
 
 ```bash
 npx skills add Kaivian/ui-ux-agent-skills
 ```
 
-### Option 2: Claude Code Plugin Marketplace
+Auto-detects **Claude Code**, **Cursor**, **OpenAI Codex**, **Google Antigravity**, **Gemini CLI**, **GitHub Copilot**, and **Windsurf** using progressive disclosure.
+
+<details>
+<summary><strong>Other installation options</strong> (Claude Code Marketplace, native CLI v2, Gemini CLI extension, shell scripts)</summary>
+
+### Claude Code Plugin Marketplace
 
 ```text
 /plugin marketplace add Kaivian/ui-ux-agent-skills
 /plugin install ui-ux-agent-skills@ui-ux-agent-skills
 ```
 
-### Option 3: Built-in zero-dependency CLI v2 from GitHub
+### Built-in zero-dependency CLI v2 from GitHub
 
 ```bash
 # Install all 12 skills + native adapters for every supported agent in the current workspace
@@ -78,13 +81,13 @@ npx github:Kaivian/ui-ux-agent-skills install --dry-run
 npx github:Kaivian/ui-ux-agent-skills uninstall --agent claude --scope project
 ```
 
-### Option 4: Gemini CLI Extension
+### Gemini CLI Extension
 
 ```bash
 gemini extensions install https://github.com/Kaivian/ui-ux-agent-skills
 ```
 
-### Option 5: One-Line Shell Installers (No Clone Required)
+### One-Line Shell Installers (No Clone Required)
 
 **macOS / Linux (Bash):**
 
@@ -97,6 +100,8 @@ curl -fsSL https://raw.githubusercontent.com/Kaivian/ui-ux-agent-skills/main/ins
 ```powershell
 irm https://raw.githubusercontent.com/Kaivian/ui-ux-agent-skills/main/install.ps1 | iex
 ```
+
+</details>
 
 ---
 

@@ -49,23 +49,67 @@ export function HeroSection({
           <div className="hero-copy">
             <p className="release-line">
               <span className="release-dot" aria-hidden="true" />
-              <ShinyText text="Open-source toolkit" disabled={reducedMotion} />
+              <ShinyText text="Cross-agent UI/UX plugin" disabled={reducedMotion} />
               <span className="version">v{indexData.version}</span>
             </p>
             <h1 id="hero-title">
               <span className="hero-line">
-                <BlurText text="Design skills" reducedMotion={reducedMotion} className="hero-line__inner" />
+                <BlurText text="12 UI/UX skills" reducedMotion={reducedMotion} className="hero-line__inner" />
               </span>
               <span className="hero-line">
                 <em className="hero-line__inner">
-                  <BlurText text="for AI agents." reducedMotion={reducedMotion} baseDelay={0.14} />
+                  <BlurText text="for AI coding agents." reducedMotion={reducedMotion} baseDelay={0.14} />
                 </em>
               </span>
             </h1>
             <p className="hero-intro">
-              Build responsive layouts, verify WCAG &amp; APCA contrast, architect accessible forms and data tables, and
-              ship polished motion with your coding agent.
+              <strong>
+                {orderedSkills.length} specialized skills, {indexData.commands.length} slash commands, and{' '}
+                {indexData.agents.length} specialist agents
+              </strong>{' '}
+              for Claude Code, Cursor, OpenAI Codex, Antigravity, Gemini CLI, Copilot, and Windsurf — with built-in WCAG
+              &amp; APCA contrast checks, a11y linting, and a local MCP server.
             </p>
+
+            <dl className="hero-metrics" aria-label="Toolkit inventory">
+              <div className="hero-metric">
+                <dt className="sr-only">Specialized UI/UX skills</dt>
+                <dd>
+                  <strong>
+                    <CountUp to={orderedSkills.length} reducedMotion={reducedMotion} />
+                  </strong>
+                  <span>Specialized Skills</span>
+                </dd>
+              </div>
+              <div className="hero-metric">
+                <dt className="sr-only">Slash commands</dt>
+                <dd>
+                  <strong>
+                    <CountUp to={indexData.commands.length} reducedMotion={reducedMotion} />
+                  </strong>
+                  <span>Slash Commands</span>
+                </dd>
+              </div>
+              <div className="hero-metric">
+                <dt className="sr-only">Specialist agents</dt>
+                <dd>
+                  <strong>
+                    <CountUp to={indexData.agents.length} reducedMotion={reducedMotion} />
+                  </strong>
+                  <span>Specialist Agents</span>
+                </dd>
+              </div>
+              <div className="hero-metric">
+                <dt className="sr-only">Supported coding platforms</dt>
+                <dd>
+                  <strong>
+                    <CountUp to={agents.length} suffix="+" reducedMotion={reducedMotion} />
+                  </strong>
+                  <span>Coding Platforms</span>
+                </dd>
+              </div>
+            </dl>
+
             <ClickSpark reducedMotion={reducedMotion}>
               <div className="hero-actions">
                 <MagneticLink href="#skills" className="button button--primary" reducedMotion={reducedMotion}>
@@ -78,45 +122,6 @@ export function HeroSection({
                 </MagneticLink>
               </div>
             </ClickSpark>
-
-            <dl className="hero-metrics" aria-label="Toolkit inventory">
-              <div className="hero-metric">
-                <dt className="sr-only">Skills</dt>
-                <dd>
-                  <strong>
-                    <CountUp to={orderedSkills.length} reducedMotion={reducedMotion} />
-                  </strong>
-                  <span>UI/UX Skills</span>
-                </dd>
-              </div>
-              <div className="hero-metric">
-                <dt className="sr-only">Slash commands</dt>
-                <dd>
-                  <strong>
-                    <CountUp to={indexData.commands.length} reducedMotion={reducedMotion} />
-                  </strong>
-                  <span>Commands</span>
-                </dd>
-              </div>
-              <div className="hero-metric">
-                <dt className="sr-only">Specialist agents</dt>
-                <dd>
-                  <strong>
-                    <CountUp to={indexData.agents.length} reducedMotion={reducedMotion} />
-                  </strong>
-                  <span>Subagents</span>
-                </dd>
-              </div>
-              <div className="hero-metric">
-                <dt className="sr-only">CLI and MCP server</dt>
-                <dd>
-                  <strong>
-                    <CountUp to={5} reducedMotion={reducedMotion} />
-                  </strong>
-                  <span>MCP Tools</span>
-                </dd>
-              </div>
-            </dl>
           </div>
 
           <HeroAtelierStage
@@ -132,7 +137,7 @@ export function HeroSection({
 
       <div className="compat-strip">
         <div className="shell compat-inner">
-          <p>Works with</p>
+          <p>{agents.length}+ platforms</p>
           <LogoLoop items={agents} ariaLabel="Supported coding agents" reducedMotion={reducedMotion} />
         </div>
       </div>

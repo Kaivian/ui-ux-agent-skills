@@ -6,7 +6,7 @@ metadata:
   display-name: Component architecture
   summary: Compose cards, fields and actions with clear boundaries and useful feedback.
   author: Kaivian
-  version: "2.2.1"
+  version: "2.2.2"
   category: components
   tags: components, form-ux, edge-states, frontend-craft, design-engineering
 ---

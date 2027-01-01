@@ -348,7 +348,10 @@ export function syncSiteData(rootDir = getRepoRoot(import.meta.url)) {
   const outDir = path.join(rootDir, 'website', 'src', 'generated');
   fs.mkdirSync(outDir, { recursive: true });
   const outPath = path.join(outDir, 'site-data.json');
-  fs.writeFileSync(outPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+  const nextJson = `${JSON.stringify(payload, null, 2)}\n`;
+  if (!fs.existsSync(outPath) || fs.readFileSync(outPath, 'utf8') !== nextJson) {
+    fs.writeFileSync(outPath, nextJson, 'utf8');
+  }
   return { outPath, payload };
 }
 

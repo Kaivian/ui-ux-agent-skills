@@ -53,34 +53,39 @@ test('skills-index.json matches buildIndexData()', () => {
 });
 
 test('buildSite generates SEO files and static catalog', () => {
-  const { outDir } = buildSite(REPO_ROOT);
-  for (const file of [
-    'index.html',
-    'skills-index.json',
-    'marketplace.json',
-    'logo.svg',
-    'style.css',
-    'catalog.js',
-    'sitemap.xml',
-    'robots.txt',
-  ]) {
-    assert.equal(
-      fs.existsSync(path.join(outDir, file)),
-      true,
-      `Expected site-dist/${file} to exist`,
-    );
-  }
-  const html = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
-  assert.match(html, /application\/ld\+json/);
-  const index = buildIndexData(REPO_ROOT);
-  const source = index.repository.replace(/\.git$/, '') + '/blob/main/';
-  for (const entry of [...index.skills, ...index.commands]) {
-    for (const file of [entry.path, ...(entry.references || [])]) {
-      assert.ok(html.includes(`href="${source}${file}"`), `Missing catalog link for ${file}`);
-      assert.ok(fs.existsSync(path.join(REPO_ROOT, file)), `Missing catalog source ${file}`);
+  const tmpSiteDir = fs.mkdtempSync(path.join(os.tmpdir(), 'uiux-site-pkg-'));
+  try {
+    const { outDir } = buildSite(REPO_ROOT, { outDir: tmpSiteDir });
+    for (const file of [
+      'index.html',
+      'skills-index.json',
+      'marketplace.json',
+      'logo.svg',
+      'style.css',
+      'catalog.js',
+      'sitemap.xml',
+      'robots.txt',
+    ]) {
+      assert.equal(
+        fs.existsSync(path.join(outDir, file)),
+        true,
+        `Expected site-dist/${file} to exist`,
+      );
     }
+    const html = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+    assert.match(html, /application\/ld\+json/);
+    const index = buildIndexData(REPO_ROOT);
+    const source = index.repository.replace(/\.git$/, '') + '/blob/main/';
+    for (const entry of [...index.skills, ...index.commands]) {
+      for (const file of [entry.path, ...(entry.references || [])]) {
+        assert.ok(html.includes(`href="${source}${file}"`), `Missing catalog link for ${file}`);
+        assert.ok(fs.existsSync(path.join(REPO_ROOT, file)), `Missing catalog source ${file}`);
+      }
+    }
+    assert.doesNotMatch(html, /[\p{Emoji_Presentation}\uFE0F\u20E3]/u);
+  } finally {
+    fs.rmSync(tmpSiteDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
   }
-  assert.doesNotMatch(html, /[\p{Emoji_Presentation}\uFE0F\u20E3]/u);
 });
 
 test('CLI installer deploys cleanly across all supported agents in project scope', () => {

@@ -23,7 +23,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: website/package-lock.json
           registry-url: 'https://registry.npmjs.org'
+      - name: Install showroom web dependencies
+        run: npm --prefix website ci
       - name: Validate & test
         run: |
           npm run validate

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [2.2.2] - 2027-01-01
+
+### Fixed
+- **Release & CI Parallelism**: Serialized `buildSite()` with `.tmp/site-build.lock`, avoided rewriting `website/src/generated/site-data.json` when unchanged, and isolated `tests/package.test.mjs`, `tests/scripts.test.mjs`, and `tests/site-qa.test.mjs` into separate temporary output directories so parallel `node --test` runs never race on `site-dist/`.
+- **Release Workflow Showroom Build**: Installed `website/` dependencies in `.github/workflows/release.yml` and guarded Showroom-only command palette assertions in `tests/site-qa.test.mjs` on `hasShowroomBundle`.
+
 ## [2.2.1] - 2027-01-01
 
 ### Added

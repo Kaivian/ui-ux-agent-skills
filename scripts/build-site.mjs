@@ -21,30 +21,8 @@ function newestMtimeMs(targetPath) {
   return newest;
 }
 
-function ensureShowroomBundle(rootDir) {
-  const websiteDir = path.join(rootDir, 'website');
-  const viteBin = path.join(websiteDir, 'node_modules', 'vite', 'bin', 'vite.js');
-  if (!fs.existsSync(viteBin)) {
-    return false;
-  }
-
-  const distEntry = path.join(websiteDir, 'dist', 'assets', 'showroom.js');
-  const lockDir = path.join(websiteDir, '.vite-build.lock');
-
-  const isBuildStale = () => {
-    const distMtime = fs.existsSync(distEntry) ? fs.statSync(distEntry).mtimeMs : 0;
-    const srcMtime = Math.max(
-      newestMtimeMs(path.join(websiteDir, 'src')),
-      newestMtimeMs(path.join(websiteDir, 'vite.config.ts')),
-      newestMtimeMs(path.join(websiteDir, 'package.json')),
-    );
-    return process.env.FORCE_VITE_BUILD === '1' || distMtime === 0 || srcMtime > distMtime;
-  };
-
-  if (!isBuildStale()) {
-    return fs.existsSync(distEntry);
-  }
-
+function withBuildLock(lockDir, fn) {
+  fs.mkdirSync(path.dirname(lockDir), { recursive: true });
   const sleepBuf = new Int32Array(new SharedArrayBuffer(4));
   let acquired = false;
   const startWait = Date.now();
@@ -53,24 +31,42 @@ function ensureShowroomBundle(rootDir) {
       fs.mkdirSync(lockDir);
       acquired = true;
     } catch (err) {
-      if (err.code !== 'EEXIST' || Date.now() - startWait > 30000) {
+      if (err.code !== 'EEXIST' || Date.now() - startWait > 60000) {
         break;
       }
       Atomics.wait(sleepBuf, 0, 0, 80);
     }
   }
-
   try {
-    if (isBuildStale()) {
-      execFileSync(process.execPath, [viteBin, 'build'], {
-        cwd: websiteDir,
-        stdio: 'inherit',
-      });
-    }
+    return fn();
   } finally {
     if (acquired) {
       fs.rmSync(lockDir, { recursive: true, force: true });
     }
+  }
+}
+
+function ensureShowroomBundle(rootDir) {
+  const websiteDir = path.join(rootDir, 'website');
+  const viteBin = path.join(websiteDir, 'node_modules', 'vite', 'bin', 'vite.js');
+  if (!fs.existsSync(viteBin)) {
+    return false;
+  }
+
+  const distEntry = path.join(websiteDir, 'dist', 'assets', 'showroom.js');
+  const distMtime = fs.existsSync(distEntry) ? fs.statSync(distEntry).mtimeMs : 0;
+  const srcMtime = Math.max(
+    newestMtimeMs(path.join(websiteDir, 'src')),
+    newestMtimeMs(path.join(websiteDir, 'vite.config.ts')),
+    newestMtimeMs(path.join(websiteDir, 'package.json')),
+  );
+  const isBuildStale = process.env.FORCE_VITE_BUILD === '1' || distMtime === 0 || srcMtime > distMtime;
+
+  if (isBuildStale) {
+    execFileSync(process.execPath, [viteBin, 'build'], {
+      cwd: websiteDir,
+      stdio: 'inherit',
+    });
   }
 
   return fs.existsSync(distEntry);
@@ -89,24 +85,26 @@ const THEME_INIT_SCRIPT = `<script>
     } catch { /* System colors apply when storage is unavailable. */ }
   </script>`;
 
-export function buildSite(rootDir = getRepoRoot(import.meta.url)) {
-  const outDir = path.join(rootDir, 'site-dist');
-  fs.mkdirSync(outDir, { recursive: true });
+export function buildSite(rootDir = getRepoRoot(import.meta.url), options = {}) {
+  const outDir = options.outDir ? path.resolve(options.outDir) : path.join(rootDir, 'site-dist');
+  const lockDir = path.join(rootDir, '.tmp', 'site-build.lock');
+  return withBuildLock(lockDir, () => {
+    fs.mkdirSync(outDir, { recursive: true });
 
-  const { payload } = syncSiteData(rootDir);
-  const { indexData, siteUrl, repoUrl } = payload;
-  const claudeMarketplace = readJson(
-    path.join(rootDir, '.claude-plugin', 'marketplace.json'),
-  );
+    const { payload } = syncSiteData(rootDir);
+    const { indexData, siteUrl, repoUrl } = payload;
+    const claudeMarketplace = readJson(
+      path.join(rootDir, '.claude-plugin', 'marketplace.json'),
+    );
 
-  const hasShowroomBundle = ensureShowroomBundle(rootDir);
-  const outAssetsDir = path.join(outDir, 'assets');
-  fs.rmSync(outAssetsDir, { recursive: true, force: true });
-  if (hasShowroomBundle) {
-    fs.cpSync(path.join(rootDir, 'website', 'dist', 'assets'), outAssetsDir, {
-      recursive: true,
-    });
-  }
+    const hasShowroomBundle = ensureShowroomBundle(rootDir);
+    const outAssetsDir = path.join(outDir, 'assets');
+    fs.rmSync(outAssetsDir, { recursive: true, force: true });
+    if (hasShowroomBundle) {
+      fs.cpSync(path.join(rootDir, 'website', 'dist', 'assets'), outAssetsDir, {
+        recursive: true,
+      });
+    }
 
   for (const asset of ['style.css', 'catalog.js']) {
     fs.copyFileSync(path.join(rootDir, 'scripts', 'site', asset), path.join(outDir, asset));
@@ -308,7 +306,8 @@ ${skillUrls}
     fs.writeFileSync(path.join(skillsOutDir, `${skill.id}.html`), detailHtml, 'utf8');
   });
 
-  return { outDir, indexData, hasShowroomBundle };
+    return { outDir, indexData, hasShowroomBundle };
+  });
 }
 
 if (

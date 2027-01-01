@@ -367,7 +367,9 @@ test('catalog site passes tokenization, a11y, contrast, responsive, and RTL chec
   });
   assert.deepEqual(hardcodedHexOutsideRoot, [], `Hardcoded hex outside :root: ${hardcodedHexOutsideRoot.join('; ')}`);
 
-  const { outDir, indexData } = buildSite(ROOT);
+  const tmpSiteDir = fs.mkdtempSync(path.join(os.tmpdir(), 'uiux-site-qa-'));
+  t.after(() => fs.rmSync(tmpSiteDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 }));
+  const { outDir, indexData, hasShowroomBundle } = buildSite(ROOT, { outDir: tmpSiteDir });
   const server = await startStaticServer(outDir);
   t.after(() => server.close());
 
@@ -648,12 +650,14 @@ test('catalog site passes tokenization, a11y, contrast, responsive, and RTL chec
   assert.ok(docMetrics.scroll <= docMetrics.client);
   await driver.goto(server.url);
 
-  // 8. Command palette & reduced motion check
-  await driver.click('#cmd-palette-trigger');
-  assert.equal(await driver.evaluate(`Boolean(document.querySelector('#cmd-palette')?.open)`), true);
-  await driver.pressKey('Escape');
-  await sleep(250);
-  assert.equal(await driver.evaluate(`Boolean(document.querySelector('#cmd-palette')?.open)`), false);
+  // 8. Command palette (Showroom bundle) & reduced motion check
+  if (hasShowroomBundle) {
+    await driver.click('#cmd-palette-trigger');
+    assert.equal(await driver.evaluate(`Boolean(document.querySelector('#cmd-palette')?.open)`), true);
+    await driver.pressKey('Escape');
+    await sleep(250);
+    assert.equal(await driver.evaluate(`Boolean(document.querySelector('#cmd-palette')?.open)`), false);
+  }
   assert.ok(await driver.evaluate(`Boolean(document.querySelector('#hero-atelier'))`));
 
   await driver.setMedia({ scheme: 'light', reducedMotion: 'reduce' });

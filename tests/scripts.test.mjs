@@ -102,10 +102,15 @@ test('static-a11y-lint passes cleanly on scripts/site and built site-dist', () =
   assert.equal(siteSrcReport.errors, 0, JSON.stringify(siteSrcReport.findings));
   assert.equal(siteSrcReport.warnings, 0, JSON.stringify(siteSrcReport.findings));
 
-  const { outDir } = buildSite(ROOT);
-  const builtReport = lintDirectory(outDir);
-  assert.equal(builtReport.errors, 0, JSON.stringify(builtReport.findings));
-  assert.equal(builtReport.warnings, 0, JSON.stringify(builtReport.findings));
+  const tmpSiteDir = fs.mkdtempSync(path.join(os.tmpdir(), 'uiux-site-lint-'));
+  try {
+    const { outDir } = buildSite(ROOT, { outDir: tmpSiteDir });
+    const builtReport = lintDirectory(outDir);
+    assert.equal(builtReport.errors, 0, JSON.stringify(builtReport.findings));
+    assert.equal(builtReport.warnings, 0, JSON.stringify(builtReport.findings));
+  } finally {
+    fs.rmSync(tmpSiteDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 });
+  }
 });
 
 test('formatAuditMarkdown highlights overflow, focus occlusion, and contrast warnings', () => {
